@@ -23,7 +23,6 @@ languages_df = load_csv("Languages.csv")
 
 profile = profile_df.iloc[0].to_dict() if not profile_df.empty else {}
 
-# Load custom overrides to spotlight NTU coding skills & crisp summary
 overrides = {}
 if os.path.exists("overrides.json"):
     with open("overrides.json", "r", encoding="utf-8") as f:
@@ -35,9 +34,14 @@ if not positions_df.empty and "Finished On" in positions_df.columns:
 if not projects_df.empty and "Finished On" in projects_df.columns:
     projects_df["Finished On"] = projects_df["Finished On"].replace("", "Present")
 
-# Clean duplicate location text (e.g., "Singapore, Singapore" -> "Singapore")
 raw_loc = profile.get("Geo Location", "")
 clean_loc = ", ".join(dict.fromkeys([part.strip() for part in raw_loc.split(",") if part.strip()]))
+
+education_list = education_df.to_dict(orient="records")
+if overrides.get("ntu_education"):
+    education_list.insert(0, overrides["ntu_education"])
+
+projects_list = overrides.get("featured_projects") or projects_df.to_dict(orient="records")
 
 env = Environment(loader=FileSystemLoader("."))
 template = env.get_template("template.html")
@@ -47,9 +51,9 @@ html_output = template.render(
     clean_location=clean_loc,
     overrides=overrides,
     positions=positions_df.to_dict(orient="records"),
-    education=education_df.to_dict(orient="records"),
+    education=education_list,
     skills=skills_df["Name"].tolist() if "Name" in skills_df.columns else [],
-    projects=projects_df.to_dict(orient="records"),
+    projects=projects_list,
     certifications=certs_df.to_dict(orient="records"),
     courses=courses_df.to_dict(orient="records"),
     honors=honors_df.to_dict(orient="records"),
@@ -59,4 +63,4 @@ html_output = template.render(
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(html_output)
 
-print("Successfully generated upgraded index.html!")
+print("Successfully generated triangulated index.html!")
