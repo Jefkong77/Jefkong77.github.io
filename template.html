@@ -4,74 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ profile.get('First Name', '') }} {{ profile.get('Last Name', '') }} | AI Engineer & Market Strategist</title>
-    <style>
-        :root {
-            --primary: #0f172a;
-            --accent: #0284c7;
-            --accent-bg: #e0f2fe;
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #334155;
-            --muted: #64748b;
-            --border: #e2e8f0;
-        }
-        * { box-sizing: border-box; }
-        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.55; background: var(--bg); color: var(--text); margin: 0; padding: 32px 16px; }
-        .container { max-width: 1080px; margin: 0 auto; background: var(--card); border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); overflow: hidden; border: 1px solid var(--border); }
-        header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; padding: 36px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
-        .header-left { display: flex; align-items: center; gap: 24px; flex: 1; min-width: 280px; }
-        .avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: center top; border: 3px solid #38bdf8; box-shadow: 0 4px 14px rgba(0,0,0,0.3); flex-shrink: 0; }
-        h1 { margin: 0; font-size: 2.3em; letter-spacing: -0.5px; color: #fff; }
-        .headline { font-size: 1.05em; color: #38bdf8; margin: 6px 0; font-weight: 500; }
-        .meta { color: #cbd5e1; font-size: 0.9em; display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
-        .meta a { color: #e2e8f0; text-decoration: none; border-bottom: 1px dotted #94a3b8; }
-        .btn-print { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.9em; white-space: nowrap; }
-        .btn-print:hover { background: #0369a1; }
-        .grid { display: grid; grid-template-columns: 330px 1fr; }
-        .sidebar { background: #f1f5f9; padding: 32px 26px; border-right: 1px solid var(--border); }
-        .main { padding: 32px 40px; }
-        h2 { font-size: 0.92em; text-transform: uppercase; letter-spacing: 1.2px; color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 6px; margin: 0 0 16px 0; display: inline-block; }
-        section { margin-bottom: 30px; }
-        .summary-list { margin: 0; padding-left: 18px; }
-        .summary-list li { margin-bottom: 8px; }
-        .item { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
-        .item:last-child { border-bottom: none; padding-bottom: 0; }
-        .item-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; }
-        .item-title { font-weight: 700; font-size: 1.05em; color: var(--primary); }
-        .company { color: var(--accent); font-weight: 600; }
-        .date { color: var(--muted); font-size: 0.85em; font-weight: 500; }
-        .stack-badge { display: inline-block; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; font-size: 0.8em; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin-top: 6px; }
-        .project-links { margin-top: 6px; font-size: 0.86em; display: flex; gap: 14px; }
-        .desc { margin-top: 8px; white-space: pre-line; font-size: 0.94em; color: #475569; }
-        .tech-group { margin-bottom: 14px; }
-        .tech-group-title { font-size: 0.8em; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
-        .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-        .tag { background: #fff; border: 1px solid #cbd5e1; padding: 3px 9px; border-radius: 6px; font-size: 0.82em; font-weight: 500; color: var(--primary); }
-        .tag.tech { background: var(--accent-bg); border-color: #bae6fd; color: #0369a1; font-weight: 600; }
-        .edu-card { margin-bottom: 14px; padding: 10px 12px; background: #fff; border-radius: 8px; border: 1px solid var(--border); }
-        .edu-card.highlight { border-left: 4px solid var(--accent); background: #f0f9ff; }
-        .side-list { list-style: none; padding: 0; margin: 0; font-size: 0.88em; }
-        .side-list li { margin-bottom: 10px; }
-        a { color: var(--accent); text-decoration: none; font-weight: 500; }
-        a:hover { text-decoration: underline; }
-        @media (max-width: 840px) {
-            .grid { grid-template-columns: 1fr; }
-            .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
-            .header-left { flex-direction: column; text-align: center; }
-        }
-        @media print {
-            body { background: #fff; padding: 0; }
-            .container { box-shadow: none; border: none; }
-            .btn-print { display: none; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="container">
     <header>
         <div class="header-left">
             {% if overrides.get('photo') %}
-            <img src="{{ overrides.get('photo') }}" alt="{{ profile.get('First Name', '') }} {{ profile.get('Last Name', '') }}" class="avatar">
+            <img src="{{ overrides.get('photo') }}" alt="{{ profile.get('First Name', '') }}" class="avatar">
             {% endif %}
             <div>
                 <h1>{{ profile.get('First Name', '') }} {{ profile.get('Last Name', '') }}</h1>
@@ -95,9 +35,7 @@
                 <div class="tech-group">
                     <div class="tech-group-title">{{ category }}</div>
                     <div class="tags">
-                        {% for tech in items %}
-                        <span class="tag tech">{{ tech }}</span>
-                        {% endfor %}
+                        {% for tech in items %}<span class="tag tech">{{ tech }}</span>{% endfor %}
                     </div>
                 </div>
                 {% endfor %}
@@ -122,10 +60,7 @@
                 <h2>Certifications</h2>
                 <ul class="side-list">
                     {% for cert in certifications %}
-                    <li>
-                        <strong>{{ cert.get('Name', '') }}</strong><br>
-                        <span class="date">{{ cert.get('Authority', '') }} {% if cert.get('Started On') %}({{ cert.get('Started On') }}){% endif %}</span>
-                    </li>
+                    <li><strong>{{ cert.get('Name', '') }}</strong><br><span class="date">{{ cert.get('Authority', '') }} {% if cert.get('Started On') %}({{ cert.get('Started On') }}){% endif %}</span></li>
                     {% endfor %}
                 </ul>
             </section>
@@ -135,9 +70,7 @@
             <section>
                 <h2>Core Competencies</h2>
                 <div class="tags">
-                    {% for skill in skills %}
-                    <span class="tag">{{ skill }}</span>
-                    {% endfor %}
+                    {% for skill in skills %}<span class="tag">{{ skill }}</span>{% endfor %}
                 </div>
             </section>
             {% endif %}
@@ -160,9 +93,7 @@
                 <h2>Executive Profile</h2>
                 {% if overrides.get('summary_bullets') %}
                 <ul class="summary-list">
-                    {% for bullet in overrides.get('summary_bullets', []) %}
-                    <li>{{ bullet }}</li>
-                    {% endfor %}
+                    {% for bullet in overrides.get('summary_bullets', []) %}<li>{{ bullet }}</li>{% endfor %}
                 </ul>
                 {% else %}
                 <div class="desc">{{ profile.get('Summary') }}</div>
@@ -182,3 +113,43 @@
                     {% if proj.get('Stack') %}<div class="stack-badge">{{ proj.get('Stack') }}</div>{% endif %}
                     {% if proj.get('Url') or proj.get('Repo') %}
                     <div class="project-links">
+                        {% if proj.get('Url') %}<a href="{{ proj.get('Url') }}" target="_blank">🌐 Live App / Demo ↗</a>{% endif %}
+                        {% if proj.get('Repo') %}<a href="{{ proj.get('Repo') }}" target="_blank">💻 GitHub Repository ↗</a>{% endif %}
+                    </div>
+                    {% endif %}
+                    {% if proj.get('Description') %}<div class="desc">{{ proj.get('Description') }}</div>{% endif %}
+                </div>
+                {% endfor %}
+            </section>
+            {% endif %}
+
+            {% if positions %}
+            <section>
+                <h2>Experience</h2>
+                {% for job in positions %}
+                <div class="item">
+                    <div class="item-header">
+                        <div class="item-title">{{ job.get('Title', '') }} — <span class="company">{{ job.get('Company Name', '') }}</span></div>
+                        <div class="date">{{ job.get('Started On', '') }} – {{ job.get('Finished On', '') }}</div>
+                    </div>
+                    {% if job.get('Description') %}<div class="desc">{{ job.get('Description') }}</div>{% endif %}
+                </div>
+                {% endfor %}
+            </section>
+            {% endif %}
+
+            {% if honors %}
+            <section>
+                <h2>Honors & Awards</h2>
+                <ul class="summary-list">
+                    {% for honor in honors %}
+                    <li><strong>{{ honor.get('Title', '') }}</strong> {% if honor.get('Issued On') %}({{ honor.get('Issued On') }}){% endif %} {% if honor.get('Description') %}— {{ honor.get('Description') }}{% endif %}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+        </main>
+    </div>
+</div>
+</body>
+</html>
