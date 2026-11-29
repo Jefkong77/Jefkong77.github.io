@@ -48,15 +48,6 @@
       "Description": "Layered RESTful task management service with a Spring AI structured-output summary endpoint (28 JUnit/MockMvc tests, 38/38 Postman assertions), containerised via multi-stage Docker builds, and shipped to Render & Netlify through a GitHub Actions DevSecOps pipeline (gitleaks, OWASP Dependency-Check, checksum-pinned Trivy)."
     },
     {
-      "Title": "EasyInvoice — B2B Peppol/InvoiceNow Management System (NTU Module 2 Group)",
-      "Started On": "Oct 2026",
-      "Finished On": "Oct 2026",
-      "Url": "https://github.com",
-      "Repo": "https://github.com",
-      "Stack": "React · Vite · Context API · Vitest · GitHub Actions · Vercel",
-      "Description": "Role-based B2B invoicing simulation (VIEW_ONLY vs EDIT) supporting 9% GST calculations, UEN validation, PayNow workflows, and live FX reference data—verified with 37 automated Vitest tests and deployed to Vercel."
-    },
-    {
       "Title": "SBF Cross-Border Market Advisory & Trade Missions (Singapore – South Asia)",
       "Started On": "Jul 2024",
       "Finished On": "Present",
