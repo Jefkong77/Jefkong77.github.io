@@ -16,89 +16,21 @@
             --border: #e2e8f0;
         }
         * { box-sizing: border-box; }
-        body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            line-height: 1.55;
-            background: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 32px 16px;
-        }
-        .container {
-            max-width: 1080px;
-            margin: 0 auto;
-            background: var(--card);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-            overflow: hidden;
-            border: 1px solid var(--border);
-        }
-        header {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: #fff;
-            padding: 36px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 24px;
-        }
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            flex: 1;
-            min-width: 280px;
-        }
-        .avatar {
-            width: 112px;
-            height: 112px;
-            border-radius: 50%;
-            object-fit: cover;
-            object-position: center top;
-            border: 3px solid #38bdf8;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
-            flex-shrink: 0;
-        }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.55; background: var(--bg); color: var(--text); margin: 0; padding: 32px 16px; }
+        .container { max-width: 1080px; margin: 0 auto; background: var(--card); border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); overflow: hidden; border: 1px solid var(--border); }
+        header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; padding: 36px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+        .header-left { display: flex; align-items: center; gap: 24px; flex: 1; min-width: 280px; }
+        .avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: center top; border: 3px solid #38bdf8; box-shadow: 0 4px 14px rgba(0,0,0,0.3); flex-shrink: 0; }
         h1 { margin: 0; font-size: 2.3em; letter-spacing: -0.5px; color: #fff; }
         .headline { font-size: 1.05em; color: #38bdf8; margin: 6px 0; font-weight: 500; }
         .meta { color: #cbd5e1; font-size: 0.9em; display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
         .meta a { color: #e2e8f0; text-decoration: none; border-bottom: 1px dotted #94a3b8; }
-        .btn-print {
-            background: #0284c7;
-            color: #fff;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 0.9em;
-            transition: background 0.2s;
-            white-space: nowrap;
-        }
+        .btn-print { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.9em; white-space: nowrap; }
         .btn-print:hover { background: #0369a1; }
-        .grid {
-            display: grid;
-            grid-template-columns: 330px 1fr;
-        }
-        .sidebar {
-            background: #f1f5f9;
-            padding: 32px 26px;
-            border-right: 1px solid var(--border);
-        }
-        .main {
-            padding: 32px 40px;
-        }
-        h2 {
-            font-size: 0.92em;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: var(--primary);
-            border-bottom: 2px solid var(--accent);
-            padding-bottom: 6px;
-            margin: 0 0 16px 0;
-            display: inline-block;
-        }
+        .grid { display: grid; grid-template-columns: 330px 1fr; }
+        .sidebar { background: #f1f5f9; padding: 32px 26px; border-right: 1px solid var(--border); }
+        .main { padding: 32px 40px; }
+        h2 { font-size: 0.92em; text-transform: uppercase; letter-spacing: 1.2px; color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 6px; margin: 0 0 16px 0; display: inline-block; }
         section { margin-bottom: 30px; }
         .summary-list { margin: 0; padding-left: 18px; }
         .summary-list li { margin-bottom: 8px; }
@@ -108,53 +40,20 @@
         .item-title { font-weight: 700; font-size: 1.05em; color: var(--primary); }
         .company { color: var(--accent); font-weight: 600; }
         .date { color: var(--muted); font-size: 0.85em; font-weight: 500; }
-        .stack-badge {
-            display: inline-block;
-            background: #f1f5f9;
-            color: #0f172a;
-            border: 1px solid #cbd5e1;
-            font-size: 0.8em;
-            font-weight: 600;
-            padding: 2px 8px;
-            border-radius: 4px;
-            margin-top: 6px;
-        }
+        .stack-badge { display: inline-block; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; font-size: 0.8em; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin-top: 6px; }
         .project-links { margin-top: 6px; font-size: 0.86em; display: flex; gap: 14px; }
         .desc { margin-top: 8px; white-space: pre-line; font-size: 0.94em; color: #475569; }
         .tech-group { margin-bottom: 14px; }
         .tech-group-title { font-size: 0.8em; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
         .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-        .tag {
-            background: #fff;
-            border: 1px solid #cbd5e1;
-            padding: 3px 9px;
-            border-radius: 6px;
-            font-size: 0.82em;
-            font-weight: 500;
-            color: var(--primary);
-        }
-        .tag.tech {
-            background: var(--accent-bg);
-            border-color: #bae6fd;
-            color: #0369a1;
-            font-weight: 600;
-        }
-        .edu-card {
-            margin-bottom: 14px;
-            padding: 10px 12px;
-            background: #fff;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-        }
-        .edu-card.highlight {
-            border-left: 4px solid var(--accent);
-            background: #f0f9ff;
-        }
+        .tag { background: #fff; border: 1px solid #cbd5e1; padding: 3px 9px; border-radius: 6px; font-size: 0.82em; font-weight: 500; color: var(--primary); }
+        .tag.tech { background: var(--accent-bg); border-color: #bae6fd; color: #0369a1; font-weight: 600; }
+        .edu-card { margin-bottom: 14px; padding: 10px 12px; background: #fff; border-radius: 8px; border: 1px solid var(--border); }
+        .edu-card.highlight { border-left: 4px solid var(--accent); background: #f0f9ff; }
         .side-list { list-style: none; padding: 0; margin: 0; font-size: 0.88em; }
         .side-list li { margin-bottom: 10px; }
         a { color: var(--accent); text-decoration: none; font-weight: 500; }
         a:hover { text-decoration: underline; }
-
         @media (max-width: 840px) {
             .grid { grid-template-columns: 1fr; }
             .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
@@ -258,3 +157,28 @@
         <main class="main">
             {% if overrides.get('summary_bullets') or profile.get('Summary') %}
             <section>
+                <h2>Executive Profile</h2>
+                {% if overrides.get('summary_bullets') %}
+                <ul class="summary-list">
+                    {% for bullet in overrides.get('summary_bullets', []) %}
+                    <li>{{ bullet }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <div class="desc">{{ profile.get('Summary') }}</div>
+                {% endif %}
+            </section>
+            {% endif %}
+
+            {% if projects %}
+            <section>
+                <h2>AI Engineering & Strategic Projects</h2>
+                {% for proj in projects %}
+                <div class="item">
+                    <div class="item-header">
+                        <div class="item-title">{{ proj.get('Title', '') }}</div>
+                        <div class="date">{{ proj.get('Started On', '') }} – {{ proj.get('Finished On', '') }}</div>
+                    </div>
+                    {% if proj.get('Stack') %}<div class="stack-badge">{{ proj.get('Stack') }}</div>{% endif %}
+                    {% if proj.get('Url') or proj.get('Repo') %}
+                    <div class="project-links">
