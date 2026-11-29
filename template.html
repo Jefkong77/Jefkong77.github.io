@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile.get('First Name', '') }} {{ profile.get('Last Name', '') }} - Resume</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 850px; margin: 40px auto; padding: 0 24px; color: #222; background: #fff; }
+        header { border-bottom: 2px solid #111; padding-bottom: 16px; margin-bottom: 28px; }
+        h1 { margin: 0; font-size: 2.3em; letter-spacing: -0.5px; }
+        .headline { font-size: 1.15em; color: #444; margin: 6px 0; font-weight: 500; }
+        .location { color: #666; font-size: 0.95em; }
+        h2 { border-bottom: 1px solid #e0e0e0; padding-bottom: 6px; margin-top: 32px; color: #111; font-size: 1.3em; text-transform: uppercase; letter-spacing: 0.5px; }
+        .item { margin-bottom: 20px; }
+        .item-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+        .item-title { font-weight: 700; font-size: 1.05em; }
+        .company { color: #0a66c2; font-weight: 600; }
+        .date { color: #666; font-size: 0.9em; }
+        .desc { margin-top: 6px; white-space: pre-line; color: #333; font-size: 0.96em; }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .tag { background: #f3f4f6; border: 1px solid #e5e7eb; padding: 5px 12px; border-radius: 6px; font-size: 0.9em; }
+        ul { margin: 8px 0; padding-left: 20px; }
+        li { margin-bottom: 6px; }
+        a { color: #0a66c2; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>{{ profile.get('First Name', '') }} {{ profile.get('Last Name', '') }}</h1>
+        <div class="headline">{{ profile.get('Headline', '') }}</div>
+        <div class="location">{{ profile.get('Geo Location', '') }}</div>
+    </header>
+
+    {% if profile.get('Summary') %}
+    <section>
+        <h2>Summary</h2>
+        <div class="desc">{{ profile.get('Summary') }}</div>
+    </section>
+    {% endif %}
+
+    {% if positions %}
+    <section>
+        <h2>Experience</h2>
+        {% for job in positions %}
+        <div class="item">
+            <div class="item-header">
+                <div class="item-title">{{ job.get('Title', '') }} — <span class="company">{{ job.get('Company Name', '') }}</span></div>
+                <div class="date">{{ job.get('Started On', '') }} – {{ job.get('Finished On', '') }}</div>
+            </div>
+            {% if job.get('Description') %}<div class="desc">{{ job.get('Description') }}</div>{% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if projects %}
+    <section>
+        <h2>Projects</h2>
+        {% for proj in projects %}
+        <div class="item">
+            <div class="item-header">
+                <div class="item-title">
+                    {% if proj.get('Url') %}<a href="{{ proj.get('Url') }}" target="_blank">{{ proj.get('Title', '') }}</a>{% else %}{{ proj.get('Title', '') }}{% endif %}
+                </div>
+                <div class="date">{{ proj.get('Started On', '') }} – {{ proj.get('Finished On', '') }}</div>
+            </div>
+            {% if proj.get('Description') %}<div class="desc">{{ proj.get('Description') }}</div>{% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if education %}
+    <section>
+        <h2>Education</h2>
+        {% for edu in education %}
+        <div class="item">
+            <div class="item-header">
+                <div class="item-title">{{ edu.get('School Name', '') }}</div>
+                <div class="date">{{ edu.get('Start Date', '') }} – {{ edu.get('End Date', '') }}</div>
+            </div>
+            <div>{{ edu.get('Degree Name', '') }}</div>
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if certifications %}
+    <section>
+        <h2>Certifications</h2>
+        <ul>
+            {% for cert in certifications %}
+            <li><strong>{{ cert.get('Name', '') }}</strong> — {{ cert.get('Authority', '') }} {% if cert.get('Started On') %}({{ cert.get('Started On') }}){% endif %}</li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+    {% if skills %}
+    <section>
+        <h2>Skills</h2>
+        <div class="tags">
+            {% for skill in skills %}
+            <span class="tag">{{ skill }}</span>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if honors %}
+    <section>
+        <h2>Honors & Awards</h2>
+        <ul>
+            {% for honor in honors %}
+            <li><strong>{{ honor.get('Title', '') }}</strong> {% if honor.get('Issued On') %}({{ honor.get('Issued On') }}){% endif %} {% if honor.get('Description') %}— {{ honor.get('Description') }}{% endif %}</li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+    {% if courses %}
+    <section>
+        <h2>Courses</h2>
+        <div class="tags">
+            {% for course in courses %}
+            <span class="tag">{{ course.get('Name', '') }}</span>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if languages %}
+    <section>
+        <h2>Languages</h2>
+        <div class="tags">
+            {% for lang in languages %}
+            <span class="tag">{{ lang.get('Name', '') }}{% if lang.get('Proficiency') %} ({{ lang.get('Proficiency') }}){% endif %}</span>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</body>
+</html>
