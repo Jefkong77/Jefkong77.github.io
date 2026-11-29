@@ -1,155 +1,466 @@
+{%- set full_name = (profile.get('First Name', '') ~ ' ' ~ profile.get('Last Name', '')) | trim -%}
+{%- set headline = overrides.get('headline') or profile.get('Headline', '') -%}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ profile.get('First Name', '') }} {{ profile.get('Last Name', '') }} | AI Engineer & Market Strategist</title>
+    <title>{{ overrides.get('site_title') or (full_name ~ ' | AI Engineer & Market Strategist') }}</title>
+    <meta name="description" content="{{ overrides.get('meta_description') or headline }}">
+    <meta name="color-scheme" content="light dark">
+    <meta property="og:title" content="{{ full_name }}">
+    <meta property="og:description" content="{{ overrides.get('positioning') or headline }}">
+    <meta property="og:type" content="profile">
+    {% if overrides.get('photo') %}<meta property="og:image" content="{{ overrides.get('photo') | urlencode }}">{% endif %}
+    <script>
+        /* Set the theme before first paint to avoid a flash: saved choice, else the OS setting. */
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            } catch (e) { /* storage blocked: keep light */ }
+        })();
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="container">
-    <header>
-        <div class="header-left">
-            {% if overrides.get('photo') %}
-            <img src="{{ overrides.get('photo') }}" alt="{{ profile.get('First Name', '') }}" class="avatar">
-            {% endif %}
-            <div>
-                <h1>{{ profile.get('First Name', '') }} {{ profile.get('Last Name', '') }}</h1>
-                <div class="headline">{{ overrides.get('headline') or profile.get('Headline', '') }}</div>
-                <div class="meta">
-                    <span>📍 {{ clean_location }}</span>
-                    <span>💻 <a href="https://github.com" target="_blank">://github.com</a></span>
-                    <span>⚙️ Built with Python & GitHub Actions</span>
-                </div>
-            </div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="topnav" aria-label="Sections">
+    <div class="topnav__inner">
+        <a class="brand" href="#top" aria-label="Back to top">{{ profile.get('First Name', '')[:1] }}{{ profile.get('Last Name', '')[:1] }}</a>
+        <ul class="topnav__links">
+            <li><a href="#profile">Profile</a></li>
+            {% if overrides.get('capability_pillars') %}<li><a href="#capabilities">Capabilities</a></li>{% endif %}
+            {% if projects %}<li><a href="#projects">Projects</a></li>{% endif %}
+            {% if overrides.get('module_progression') %}<li><a href="#journey">NTU Journey</a></li>{% endif %}
+            {% if positions %}<li><a href="#experience">Experience</a></li>{% endif %}
+            <li><a href="#credentials">Credentials</a></li>
+        </ul>
+        <div class="topnav__actions">
+            <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">
+                <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M1.5 12h3M19.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+            </button>
+            <button class="btn btn--solid" type="button" id="print-btn">Save as PDF</button>
         </div>
-        <button class="btn-print" onclick="window.print()">📄 Save as PDF</button>
-    </header>
-
-    <div class="grid">
-        <aside class="sidebar">
-            {% if overrides.get('tech_stack') %}
-            <section>
-                <h2>NTU AI Engineering Stack</h2>
-                {% for category, items in overrides.get('tech_stack', {}).items() %}
-                <div class="tech-group">
-                    <div class="tech-group-title">{{ category }}</div>
-                    <div class="tags">
-                        {% for tech in items %}<span class="tag tech">{{ tech }}</span>{% endfor %}
-                    </div>
-                </div>
-                {% endfor %}
-            </section>
-            {% endif %}
-
-            {% if education %}
-            <section>
-                <h2>Education</h2>
-                {% for edu in education %}
-                <div class="edu-card {% if loop.first %}highlight{% endif %}">
-                    <div style="font-weight: 700; color: var(--primary); font-size: 0.93em;">{{ edu.get('School Name', '') }}</div>
-                    <div style="font-size: 0.86em; margin-top: 2px;">{{ edu.get('Degree Name', '') }}</div>
-                    <div class="date" style="margin-top: 4px;">{{ edu.get('Start Date', '') }} – {{ edu.get('End Date', '') }}</div>
-                </div>
-                {% endfor %}
-            </section>
-            {% endif %}
-
-            {% if certifications %}
-            <section>
-                <h2>Certifications</h2>
-                <ul class="side-list">
-                    {% for cert in certifications %}
-                    <li><strong>{{ cert.get('Name', '') }}</strong><br><span class="date">{{ cert.get('Authority', '') }} {% if cert.get('Started On') %}({{ cert.get('Started On') }}){% endif %}</span></li>
-                    {% endfor %}
-                </ul>
-            </section>
-            {% endif %}
-
-            {% if skills %}
-            <section>
-                <h2>Core Competencies</h2>
-                <div class="tags">
-                    {% for skill in skills %}<span class="tag">{{ skill }}</span>{% endfor %}
-                </div>
-            </section>
-            {% endif %}
-
-            {% if languages %}
-            <section>
-                <h2>Languages</h2>
-                <ul class="side-list">
-                    {% for lang in languages %}
-                    <li><strong>{{ lang.get('Name', '') }}</strong> {% if lang.get('Proficiency') %}<span class="date">({{ lang.get('Proficiency') }})</span>{% endif %}</li>
-                    {% endfor %}
-                </ul>
-            </section>
-            {% endif %}
-        </aside>
-
-        <main class="main">
-            {% if overrides.get('summary_bullets') or profile.get('Summary') %}
-            <section>
-                <h2>Executive Profile</h2>
-                {% if overrides.get('summary_bullets') %}
-                <ul class="summary-list">
-                    {% for bullet in overrides.get('summary_bullets', []) %}<li>{{ bullet }}</li>{% endfor %}
-                </ul>
-                {% else %}
-                <div class="desc">{{ profile.get('Summary') }}</div>
-                {% endif %}
-            </section>
-            {% endif %}
-
-            {% if projects %}
-            <section>
-                <h2>AI Engineering & Strategic Projects</h2>
-                {% for proj in projects %}
-                <div class="item">
-                    <div class="item-header">
-                        <div class="item-title">{{ proj.get('Title', '') }}</div>
-                        <div class="date">{{ proj.get('Started On', '') }} – {{ proj.get('Finished On', '') }}</div>
-                    </div>
-                    {% if proj.get('Stack') %}<div class="stack-badge">{{ proj.get('Stack') }}</div>{% endif %}
-                    {% if proj.get('Url') or proj.get('Repo') %}
-                    <div class="project-links">
-                        {% if proj.get('Url') %}<a href="{{ proj.get('Url') }}" target="_blank">🌐 Live App / Demo ↗</a>{% endif %}
-                        {% if proj.get('Repo') %}<a href="{{ proj.get('Repo') }}" target="_blank">💻 GitHub Repository ↗</a>{% endif %}
-                    </div>
-                    {% endif %}
-                    {% if proj.get('Description') %}<div class="desc">{{ proj.get('Description') }}</div>{% endif %}
-                </div>
-                {% endfor %}
-            </section>
-            {% endif %}
-
-            {% if positions %}
-            <section>
-                <h2>Experience</h2>
-                {% for job in positions %}
-                <div class="item">
-                    <div class="item-header">
-                        <div class="item-title">{{ job.get('Title', '') }} — <span class="company">{{ job.get('Company Name', '') }}</span></div>
-                        <div class="date">{{ job.get('Started On', '') }} – {{ job.get('Finished On', '') }}</div>
-                    </div>
-                    {% if job.get('Description') %}<div class="desc">{{ job.get('Description') }}</div>{% endif %}
-                </div>
-                {% endfor %}
-            </section>
-            {% endif %}
-
-            {% if honors %}
-            <section>
-                <h2>Honors & Awards</h2>
-                <ul class="summary-list">
-                    {% for honor in honors %}
-                    <li><strong>{{ honor.get('Title', '') }}</strong> {% if honor.get('Issued On') %}({{ honor.get('Issued On') }}){% endif %} {% if honor.get('Description') %}— {{ honor.get('Description') }}{% endif %}</li>
-                    {% endfor %}
-                </ul>
-            </section>
-            {% endif %}
-        </main>
     </div>
+</nav>
+
+<header class="hero" id="top">
+    <div class="hero__inner">
+        {% if overrides.get('photo') %}
+        <img src="{{ overrides.get('photo') | urlencode }}" alt="Portrait of {{ full_name }}" class="hero__photo" width="132" height="132">
+        {% endif %}
+        <div class="hero__text">
+            <p class="eyebrow">{{ clean_location }}</p>
+            <h1>{{ full_name }}</h1>
+            <p class="hero__headline">{{ headline }}</p>
+            {% if overrides.get('positioning') %}<p class="hero__positioning">{{ overrides.get('positioning') }}</p>{% endif %}
+            {% if overrides.get('links') %}
+            <ul class="pills" aria-label="Contact and portfolio links">
+                {% for link in overrides.get('links', []) %}
+                <li><a class="pill" href="{{ link.url }}" target="_blank" rel="noopener"><span class="pill__label">{{ link.label }}</span><span class="pill__value">{{ link.display or link.url }}</span></a></li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+    {% if hero_stats %}
+    <dl class="stats">
+        {% for stat in hero_stats %}
+        <div class="stat"><dt>{{ stat.label }}</dt><dd>{{ stat.value }}</dd></div>
+        {% endfor %}
+    </dl>
+    {% endif %}
+</header>
+
+<div class="layout">
+    <main id="main" class="main">
+
+        <section id="profile" class="section">
+            <h2 class="section__title">Executive profile</h2>
+            {% if overrides.get('summary_bullets') %}
+            <ul class="check-list">
+                {% for bullet in overrides.get('summary_bullets', []) %}<li>{{ bullet }}</li>{% endfor %}
+            </ul>
+            {% elif profile.get('Summary') %}
+            <p class="prose">{{ profile.get('Summary') }}</p>
+            {% endif %}
+        </section>
+
+        {% if overrides.get('capability_pillars') %}
+        <section id="capabilities" class="section">
+            <h2 class="section__title">Capability showcase</h2>
+            <p class="section__lead">Six capabilities, each backed by work you can check.</p>
+            <div class="pillars">
+                {% for pillar in overrides.get('capability_pillars', []) %}
+                <article class="pillar">
+                    <span class="pillar__num" aria-hidden="true">{{ '%02d' % loop.index }}</span>
+                    <h3 class="pillar__title">{{ pillar.title }}</h3>
+                    <p class="pillar__statement">{{ pillar.statement }}</p>
+                    <ul class="pillar__evidence">
+                        {% for e in pillar.evidence %}<li>{{ e }}</li>{% endfor %}
+                    </ul>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if projects %}
+        {%- set featured = projects | selectattr('featured') | list -%}
+        {%- set archive = projects | rejectattr('featured') | list -%}
+        <section id="projects" class="section">
+            <h2 class="section__title">AI engineering &amp; strategic projects</h2>
+
+            {% if project_categories %}
+            <div class="filters" role="group" aria-label="Filter projects by category">
+                <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All <span class="filter__count">{{ featured | length }}</span></button>
+                {% for cat in project_categories %}
+                {%- set n = featured | selectattr('categories', 'contains', cat.id) | list | length -%}
+                {% if n %}<button type="button" class="filter" data-filter="{{ cat.id }}" aria-pressed="false">{{ cat.label }} <span class="filter__count">{{ n }}</span></button>{% endif %}
+                {% endfor %}
+            </div>
+            <p class="sr-only" id="filter-status" aria-live="polite"></p>
+            {% endif %}
+
+            <div class="cards">
+                {% for proj in featured %}
+                <article class="card" id="project-{{ proj.id }}" data-categories="{{ proj.categories | join(' ') }}">
+                    <header class="card__head">
+                        <div class="card__badges">
+                            {% for c in proj.categories %}{% for cat in project_categories if cat.id == c %}<span class="badge badge--{{ c }}">{{ cat.label }}</span>{% endfor %}{% endfor %}
+                        </div>
+                        <h3 class="card__title">{{ proj.title }}</h3>
+                        <p class="card__meta">{% if proj.subtitle %}{{ proj.subtitle }} · {% endif %}<time>{{ proj.start }}{% if proj.end and proj.end != proj.start %} – {{ proj.end }}{% endif %}</time></p>
+                    </header>
+
+                    {% if proj.role %}<p class="card__role"><strong>Role:</strong> {{ proj.role }}</p>{% endif %}
+                    {% if proj.summary %}<p class="card__summary">{{ proj.summary }}</p>{% endif %}
+
+                    {% if proj.metrics %}
+                    <dl class="metrics">
+                        {% for m in proj.metrics %}<div class="metric"><dd>{{ m.value }}</dd><dt>{{ m.label }}</dt></div>{% endfor %}
+                    </dl>
+                    {% endif %}
+
+                    {% if proj.stack %}
+                    <ul class="chips" aria-label="Technology stack">
+                        {% for s in proj.stack %}<li class="chip">{{ s }}</li>{% endfor %}
+                    </ul>
+                    {% endif %}
+
+                    {% if proj.highlights or proj.architecture or proj.lesson %}
+                    <details class="more">
+                        <summary>{% if proj.architecture %}Highlights &amp; architecture{% else %}Highlights{% endif %}</summary>
+                        <div class="more__body">
+                            {% if proj.highlights %}
+                            <ul class="bullets">
+                                {% for b in proj.highlights %}
+                                <li{% if b.heading %} class="bullets__head"{% endif %}>{% if b.label %}<strong>{{ b.label }}{% if not b.heading %}:{% endif %}</strong> {% endif %}{{ b.text }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% endif %}
+                            {% if proj.architecture %}
+                            <h4 class="more__title">How it works</h4>
+                            <ol class="flow">
+                                {% for step in proj.architecture %}<li>{{ step }}</li>{% endfor %}
+                            </ol>
+                            {% endif %}
+                            {% if proj.lesson %}<p class="lesson"><strong>Lesson:</strong> {{ proj.lesson }}</p>{% endif %}
+                        </div>
+                    </details>
+                    {% endif %}
+
+                    {% if proj.links or proj.note %}
+                    <footer class="card__foot">
+                        {% for link in proj.links %}<a class="link-btn" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
+                        {% if proj.note %}<span class="card__note">{{ proj.note }}</span>{% endif %}
+                    </footer>
+                    {% endif %}
+                </article>
+                {% endfor %}
+            </div>
+            <p class="empty-state" hidden>No projects in this category.</p>
+
+            {% if archive %}
+            <details class="archive" id="engagements" data-categories="{{ archive | map(attribute='categories') | map('join', ' ') | join(' ') }}">
+                <summary>All South Asia market engagements <span class="filter__count">{{ archive | length }}</span></summary>
+                <div class="archive__list">
+                    {% for proj in archive %}
+                    <article class="entry" data-categories="{{ proj.categories | join(' ') }}">
+                        <div class="entry__head">
+                            <h3 class="entry__title">{{ proj.title }}</h3>
+                            <time class="entry__date">{{ proj.start }}{% if proj.end and proj.end != proj.start %} – {{ proj.end }}{% endif %}</time>
+                        </div>
+                        {% if proj.summary %}<p class="entry__summary">{{ proj.summary }}</p>{% endif %}
+                        {% if proj.highlights %}
+                        <details class="more more--compact">
+                            <summary>Scale, delivery and impact</summary>
+                            <ul class="bullets">
+                                {% for b in proj.highlights %}
+                                <li{% if b.heading %} class="bullets__head"{% endif %}>{% if b.label %}<strong>{{ b.label }}{% if not b.heading %}:{% endif %}</strong> {% endif %}{{ b.text }}</li>
+                                {% endfor %}
+                            </ul>
+                        </details>
+                        {% endif %}
+                    </article>
+                    {% endfor %}
+                </div>
+            </details>
+            {% endif %}
+        </section>
+        {% endif %}
+
+        {% if overrides.get('module_progression') %}
+        <section id="journey" class="section">
+            <h2 class="section__title">NTU AI Engineering journey</h2>
+            <p class="section__lead">Each module added one layer, from AI workflows to a deployed, tested product.</p>
+            <ol class="timeline">
+                {% for m in overrides.get('module_progression', []) %}
+                <li class="timeline__item">
+                    <span class="timeline__num" aria-hidden="true">{{ m.number }}</span>
+                    <div class="timeline__body">
+                        <h3 class="timeline__title">Module {{ m.number }} · {{ m.title }}</h3>
+                        <p><strong>Learned:</strong> {{ m.knowledge }}</p>
+                        <p><strong>Evidence:</strong> {{ m.evidence }}</p>
+                    </div>
+                </li>
+                {% endfor %}
+            </ol>
+        </section>
+        {% endif %}
+
+        {% if positions %}
+        <section id="experience" class="section">
+            <h2 class="section__title">Experience</h2>
+            <ol class="jobs">
+                {% for job in positions %}
+                <li class="job">
+                    <div class="job__head">
+                        <h3 class="job__title">{{ job.title }} <span class="job__company">· {{ job.company }}</span></h3>
+                        <time class="job__date">{{ job.start }} – {{ job.end }}</time>
+                    </div>
+                    {% if job.bullets %}
+                    <ul class="bullets">
+                        {% for b in job.bullets[:4] %}
+                        <li{% if b.heading %} class="bullets__head"{% endif %}>{% if b.label %}<strong>{{ b.label }}{% if not b.heading %}:{% endif %}</strong> {% endif %}{{ b.text }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% if job.bullets | length > 4 %}
+                    <details class="more more--compact">
+                        <summary>Show {{ job.bullets | length - 4 }} more</summary>
+                        <ul class="bullets">
+                            {% for b in job.bullets[4:] %}
+                            <li{% if b.heading %} class="bullets__head"{% endif %}>{% if b.label %}<strong>{{ b.label }}{% if not b.heading %}:{% endif %}</strong> {% endif %}{{ b.text }}</li>
+                            {% endfor %}
+                        </ul>
+                    </details>
+                    {% endif %}
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ol>
+        </section>
+        {% endif %}
+
+        {% if honors %}
+        <section id="honors" class="section">
+            <h2 class="section__title">Honors &amp; awards</h2>
+            <ul class="check-list">
+                {% for honor in honors %}
+                <li><strong>{{ honor.get('Title', '') }}</strong>{% if honor.get('Issued On') %} ({{ honor.get('Issued On') }}){% endif %}{% if honor.get('Description') %} — {{ honor.get('Description') }}{% endif %}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+    </main>
+
+    <aside id="credentials" class="sidebar" aria-label="Credentials">
+        {% if overrides.get('tech_stack') %}
+        <section class="side-section">
+            <h2 class="side-title">NTU AI Engineering stack</h2>
+            {% for category, items in overrides.get('tech_stack', {}).items() %}
+            <div class="tech-group">
+                <h3 class="tech-group__title">{{ category }}</h3>
+                <ul class="chips chips--tech">{% for tech in items %}<li class="chip">{{ tech }}</li>{% endfor %}</ul>
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if education %}
+        <section class="side-section">
+            <h2 class="side-title">Education</h2>
+            {% for edu in education %}
+            <div class="edu{% if loop.first %} edu--highlight{% endif %}">
+                <p class="edu__school">{{ edu.get('School Name', '') }}</p>
+                <p class="edu__degree">{{ edu.get('Degree Name', '') }}</p>
+                <p class="edu__date">{{ edu.get('Start Date', '') }}{% if edu.get('End Date') %} – {{ edu.get('End Date') }}{% endif %}</p>
+                {% if edu.bullets %}
+                <details class="more more--compact">
+                    <summary>Details</summary>
+                    <ul class="bullets bullets--small">
+                        {% for b in edu.bullets %}<li>{% if b.label %}<strong>{{ b.label }}{% if not b.heading %}:{% endif %}</strong> {% endif %}{{ b.text }}</li>{% endfor %}
+                    </ul>
+                </details>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if certifications %}
+        <details class="accordion side-section">
+            <summary class="side-title">Certifications <span class="count">{{ certifications | length }}</span></summary>
+            <ul class="side-list">
+                {% for cert in certifications %}
+                <li>
+                    <span class="side-list__name">{% if cert.get('Url') %}<a href="{{ cert.get('Url') }}" target="_blank" rel="noopener">{{ cert.get('Name', '') }}</a>{% else %}{{ cert.get('Name', '') }}{% endif %}</span>
+                    <span class="side-list__meta">{{ cert.get('Authority', '') }}{% if cert.get('Started On') %} · {{ cert.get('Started On') }}{% endif %}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </details>
+        {% endif %}
+
+        {% if skills %}
+        <details class="accordion side-section">
+            <summary class="side-title">Core competencies <span class="count">{{ skills | length }}</span></summary>
+            <label class="skill-search">
+                <span class="sr-only">Search competencies</span>
+                <input type="search" id="skill-filter" placeholder="Search competencies" autocomplete="off">
+            </label>
+            <ul class="chips chips--skills" id="skill-list">
+                {% for skill in skills %}<li class="chip">{{ skill }}</li>{% endfor %}
+            </ul>
+        </details>
+        {% endif %}
+
+        {% if courses %}
+        <details class="accordion side-section">
+            <summary class="side-title">Courses <span class="count">{{ courses | length }}</span></summary>
+            <ul class="side-list">
+                {% for course in courses %}
+                <li><span class="side-list__name">{{ course.get('Name', '') }}</span>{% if course.get('Number') %}<span class="side-list__meta">{{ course.get('Number') }}</span>{% endif %}</li>
+                {% endfor %}
+            </ul>
+        </details>
+        {% endif %}
+
+        {% if languages %}
+        <section class="side-section">
+            <h2 class="side-title">Languages</h2>
+            <ul class="side-list">
+                {% for lang in languages %}
+                <li><span class="side-list__name">{{ lang.get('Name', '') }}</span>{% if lang.get('Proficiency') %}<span class="side-list__meta">{{ lang.get('Proficiency') }}</span>{% endif %}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+    </aside>
 </div>
+
+<footer class="site-footer">
+    <p>Built from LinkedIn data with Python, Jinja2 and GitHub Actions · Updated {{ build_date }}</p>
+</footer>
+
+<script>
+(function () {
+    var root = document.documentElement;
+
+    /* Theme toggle, remembered across visits. */
+    var toggle = document.getElementById('theme-toggle');
+    function syncToggle() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        toggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    syncToggle();
+    toggle.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        syncToggle();
+    });
+
+    /* Project category filters. */
+    var filters = document.querySelectorAll('.filter');
+    var cards = document.querySelectorAll('.card[data-categories]');
+    var archive = document.getElementById('engagements');
+    var empty = document.querySelector('.empty-state');
+    var status = document.getElementById('filter-status');
+    function applyFilter(cat, label) {
+        var shown = 0;
+        cards.forEach(function (card) {
+            var match = cat === 'all' || card.dataset.categories.split(' ').indexOf(cat) !== -1;
+            card.hidden = !match;
+            if (match) shown++;
+        });
+        if (archive) {
+            var archiveMatch = cat === 'all' || archive.dataset.categories.split(' ').indexOf(cat) !== -1;
+            archive.hidden = !archiveMatch;
+            if (cat !== 'all' && archiveMatch) archive.open = true;
+        }
+        if (empty) empty.hidden = shown > 0;
+        if (status) status.textContent = shown + ' projects shown for ' + label;
+    }
+    filters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            filters.forEach(function (b) { b.classList.remove('is-active'); b.setAttribute('aria-pressed', 'false'); });
+            btn.classList.add('is-active');
+            btn.setAttribute('aria-pressed', 'true');
+            applyFilter(btn.dataset.filter, btn.firstChild.textContent.trim());
+        });
+    });
+
+    /* Competency search inside the accordion. */
+    var skillInput = document.getElementById('skill-filter');
+    if (skillInput) {
+        var skills = document.querySelectorAll('#skill-list .chip');
+        skillInput.addEventListener('input', function () {
+            var q = skillInput.value.trim().toLowerCase();
+            skills.forEach(function (s) { s.hidden = q && s.textContent.toLowerCase().indexOf(q) === -1; });
+        });
+    }
+
+    /* Highlight the nav link for the section in view. */
+    var links = document.querySelectorAll('.topnav__links a');
+    if ('IntersectionObserver' in window) {
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting && map[entry.target.id]) {
+                    links.forEach(function (a) { a.removeAttribute('aria-current'); });
+                    map[entry.target.id].setAttribute('aria-current', 'true');
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) observer.observe(el); });
+    }
+
+    /* Print: show every project and open every collapsed section, then restore. */
+    var opened = [];
+    window.addEventListener('beforeprint', function () {
+        opened = [];
+        document.querySelectorAll('details:not([open])').forEach(function (d) {
+            if (d.closest('.entry')) return; /* engagements print as one-line summaries */
+            d.open = true; opened.push(d);
+        });
+        cards.forEach(function (c) { c.hidden = false; });
+        if (archive) archive.hidden = false;
+        document.querySelectorAll('#skill-list .chip').forEach(function (s) { s.hidden = false; });
+    });
+    window.addEventListener('afterprint', function () {
+        opened.forEach(function (d) { d.open = false; });
+        var active = document.querySelector('.filter.is-active');
+        if (active) applyFilter(active.dataset.filter, active.firstChild.textContent.trim());
+    });
+    document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
+})();
+</script>
 </body>
 </html>
