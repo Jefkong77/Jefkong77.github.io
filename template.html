@@ -248,6 +248,19 @@
                 {% endfor %}
             </section>
             {% endif %}
-
+            
             {% if honors %}
             <section>
+                <h2>Honors & Awards</h2>
+                <ul class="summary-list">
+                    {% for honor in honors %}
+                    <li><strong>{{ honor.get('Title', '') }}</strong> {% if honor.get('Issued On') %}({{ honor.get('Issued On') }}){% endif %} {% if honor.get('Description') %}— {{ honor.get('Description') }}{% endif %}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+        </main>
+    </div>
+</div>
+</body>
+</html>
