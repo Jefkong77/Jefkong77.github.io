@@ -21,7 +21,7 @@ courses_df = load_csv("Courses.csv")
 honors_df = load_csv("Honors.csv")
 languages_df = load_csv("Languages.csv")
 
-profile = profile_df.iloc.to_dict() if not profile_df.empty else {}
+profile = profile_df.iloc[0].to_dict() if not profile_df.empty else {}
 
 # Load custom overrides to spotlight NTU coding skills & crisp summary
 overrides = {}
