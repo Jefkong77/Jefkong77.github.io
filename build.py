@@ -119,6 +119,36 @@ def clean_title(value):
     return title.strip(" .")
 
 
+YOUTUBE_RE = re.compile(r"(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/))([A-Za-z0-9_-]{11})")
+
+
+def normalise_video(raw):
+    """Accept a YouTube link (any format) or a path/URL to an .mp4/.webm file.
+
+    Returns None when no video is set, so the card shows nothing.
+    """
+    if not isinstance(raw, dict):
+        raw = {"url": raw or ""}
+    url = collapse(raw.get("url", ""))
+    if not url:
+        return None
+    video = {
+        "title": collapse(clean_text(raw.get("title", ""))) or "Project demo",
+        "duration": collapse(raw.get("duration", "")),
+        "poster": collapse(raw.get("poster", "")),
+        "url": url,
+        "youtube_id": "",
+        "file": "",
+    }
+    match = YOUTUBE_RE.search(url)
+    if match:
+        video["youtube_id"] = match.group(1)
+        video["url"] = f"https://www.youtube.com/watch?v={match.group(1)}"
+    elif re.search(r"\.(mp4|webm)(\?|$)", url, re.I):
+        video["file"] = url
+    return video
+
+
 def slugify(value):
     slug = re.sub(r"[^a-z0-9]+", "-", collapse(clean_text(value)).lower()).strip("-")
     return slug[:60] or "item"
@@ -188,6 +218,7 @@ def normalise_project(raw, default_categories=None, source="override"):
         "lesson": collapse(clean_text(raw.get("lesson", ""))),
         "links": links,
         "note": collapse(clean_text(raw.get("note", ""))),
+        "video": normalise_video(raw.get("video")),
         "featured": source == "override",
         "sort_key": parse_month(raw.get("Finished On", "") or raw.get("Started On", "")),
     }

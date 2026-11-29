@@ -190,6 +190,22 @@
                     <p class="card__summary">A complaint-triage assistant for a logistics client: it reads a customer email, identifies the right order across two legacy systems, gathers cited evidence and recommends a resolution under the client&#39;s own policy, or says when the data cannot answer.</p>
 
                     
+                    <figure class="video">
+                        
+                        <a class="video__facade" href="https://www.youtube.com/watch?v=fP-MoYFZdJs" target="_blank" rel="noopener"
+                           data-youtube="fP-MoYFZdJs" data-title="Merlion Express live demo">
+                            <img src="https://i.ytimg.com/vi/fP-MoYFZdJs/hqdefault.jpg"
+                                 alt="" loading="lazy" width="480" height="270">
+                            <span class="video__play" aria-hidden="true"></span>
+                            <span class="sr-only">Play video: Merlion Express live demo</span>
+                        </a>
+                        
+                        <figcaption class="video__caption">Merlion Express live demo
+                            <a class="video__print-link" href="https://www.youtube.com/watch?v=fP-MoYFZdJs">https://www.youtube.com/watch?v=fP-MoYFZdJs</a></figcaption>
+                    </figure>
+                    
+
+                    
                     <dl class="metrics">
                         <div class="metric"><dd>25,833</dd><dt>orders across V1 and V2 systems</dt></div><div class="metric"><dd>60,000</dd><dt>GPS pings</dt></div><div class="metric"><dd>90 + 80</dd><dt>complaint emails and POD scans</dt></div><div class="metric"><dd>505 → 500</dd><dt>case rows reconciled to clean cases</dt></div>
                     </dl>
@@ -254,6 +270,8 @@
                     <p class="card__summary">A live React app that helps Singapore SMEs discover, verify and prioritise business opportunities across Indian states and sectors, turning SBF market-entry knowledge into a decision tool.</p>
 
                     
+
+                    
                     <dl class="metrics">
                         <div class="metric"><dd>12</dd><dt>curated records</dt></div><div class="metric"><dd>12</dd><dt>fields in the data contract</dt></div><div class="metric"><dd>10/10</dd><dt>Vitest and Testing Library tests passing</dt></div><div class="metric"><dd>4</dd><dt>user journeys</dt></div>
                     </dl>
@@ -312,6 +330,8 @@
 
                     <p class="card__role"><strong>Role:</strong> Individual assignment</p>
                     <p class="card__summary">A layered Java task-management API with a Spring AI summary endpoint, containerised and shipped to Render through a security-gated GitHub Actions pipeline, with all four core tasks and five stretch goals completed.</p>
+
+                    
 
                     
                     <dl class="metrics">
@@ -376,6 +396,8 @@
                     <p class="card__summary">One customer CRM carried through the whole course: a React frontend, a Spring Boot and PostgreSQL backend secured with JWT, containerised with Docker Compose and deployed to Render and Netlify.</p>
 
                     
+
+                    
                     <dl class="metrics">
                         <div class="metric"><dd>3</dd><dt>modules, one codebase</dt></div><div class="metric"><dd>4</dd><dt>integration mismatches fixed</dt></div><div class="metric"><dd>2</dd><dt>containers: API and PostgreSQL</dt></div>
                     </dl>
@@ -438,6 +460,8 @@
                     <p class="card__summary">A progression from a single drafting node to multi-agent workflows: routing, tool calling, PDF retrieval, human approval, persistent sessions and a research-routed blog writer with parallel workers.</p>
 
                     
+
+                    
                     <dl class="metrics">
                         <div class="metric"><dd>12</dd><dt>Module 1 notebooks</dt></div><div class="metric"><dd>11</dd><dt>Module 5 notebooks</dt></div><div class="metric"><dd>5</dd><dt>core agent patterns</dt></div>
                     </dl>
@@ -498,6 +522,8 @@
 
                     <p class="card__role"><strong>Role:</strong> Market Advisor, South Asia</p>
                     <p class="card__summary">End-to-end design and delivery of bilateral missions and ministerial roundtables that help Singapore companies validate market entry into India and Sri Lanka.</p>
+
+                    
 
                     
                     <dl class="metrics">
@@ -1597,6 +1623,20 @@
             btn.classList.add('is-active');
             btn.setAttribute('aria-pressed', 'true');
             applyFilter(btn.dataset.filter, btn.firstChild.textContent.trim());
+        });
+    });
+
+    /* Video: load the YouTube player only when clicked (keeps the page fast and cookie-free until then). */
+    document.querySelectorAll('.video__facade').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            var iframe = document.createElement('iframe');
+            iframe.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.youtube + '?autoplay=1&rel=0';
+            iframe.title = link.dataset.title || 'Project demo';
+            iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+            iframe.allowFullscreen = true;
+            iframe.className = 'video__frame';
+            link.replaceWith(iframe);
         });
     });
 
