@@ -1,18 +1,69 @@
 {
-  "headline": "AI-Enabled Market Strategist & Python Developer | NTU-Trained Builder | Cross-Border Growth",
+  "photo": "Photo Profile.jpeg",
+  "headline": "AI-Enabled Market Strategist & Full-Stack AI Engineer | NTU PACE SCTP AI Engineering | Cross-Border Growth",
   "summary_bullets": [
-    "Bridge international business strategy with hands-on software engineering, data automation (Python, Pandas, Jinja2), and AI-driven workflows.",
-    "Trained in coding and software development at Nanyang Technological University (NTU), building automated tools and data pipelines.",
-    "Market Advisor at Singapore Business Federation (SBF) driving Singapore–South Asia expansion across semiconductors, electronics, biotech, and infrastructure.",
-    "13+ years in adult learning & instructional design, translating complex technical and regulatory landscapes into actionable growth."
+    "Hybrid Market Strategist & Full-Stack AI Engineer combining international business expansion and adult learning leadership with end-to-end software and AI engineering.",
+    "Completed NTU PACE SCTP Advanced Professional Certificate in AI Engineering (Cohort 1F, Sep–Nov 2026), building LangGraph agents, RAG pipelines, React 19 frontends, Java 21 / Spring Boot APIs, and DevSecOps cloud deployments.",
+    "Market Advisor at Singapore Business Federation (SBF) driving Singapore–South Asia expansion across semiconductors, electronics, biotech, and green infrastructure.",
+    "Proven builder who turns complex domain challenges into trustworthy, evidence-backed software—including the Merlion Express AI complaint-triage capstone and India Opportunity Navigator."
   ],
-  "featured_tech": [
-    "Python",
-    "Pandas & ETL Pipelines",
-    "Jinja2",
-    "Git & GitHub Actions",
-    "HTML5 / CSS3",
-    "AI Workflow Automation",
-    "Data Analysis"
+  "ntu_education": {
+    "School Name": "Nanyang Technological University (NTU PACE)",
+    "Degree Name": "SCTP Advanced Professional Certificate in AI Engineering (Cohort 1F)",
+    "Start Date": "Sep 2026",
+    "End Date": "Nov 2026"
+  },
+  "tech_stack": {
+    "AI & Agents": ["Python", "LangGraph", "LangChain", "OpenAI API", "FAISS (RAG)", "Pydantic", "Spring AI", "Streamlit", "Tavily"],
+    "Frontend": ["React 19", "TypeScript", "JavaScript (ES6+)", "Vite 8", "Next.js", "React Router", "React Native / Expo"],
+    "Backend & Data": ["Java 21", "Spring Boot", "FastAPI", "PostgreSQL", "MySQL 8", "SQLite", "Pandas", "JPA / Hibernate"],
+    "DevSecOps & Cloud": ["Docker & Compose", "GitHub Actions", "CircleCI", "Spring Security & JWT", "Trivy / OWASP / Snyk", "Render / Netlify / Vercel"]
+  },
+  "featured_projects": [
+    {
+      "Title": "Merlion Express — AI Complaint-Triage Assistant (NTU Module 5 Capstone)",
+      "Started On": "Nov 2026",
+      "Finished On": "Nov 2026",
+      "Url": "",
+      "Repo": "",
+      "Stack": "React 19 · Vite 8 · FastAPI · MySQL 8 · FAISS · SQLite · Docker Compose",
+      "Description": "Forward-deployed 5-person capstone for a logistics client reconciling 25,833 orders across legacy V1/V2 systems, 60,000 GPS pings, 90 complaint emails, and 80 POD scans. As Developer D, owned the React 19 customer triage journey, ambiguous-order disambiguation, clickable evidence citations, weekly insights dashboard, live-SQL acceptance testing (19 & 22 Nov), and the 5-minute client pitch."
+    },
+    {
+      "Title": "India Opportunity Navigator (NTU Module 2 Solo Project)",
+      "Started On": "Oct 2026",
+      "Finished On": "Oct 2026",
+      "Url": "https://netlify.app",
+      "Repo": "https://github.com",
+      "Stack": "React · React Router · Vite · MockAPI · Vitest · Netlify",
+      "Description": "Live web app translating SBF South Asia market-entry expertise into an interactive SME decision tool with a 12-field data contract, multi-criteria search/filtering, evidence links, and drag-and-drop localStorage shortlisting. Verified with 10 Vitest & React Testing Library tests."
+    },
+    {
+      "Title": "TaskFlow API & Cloud DevSecOps Pipeline (NTU Modules 3 & 4)",
+      "Started On": "Oct 2026",
+      "Finished On": "Nov 2026",
+      "Url": "https://github.com",
+      "Repo": "https://github.com",
+      "Stack": "Java 21 · Spring Boot · Spring AI · Docker · GitHub Actions · Trivy · OWASP · Render",
+      "Description": "Layered RESTful task management service with a Spring AI structured-output summary endpoint (28 JUnit/MockMvc tests, 38/38 Postman assertions), containerised via multi-stage Docker builds, and shipped to Render & Netlify through a GitHub Actions DevSecOps pipeline (gitleaks, OWASP Dependency-Check, checksum-pinned Trivy)."
+    },
+    {
+      "Title": "EasyInvoice — B2B Peppol/InvoiceNow Management System (NTU Module 2 Group)",
+      "Started On": "Oct 2026",
+      "Finished On": "Oct 2026",
+      "Url": "https://github.com",
+      "Repo": "https://github.com",
+      "Stack": "React · Vite · Context API · Vitest · GitHub Actions · Vercel",
+      "Description": "Role-based B2B invoicing simulation (VIEW_ONLY vs EDIT) supporting 9% GST calculations, UEN validation, PayNow workflows, and live FX reference data—verified with 37 automated Vitest tests and deployed to Vercel."
+    },
+    {
+      "Title": "SBF Cross-Border Market Advisory & Trade Missions (Singapore – South Asia)",
+      "Started On": "Jul 2024",
+      "Finished On": "Present",
+      "Url": "",
+      "Repo": "",
+      "Stack": "Semiconductors · Electronics · Biotech · Green Infrastructure · G2B & B2B Facilitation",
+      "Description": "Led end-to-end design and execution of flagship bilateral missions and ministerial roundtables—including missions to Gujarat & Telangana (22 delegates, 8.21/10 satisfaction) and Bangalore & New Delhi, plus high-level roundtables with India's PM Shri Narendra Modi, Commerce Minister Piyush Goyal, Telangana CM Revanth Reddy, and Port City Colombo."
+    }
   ]
 }
