@@ -261,7 +261,13 @@
       ],
       "lesson": "A fluent answer can still describe the wrong parcel. The right behaviour is to ask the operator to choose, keep that choice, cite only the chosen order's records and disclose what is missing.",
       "links": [],
-      "note": "Course repository is private to the NTU cohort."
+      "note": "Course repository is private to the NTU cohort.",
+      "video": {
+        "url": "https://youtu.be/fP-MoYFZdJs",
+        "title": "Merlion Express live demo",
+        "duration": "",
+        "poster": ""
+      }
     },
     {
       "id": "india-navigator",

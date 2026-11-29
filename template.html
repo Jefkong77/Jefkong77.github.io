@@ -140,6 +140,29 @@
                     {% if proj.role %}<p class="card__role"><strong>Role:</strong> {{ proj.role }}</p>{% endif %}
                     {% if proj.summary %}<p class="card__summary">{{ proj.summary }}</p>{% endif %}
 
+                    {% if proj.video %}
+                    <figure class="video">
+                        {% if proj.video.youtube_id %}
+                        <a class="video__facade" href="{{ proj.video.url }}" target="_blank" rel="noopener"
+                           data-youtube="{{ proj.video.youtube_id }}" data-title="{{ proj.video.title }}">
+                            <img src="{{ proj.video.poster or ('https://i.ytimg.com/vi/' ~ proj.video.youtube_id ~ '/hqdefault.jpg') }}"
+                                 alt="" loading="lazy" width="480" height="270">
+                            <span class="video__play" aria-hidden="true"></span>
+                            <span class="sr-only">Play video: {{ proj.video.title }}</span>
+                        </a>
+                        {% elif proj.video.file %}
+                        <video controls preload="none" playsinline {% if proj.video.poster %}poster="{{ proj.video.poster }}"{% endif %}>
+                            <source src="{{ proj.video.file }}" type="video/{{ 'webm' if proj.video.file.lower().endswith('.webm') else 'mp4' }}">
+                            <a href="{{ proj.video.file }}">Download the demo video</a>
+                        </video>
+                        {% else %}
+                        <a class="link-btn" href="{{ proj.video.url }}" target="_blank" rel="noopener">Watch the demo ↗</a>
+                        {% endif %}
+                        <figcaption class="video__caption">{{ proj.video.title }}{% if proj.video.duration %} · {{ proj.video.duration }}{% endif %}
+                            <a class="video__print-link" href="{{ proj.video.url }}">{{ proj.video.url }}</a></figcaption>
+                    </figure>
+                    {% endif %}
+
                     {% if proj.metrics %}
                     <dl class="metrics">
                         {% for m in proj.metrics %}<div class="metric"><dd>{{ m.value }}</dd><dt>{{ m.label }}</dt></div>{% endfor %}
@@ -413,6 +436,20 @@
             btn.classList.add('is-active');
             btn.setAttribute('aria-pressed', 'true');
             applyFilter(btn.dataset.filter, btn.firstChild.textContent.trim());
+        });
+    });
+
+    /* Video: load the YouTube player only when clicked (keeps the page fast and cookie-free until then). */
+    document.querySelectorAll('.video__facade').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            var iframe = document.createElement('iframe');
+            iframe.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.youtube + '?autoplay=1&rel=0';
+            iframe.title = link.dataset.title || 'Project demo';
+            iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+            iframe.allowFullscreen = true;
+            iframe.className = 'video__frame';
+            link.replaceWith(iframe);
         });
     });
 
