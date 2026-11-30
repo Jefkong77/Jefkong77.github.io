@@ -346,7 +346,8 @@ def main():
     profile = {k: clean_text(v) for k, v in profile_df.iloc[0].to_dict().items()} if not profile_df.empty else {}
 
     position_overrides = overrides.get("position_overrides", {})
-    positions = [normalise_position(r, position_overrides) for r in records(load_csv("Positions.csv"))]
+    positions = [normalise_position(r, position_overrides)
+                 for r in overrides.get("extra_positions", []) + records(load_csv("Positions.csv"))]
 
     education = [normalise_education(r) for r in records(load_csv("Education.csv"))]
     if overrides.get("ntu_education"):
@@ -373,6 +374,8 @@ def main():
         # Reviewed wording corrections (for example a confirmed outcome) applied on top of the LinkedIn text.
         replacements = overrides.get("text_replacements", {})
         rows = records(load_csv("Projects.csv"))
+        skip = [m.lower() for m in overrides.get("exclude_linkedin_markers", [])]
+        rows = [r for r in rows if not any(m in r.get("Title", "").lower() for m in skip)]
         for row in rows:
             for old, new in replacements.items():
                 row["Description"] = clean_text(row.get("Description", "")).replace(old, new)

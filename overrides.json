@@ -47,7 +47,7 @@
   "summary_bullets": [
     "Translates business questions into end-to-end builds: the workflow, the interface, the AI and data backend, and the evidence that makes the result trustworthy.",
     "Completed the NTU PACE SCTP Advanced Professional Certificate in AI Engineering (Cohort 1F, Sep–Nov 2026): LangGraph agents, RAG, React 19, Java 21 and Spring Boot APIs, Spring AI, and DevSecOps cloud deployment.",
-    "Market Advisor (South Asia) at the Singapore Business Federation until Nov 2026: designed bilateral missions and roundtables across semiconductors, electronics, biotech and green infrastructure.",
+    "Market Advisor (South Asia) at the Singapore Business Federation until Nov 2026, designing bilateral missions and roundtables; since Aug 2026, an independent mentor under ASEAN SEDP Elevate, advising Bumi Journey on entering Singapore and Malaysia.",
     "Owned the customer-facing React journey and acceptance testing for Merlion Express, an AI complaint-triage capstone verified against live SQL data, and co-built India Opportunity Navigator from SBF market-entry expertise."
   ],
   "ntu_education": {
@@ -591,6 +591,59 @@
         }
       ],
       "contribution": "Result: eight of the 15 participating companies formed business partnerships through the Gujarat and Telangana mission (Apr 2025)."
+    },
+    {
+      "id": "bumi-journey",
+      "Title": "Bumi Journey: Market-Entry Advisory and Mentoring",
+      "Subtitle": "ASEAN SEDP Elevate · Independent mentor · Singapore and Malaysia",
+      "Started On": "Aug 2026",
+      "Finished On": "",
+      "categories": [
+        "market"
+      ],
+      "role": "Independent mentor, in a personal capacity (not part of SBF)",
+      "Stack": [
+        "Market readiness",
+        "Customer segmentation",
+        "Partner strategy",
+        "B2B value proposition",
+        "Go-to-market planning"
+      ],
+      "summary": "I mentor Bumi Journey on its expansion into Singapore and Malaysia: assessing market readiness, prioritising corporate customer segments and identifying strategic partners.",
+      "contribution": "My first independent mentoring engagement, under the ASEAN SEDP Elevate programme for growing social enterprises.",
+      "metrics": [
+        {
+          "value": "2",
+          "label": "target markets: Singapore and Malaysia"
+        },
+        {
+          "value": "3",
+          "label": "advisory areas: readiness, entry, conversion"
+        },
+        {
+          "value": "90-day",
+          "label": "action plan for outreach and lead generation"
+        }
+      ],
+      "highlights": [
+        "Assess market readiness: commercial readiness, target markets, corporate customer profiles, product priorities, entry assumptions and key risks.",
+        "In Singapore, help the team decide which corporate accounts to approach first, what value Bumi Journey can offer them and what a pilot with a local partner could look like.",
+        "Evaluate entry models and identify priority strategic partners and corporate accounts, refining the B2B value proposition.",
+        "Turn those decisions into a 90-day action plan covering partner outreach, corporate lead generation and follow-up."
+      ],
+      "architecture": [
+        "Diagnose: market readiness and market insights",
+        "Choose: entry model, priority partners and corporate accounts",
+        "Activate: positioning, lead generation and a measurable 90-day plan"
+      ],
+      "lesson": "Market-entry advice is only useful once it becomes a short list of accounts, a partner to pilot with and a plan the team can run.",
+      "links": [
+        {
+          "label": "About ASEAN SEDP Elevate",
+          "url": "https://aseansedp.org/asean-sedp-elevate/",
+          "card": true
+        }
+      ]
     }
   ],
   "photo_small": "portrait-336.webp",
@@ -654,5 +707,17 @@
   ],
   "text_replacements": {
     "8 companies identified potential business partners": "8 companies formed business partnerships"
-  }
+  },
+  "exclude_linkedin_markers": [
+    "Bumi Journey"
+  ],
+  "extra_positions": [
+    {
+      "Company Name": "ASEAN SEDP Elevate (independent capacity)",
+      "Title": "Mentor, Market-Entry Advisory",
+      "Started On": "Aug 2026",
+      "Finished On": "",
+      "Description": "✅ Mentor Bumi Journey on its expansion into Singapore and Malaysia, in a personal capacity separate from SBF. ✅ Assess market readiness, prioritise corporate customer segments and identify strategic partners. ✅ Help the team turn those decisions into a 90-day action plan covering partner outreach, corporate lead generation and follow-up."
+    }
+  ]
 }
