@@ -1,5 +1,13 @@
 {%- set full_name = (profile.get('First Name', '') ~ ' ' ~ profile.get('Last Name', '')) | trim -%}
 {%- set headline = overrides.get('headline') or profile.get('Headline', '') -%}
+{%- set site_url = (overrides.get('site_url') or '') | trim -%}
+{%- if site_url and not site_url.endswith('/') %}{% set site_url = site_url ~ '/' %}{% endif -%}
+{%- macro bullet_items(items) -%}
+{%- for b in items %}
+<li{% if b.heading %} class="bullets__head"{% endif %}>{% if b.label %}<strong>{{ b.label }}{% if not b.heading %}:{% endif %}</strong> {% endif %}{{ b.text }}</li>
+{%- endfor %}
+{%- endmacro -%}
+{%- macro date_range(item) -%}{{ item.start }}{% if item.end and item.end != item.start %} – {{ item.end }}{% endif %}{%- endmacro -%}
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -8,10 +16,17 @@
     <title>{{ overrides.get('site_title') or (full_name ~ ' | AI Engineer & Market Strategist') }}</title>
     <meta name="description" content="{{ overrides.get('meta_description') or headline }}">
     <meta name="color-scheme" content="light dark">
-    <meta property="og:title" content="{{ full_name }}">
-    <meta property="og:description" content="{{ overrides.get('positioning') or headline }}">
+    {% if site_url %}<link rel="canonical" href="{{ site_url }}">{% endif %}
     <meta property="og:type" content="profile">
-    {% if overrides.get('photo') %}<meta property="og:image" content="{{ overrides.get('photo') | urlencode }}">{% endif %}
+    <meta property="og:title" content="{{ overrides.get('site_title') or full_name }}">
+    <meta property="og:description" content="{{ overrides.get('positioning') or headline }}">
+    {% if site_url %}<meta property="og:url" content="{{ site_url }}">{% endif %}
+    {%- set og_image = overrides.get('og_image') or overrides.get('photo') -%}
+    {% if og_image %}
+    <meta property="og:image" content="{{ site_url }}{{ og_image | urlencode }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ site_url }}{{ og_image | urlencode }}">
+    {% endif %}
     <script>
         /* Set the theme before first paint to avoid a flash: saved choice, else the OS setting. */
         (function () {
@@ -32,8 +47,8 @@
         <a class="brand" href="#top" aria-label="Back to top">{{ profile.get('First Name', '')[:1] }}{{ profile.get('Last Name', '')[:1] }}</a>
         <ul class="topnav__links">
             <li><a href="#profile">Profile</a></li>
-            {% if overrides.get('capability_pillars') %}<li><a href="#capabilities">Capabilities</a></li>{% endif %}
             {% if projects %}<li><a href="#projects">Projects</a></li>{% endif %}
+            {% if overrides.get('capability_pillars') %}<li><a href="#capabilities">Capabilities</a></li>{% endif %}
             {% if overrides.get('module_progression') %}<li><a href="#journey">NTU Journey</a></li>{% endif %}
             {% if positions %}<li><a href="#experience">Experience</a></li>{% endif %}
             <li><a href="#credentials">Credentials</a></li>
@@ -51,7 +66,7 @@
 <header class="hero" id="top">
     <div class="hero__inner">
         {% if overrides.get('photo') %}
-        <img src="{{ overrides.get('photo') | urlencode }}" alt="Portrait of {{ full_name }}" class="hero__photo" width="132" height="132">
+        <img src="{{ overrides.get('photo') | urlencode }}" alt="Portrait of {{ full_name }}" class="hero__photo" width="112" height="112">
         {% endif %}
         <div class="hero__text">
             <p class="eyebrow">{{ clean_location }}</p>
@@ -66,56 +81,40 @@
             </ul>
             {% endif %}
         </div>
+        {% if hero_stats %}
+        <dl class="stats">
+            {% for stat in hero_stats %}
+            <div class="stat"><dt>{{ stat.label }}</dt><dd>{{ stat.value }}</dd></div>
+            {% endfor %}
+        </dl>
+        {% endif %}
     </div>
-    {% if hero_stats %}
-    <dl class="stats">
-        {% for stat in hero_stats %}
-        <div class="stat"><dt>{{ stat.label }}</dt><dd>{{ stat.value }}</dd></div>
-        {% endfor %}
-    </dl>
-    {% endif %}
 </header>
 
-<div class="layout">
-    <main id="main" class="main">
+<main id="main" class="main">
 
-        <section id="profile" class="section">
-            <h2 class="section__title">Executive profile</h2>
-            {% if overrides.get('summary_bullets') %}
-            <ul class="check-list">
-                {% for bullet in overrides.get('summary_bullets', []) %}<li>{{ bullet }}</li>{% endfor %}
-            </ul>
-            {% elif profile.get('Summary') %}
-            <p class="prose">{{ profile.get('Summary') }}</p>
-            {% endif %}
-        </section>
-
-        {% if overrides.get('capability_pillars') %}
-        <section id="capabilities" class="section">
-            <h2 class="section__title">Capability showcase</h2>
-            <p class="section__lead">Six capabilities, each backed by work you can check.</p>
-            <div class="pillars">
-                {% for pillar in overrides.get('capability_pillars', []) %}
-                <article class="pillar">
-                    <span class="pillar__num" aria-hidden="true">{{ '%02d' % loop.index }}</span>
-                    <h3 class="pillar__title">{{ pillar.title }}</h3>
-                    <p class="pillar__statement">{{ pillar.statement }}</p>
-                    <ul class="pillar__evidence">
-                        {% for e in pillar.evidence %}<li>{{ e }}</li>{% endfor %}
-                    </ul>
-                </article>
-                {% endfor %}
-            </div>
-        </section>
+    <section id="profile" class="section">
+        <h2 class="section__title">Executive profile</h2>
+        {% if overrides.get('summary_bullets') %}
+        <ul class="profile-grid">
+            {% for bullet in overrides.get('summary_bullets', []) %}<li>{{ bullet }}</li>{% endfor %}
+        </ul>
+        {% elif profile.get('Summary') %}
+        <p class="prose">{{ profile.get('Summary') }}</p>
         {% endif %}
+    </section>
 
-        {% if projects %}
-        {%- set featured = projects | selectattr('featured') | list -%}
-        {%- set archive = projects | rejectattr('featured') | list -%}
-        <section id="projects" class="section">
+    {% if projects %}
+    {%- set featured = projects | selectattr('featured') | list -%}
+    {%- set archive = projects | rejectattr('featured') | list -%}
+    <section id="projects" class="section">
+        <div class="section__head">
             <h2 class="section__title">AI engineering &amp; strategic projects</h2>
+            <p class="section__lead">Pick a project for the detail: role, architecture, evidence and links.</p>
+        </div>
 
-            {% if project_categories %}
+        {% if project_categories %}
+        <div class="filters-bar">
             <div class="filters" role="group" aria-label="Filter projects by category">
                 <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All <span class="filter__count">{{ featured | length }}</span></button>
                 {% for cat in project_categories %}
@@ -123,268 +122,318 @@
                 {% if n %}<button type="button" class="filter" data-filter="{{ cat.id }}" aria-pressed="false">{{ cat.label }} <span class="filter__count">{{ n }}</span></button>{% endif %}
                 {% endfor %}
             </div>
-            <p class="sr-only" id="filter-status" aria-live="polite"></p>
-            {% endif %}
+        </div>
+        <p class="sr-only" id="filter-status" aria-live="polite"></p>
+        {% endif %}
 
-            <div class="cards">
-                {% for proj in featured %}
-                <article class="card" id="project-{{ proj.id }}" data-categories="{{ proj.categories | join(' ') }}">
-                    <header class="card__head">
-                        <div class="card__badges">
-                            {% for c in proj.categories %}{% for cat in project_categories if cat.id == c %}<span class="badge badge--{{ c }}">{{ cat.label }}</span>{% endfor %}{% endfor %}
-                        </div>
-                        <h3 class="card__title">{{ proj.title }}</h3>
-                        <p class="card__meta">{% if proj.subtitle %}{{ proj.subtitle }} · {% endif %}<time>{{ proj.start }}{% if proj.end and proj.end != proj.start %} – {{ proj.end }}{% endif %}</time></p>
-                    </header>
-
-                    {% if proj.role %}<p class="card__role"><strong>Role:</strong> {{ proj.role }}</p>{% endif %}
+        <div class="cards">
+            {% for proj in featured %}
+            {%- set wide = proj.video is not none and proj.video -%}
+            <article class="card{% if wide %} card--wide{% endif %}" id="project-{{ proj.id }}" data-categories="{{ proj.categories | join(' ') }}">
+                <div class="card__main">
+                    <div class="card__badges">
+                        {% for c in proj.categories %}{% for cat in project_categories if cat.id == c %}<span class="badge badge--{{ c }}">{{ cat.label }}</span>{% endfor %}{% endfor %}
+                    </div>
+                    <h3 class="card__title">{{ proj.title }}</h3>
+                    <p class="card__meta">{% if proj.subtitle %}{{ proj.subtitle }} · {% endif %}<time>{{ date_range(proj) }}</time></p>
                     {% if proj.summary %}<p class="card__summary">{{ proj.summary }}</p>{% endif %}
-
-                    {% if proj.video %}
-                    <figure class="video">
-                        {% if proj.video.youtube_id %}
-                        <a class="video__facade" href="{{ proj.video.url }}" target="_blank" rel="noopener"
-                           data-youtube="{{ proj.video.youtube_id }}" data-title="{{ proj.video.title }}">
-                            <img src="{{ proj.video.poster or ('https://i.ytimg.com/vi/' ~ proj.video.youtube_id ~ '/hqdefault.jpg') }}"
-                                 alt="" loading="lazy" width="480" height="270">
-                            <span class="video__play" aria-hidden="true"></span>
-                            <span class="sr-only">Play video: {{ proj.video.title }}</span>
-                        </a>
-                        {% elif proj.video.file %}
-                        <video controls preload="none" playsinline {% if proj.video.poster %}poster="{{ proj.video.poster }}"{% endif %}>
-                            <source src="{{ proj.video.file }}" type="video/{{ 'webm' if proj.video.file.lower().endswith('.webm') else 'mp4' }}">
-                            <a href="{{ proj.video.file }}">Download the demo video</a>
-                        </video>
-                        {% else %}
-                        <a class="link-btn" href="{{ proj.video.url }}" target="_blank" rel="noopener">Watch the demo ↗</a>
-                        {% endif %}
-                        <figcaption class="video__caption">{{ proj.video.title }}{% if proj.video.duration %} · {{ proj.video.duration }}{% endif %}
-                            <a class="video__print-link" href="{{ proj.video.url }}">{{ proj.video.url }}</a></figcaption>
-                    </figure>
-                    {% endif %}
 
                     {% if proj.metrics %}
                     <dl class="metrics">
-                        {% for m in proj.metrics %}<div class="metric"><dd>{{ m.value }}</dd><dt>{{ m.label }}</dt></div>{% endfor %}
+                        {% for m in proj.metrics[:4] %}<div class="metric"><dd>{{ m.value }}</dd><dt>{{ m.label }}</dt></div>{% endfor %}
                     </dl>
                     {% endif %}
 
                     {% if proj.stack %}
                     <ul class="chips" aria-label="Technology stack">
-                        {% for s in proj.stack %}<li class="chip">{{ s }}</li>{% endfor %}
+                        {% for s in proj.stack[:5] %}<li class="chip">{{ s }}</li>{% endfor %}
+                        {% if proj.stack | length > 5 %}<li class="chip chip--more">+{{ proj.stack | length - 5 }}</li>{% endif %}
                     </ul>
                     {% endif %}
 
-                    {% if proj.highlights or proj.architecture or proj.lesson %}
-                    <details class="more">
-                        <summary>{% if proj.architecture %}Highlights &amp; architecture{% else %}Highlights{% endif %}</summary>
-                        <div class="more__body">
+                    <div class="card__actions">
+                        <button type="button" class="btn btn--solid btn--sm" data-open="detail-{{ proj.id }}" aria-haspopup="dialog">View details</button>
+                        {% for link in proj.links[:2] %}<a class="link-btn" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
+                        {% if not proj.links and proj.note %}<span class="card__note">{{ proj.note }}</span>{% endif %}
+                    </div>
+                </div>
+
+                {% if wide %}
+                <figure class="video">
+                    {% if proj.video.youtube_id %}
+                    <a class="video__facade" href="{{ proj.video.url }}" target="_blank" rel="noopener"
+                       data-youtube="{{ proj.video.youtube_id }}" data-title="{{ proj.video.title }}">
+                        <img src="{{ proj.video.poster or ('https://i.ytimg.com/vi/' ~ proj.video.youtube_id ~ '/hqdefault.jpg') }}"
+                             alt="" loading="lazy" width="480" height="270">
+                        <span class="video__play" aria-hidden="true"></span>
+                        <span class="sr-only">Play video: {{ proj.video.title }}</span>
+                    </a>
+                    {% elif proj.video.file %}
+                    <video controls preload="none" playsinline {% if proj.video.poster %}poster="{{ proj.video.poster }}"{% endif %}>
+                        <source src="{{ proj.video.file }}" type="video/{{ 'webm' if proj.video.file.lower().endswith('.webm') else 'mp4' }}">
+                        <a href="{{ proj.video.file }}">Download the demo video</a>
+                    </video>
+                    {% else %}
+                    <a class="link-btn" href="{{ proj.video.url }}" target="_blank" rel="noopener">Watch the demo ↗</a>
+                    {% endif %}
+                    <figcaption class="video__caption">{{ proj.video.title }}{% if proj.video.duration %} · {{ proj.video.duration }}{% endif %}
+                        <a class="video__print-link" href="{{ proj.video.url }}">{{ proj.video.url }}</a></figcaption>
+                </figure>
+                {% endif %}
+
+                <dialog class="detail" id="detail-{{ proj.id }}" aria-labelledby="detail-{{ proj.id }}-title">
+                    <div class="detail__head">
+                        <div>
+                            <p class="detail__eyebrow">{% if proj.subtitle %}{{ proj.subtitle }} · {% endif %}{{ date_range(proj) }}</p>
+                            <h3 class="detail__title" id="detail-{{ proj.id }}-title">{{ proj.title }}</h3>
+                        </div>
+                        <button type="button" class="icon-btn detail__close" data-close aria-label="Close details">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                        </button>
+                    </div>
+                    <div class="detail__body">
+                        {% if proj.role %}<p class="detail__role"><strong>Role:</strong> {{ proj.role }}</p>{% endif %}
+                        {% if proj.metrics %}
+                        <dl class="metrics metrics--detail">
+                            {% for m in proj.metrics %}<div class="metric"><dd>{{ m.value }}</dd><dt>{{ m.label }}</dt></div>{% endfor %}
+                        </dl>
+                        {% endif %}
+                        <div class="detail__cols">
                             {% if proj.highlights %}
-                            <ul class="bullets">
-                                {% for b in proj.highlights %}
-                                <li{% if b.heading %} class="bullets__head"{% endif %}>{% if b.label %}<strong>{{ b.label }}{% if not b.heading %}:{% endif %}</strong> {% endif %}{{ b.text }}</li>
-                                {% endfor %}
-                            </ul>
+                            <div>
+                                <h4 class="detail__subtitle">Highlights</h4>
+                                <ul class="bullets">{{ bullet_items(proj.highlights) }}</ul>
+                            </div>
                             {% endif %}
                             {% if proj.architecture %}
-                            <h4 class="more__title">How it works</h4>
-                            <ol class="flow">
-                                {% for step in proj.architecture %}<li>{{ step }}</li>{% endfor %}
-                            </ol>
+                            <div>
+                                <h4 class="detail__subtitle">How it works</h4>
+                                <ol class="flow">
+                                    {% for step in proj.architecture %}<li>{{ step }}</li>{% endfor %}
+                                </ol>
+                            </div>
                             {% endif %}
-                            {% if proj.lesson %}<p class="lesson"><strong>Lesson:</strong> {{ proj.lesson }}</p>{% endif %}
                         </div>
-                    </details>
-                    {% endif %}
+                        {% if proj.lesson %}<p class="lesson"><strong>Lesson:</strong> {{ proj.lesson }}</p>{% endif %}
+                        {% if proj.stack %}
+                        <h4 class="detail__subtitle">Stack</h4>
+                        <ul class="chips">{% for s in proj.stack %}<li class="chip">{{ s }}</li>{% endfor %}</ul>
+                        {% endif %}
+                        {% if proj.links or proj.note %}
+                        <div class="detail__links">
+                            {% for link in proj.links %}<a class="link-btn" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
+                            {% if proj.note %}<span class="card__note">{{ proj.note }}</span>{% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </dialog>
+            </article>
+            {% endfor %}
+        </div>
+        <p class="empty-state" hidden>No projects in this category.</p>
 
-                    {% if proj.links or proj.note %}
-                    <footer class="card__foot">
-                        {% for link in proj.links %}<a class="link-btn" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
-                        {% if proj.note %}<span class="card__note">{{ proj.note }}</span>{% endif %}
-                    </footer>
+        {% if archive %}
+        <details class="archive" id="engagements" data-categories="{{ archive | map(attribute='categories') | map('join', ' ') | join(' ') }}">
+            <summary>All South Asia market engagements <span class="filter__count">{{ archive | length }}</span></summary>
+            <div class="archive__list">
+                {% for proj in archive %}
+                <article class="entry" data-categories="{{ proj.categories | join(' ') }}">
+                    <div class="entry__head">
+                        <h3 class="entry__title">{{ proj.title }}</h3>
+                        <time class="entry__date">{{ date_range(proj) }}</time>
+                    </div>
+                    {% if proj.summary %}<p class="entry__summary">{{ proj.summary }}</p>{% endif %}
+                    {% if proj.highlights %}
+                    <details class="more">
+                        <summary>Scale, delivery and impact</summary>
+                        <ul class="bullets">{{ bullet_items(proj.highlights) }}</ul>
+                    </details>
                     {% endif %}
                 </article>
                 {% endfor %}
             </div>
-            <p class="empty-state" hidden>No projects in this category.</p>
-
-            {% if archive %}
-            <details class="archive" id="engagements" data-categories="{{ archive | map(attribute='categories') | map('join', ' ') | join(' ') }}">
-                <summary>All South Asia market engagements <span class="filter__count">{{ archive | length }}</span></summary>
-                <div class="archive__list">
-                    {% for proj in archive %}
-                    <article class="entry" data-categories="{{ proj.categories | join(' ') }}">
-                        <div class="entry__head">
-                            <h3 class="entry__title">{{ proj.title }}</h3>
-                            <time class="entry__date">{{ proj.start }}{% if proj.end and proj.end != proj.start %} – {{ proj.end }}{% endif %}</time>
-                        </div>
-                        {% if proj.summary %}<p class="entry__summary">{{ proj.summary }}</p>{% endif %}
-                        {% if proj.highlights %}
-                        <details class="more more--compact">
-                            <summary>Scale, delivery and impact</summary>
-                            <ul class="bullets">
-                                {% for b in proj.highlights %}
-                                <li{% if b.heading %} class="bullets__head"{% endif %}>{% if b.label %}<strong>{{ b.label }}{% if not b.heading %}:{% endif %}</strong> {% endif %}{{ b.text }}</li>
-                                {% endfor %}
-                            </ul>
-                        </details>
-                        {% endif %}
-                    </article>
-                    {% endfor %}
-                </div>
-            </details>
-            {% endif %}
-        </section>
+        </details>
         {% endif %}
+    </section>
+    {% endif %}
 
-        {% if overrides.get('module_progression') %}
-        <section id="journey" class="section">
+    {% if overrides.get('capability_pillars') %}
+    <section id="capabilities" class="section">
+        <div class="section__head">
+            <h2 class="section__title">Capability showcase</h2>
+            <p class="section__lead">Six capabilities, each backed by work you can check. Open one for the evidence.</p>
+        </div>
+        <div class="pillars">
+            {% for pillar in overrides.get('capability_pillars', []) %}
+            <details class="pillar">
+                <summary>
+                    <span class="pillar__num" aria-hidden="true">{{ '%02d' % loop.index }}</span>
+                    <span class="pillar__text">
+                        <span class="pillar__title">{{ pillar.title }}</span>
+                        <span class="pillar__statement">{{ pillar.statement }}</span>
+                    </span>
+                </summary>
+                <ul class="pillar__evidence">
+                    {% for e in pillar.evidence %}<li>{{ e }}</li>{% endfor %}
+                </ul>
+            </details>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if overrides.get('module_progression') %}
+    <section id="journey" class="section">
+        <div class="section__head">
             <h2 class="section__title">NTU AI Engineering journey</h2>
             <p class="section__lead">Each module added one layer, from AI workflows to a deployed, tested product.</p>
-            <ol class="timeline">
-                {% for m in overrides.get('module_progression', []) %}
-                <li class="timeline__item">
-                    <span class="timeline__num" aria-hidden="true">{{ m.number }}</span>
-                    <div class="timeline__body">
-                        <h3 class="timeline__title">Module {{ m.number }} · {{ m.title }}</h3>
-                        <p><strong>Learned:</strong> {{ m.knowledge }}</p>
-                        <p><strong>Evidence:</strong> {{ m.evidence }}</p>
-                    </div>
-                </li>
-                {% endfor %}
-            </ol>
-        </section>
-        {% endif %}
-
-        {% if positions %}
-        <section id="experience" class="section">
-            <h2 class="section__title">Experience</h2>
-            <ol class="jobs">
-                {% for job in positions %}
-                <li class="job">
-                    <div class="job__head">
-                        <h3 class="job__title">{{ job.title }} <span class="job__company">· {{ job.company }}</span></h3>
-                        <time class="job__date">{{ job.start }} – {{ job.end }}</time>
-                    </div>
-                    {% if job.bullets %}
-                    <ul class="bullets">
-                        {% for b in job.bullets[:4] %}
-                        <li{% if b.heading %} class="bullets__head"{% endif %}>{% if b.label %}<strong>{{ b.label }}{% if not b.heading %}:{% endif %}</strong> {% endif %}{{ b.text }}</li>
-                        {% endfor %}
-                    </ul>
-                    {% if job.bullets | length > 4 %}
-                    <details class="more more--compact">
-                        <summary>Show {{ job.bullets | length - 4 }} more</summary>
-                        <ul class="bullets">
-                            {% for b in job.bullets[4:] %}
-                            <li{% if b.heading %} class="bullets__head"{% endif %}>{% if b.label %}<strong>{{ b.label }}{% if not b.heading %}:{% endif %}</strong> {% endif %}{{ b.text }}</li>
-                            {% endfor %}
-                        </ul>
-                    </details>
-                    {% endif %}
-                    {% endif %}
-                </li>
-                {% endfor %}
-            </ol>
-        </section>
-        {% endif %}
-
-        {% if honors %}
-        <section id="honors" class="section">
-            <h2 class="section__title">Honors &amp; awards</h2>
-            <ul class="check-list">
-                {% for honor in honors %}
-                <li><strong>{{ honor.get('Title', '') }}</strong>{% if honor.get('Issued On') %} ({{ honor.get('Issued On') }}){% endif %}{% if honor.get('Description') %} — {{ honor.get('Description') }}{% endif %}</li>
-                {% endfor %}
-            </ul>
-        </section>
-        {% endif %}
-    </main>
-
-    <aside id="credentials" class="sidebar" aria-label="Credentials">
-        {% if overrides.get('tech_stack') %}
-        <section class="side-section">
-            <h2 class="side-title">NTU AI Engineering stack</h2>
-            {% for category, items in overrides.get('tech_stack', {}).items() %}
-            <div class="tech-group">
-                <h3 class="tech-group__title">{{ category }}</h3>
-                <ul class="chips chips--tech">{% for tech in items %}<li class="chip">{{ tech }}</li>{% endfor %}</ul>
-            </div>
+        </div>
+        <ol class="steps">
+            {% for m in overrides.get('module_progression', []) %}
+            <li class="step">
+                <span class="step__num">Module {{ m.number }}</span>
+                <h3 class="step__title">{{ m.title }}</h3>
+                <p class="step__text">{{ m.knowledge }}</p>
+                <p class="step__evidence"><strong>Evidence:</strong> {{ m.evidence }}</p>
+            </li>
             {% endfor %}
-        </section>
-        {% endif %}
+        </ol>
+    </section>
+    {% endif %}
 
-        {% if education %}
-        <section class="side-section">
-            <h2 class="side-title">Education</h2>
-            {% for edu in education %}
-            <div class="edu{% if loop.first %} edu--highlight{% endif %}">
-                <p class="edu__school">{{ edu.get('School Name', '') }}</p>
-                <p class="edu__degree">{{ edu.get('Degree Name', '') }}</p>
-                <p class="edu__date">{{ edu.get('Start Date', '') }}{% if edu.get('End Date') %} – {{ edu.get('End Date') }}{% endif %}</p>
-                {% if edu.bullets %}
-                <details class="more more--compact">
-                    <summary>Details</summary>
-                    <ul class="bullets bullets--small">
-                        {% for b in edu.bullets %}<li>{% if b.label %}<strong>{{ b.label }}{% if not b.heading %}:{% endif %}</strong> {% endif %}{{ b.text }}</li>{% endfor %}
-                    </ul>
-                </details>
+    {% if positions %}
+    <section id="experience" class="section">
+        <h2 class="section__title">Experience</h2>
+        <div class="jobs">
+            {% for job in positions %}
+            <details class="job"{% if loop.first %} open{% endif %}>
+                <summary class="job__head">
+                    <span class="job__title">{{ job.title }} <span class="job__company">· {{ job.company }}</span></span>
+                    <time class="job__date">{{ job.start }} – {{ job.end }}</time>
+                </summary>
+                {% if job.bullets %}
+                <ul class="bullets">{{ bullet_items(job.bullets) }}</ul>
                 {% endif %}
-            </div>
+            </details>
             {% endfor %}
-        </section>
-        {% endif %}
+        </div>
+    </section>
+    {% endif %}
 
-        {% if certifications %}
-        <details class="accordion side-section">
-            <summary class="side-title">Certifications <span class="count">{{ certifications | length }}</span></summary>
-            <ul class="side-list">
-                {% for cert in certifications %}
-                <li>
-                    <span class="side-list__name">{% if cert.get('Url') %}<a href="{{ cert.get('Url') }}" target="_blank" rel="noopener">{{ cert.get('Name', '') }}</a>{% else %}{{ cert.get('Name', '') }}{% endif %}</span>
-                    <span class="side-list__meta">{{ cert.get('Authority', '') }}{% if cert.get('Started On') %} · {{ cert.get('Started On') }}{% endif %}</span>
-                </li>
+    <section id="credentials" class="section">
+        <h2 class="section__title">Credentials</h2>
+        <div class="tabs" data-tabs>
+            <div class="tabs__list" role="tablist" aria-label="Credentials">
+                {%- set tabs = [] -%}
+                {%- if overrides.get('tech_stack') %}{% set _ = tabs.append(('stack', 'Tech stack', None)) %}{% endif -%}
+                {%- if education %}{% set _ = tabs.append(('education', 'Education', education | length)) %}{% endif -%}
+                {%- if certifications %}{% set _ = tabs.append(('certifications', 'Certifications', certifications | length)) %}{% endif -%}
+                {%- if skills %}{% set _ = tabs.append(('skills', 'Competencies', skills | length)) %}{% endif -%}
+                {%- if honors %}{% set _ = tabs.append(('honors', 'Honors', honors | length)) %}{% endif -%}
+                {%- if courses %}{% set _ = tabs.append(('courses', 'Courses', courses | length)) %}{% endif -%}
+                {%- if languages %}{% set _ = tabs.append(('languages', 'Languages', languages | length)) %}{% endif -%}
+                {% for key, label, count in tabs %}
+                <button type="button" role="tab" class="tab" id="tab-{{ key }}" aria-controls="panel-{{ key }}" aria-selected="{{ 'true' if loop.first else 'false' }}" {% if not loop.first %}tabindex="-1"{% endif %}>{{ label }}{% if count %} <span class="filter__count">{{ count }}</span>{% endif %}</button>
                 {% endfor %}
-            </ul>
-        </details>
-        {% endif %}
+            </div>
 
-        {% if skills %}
-        <details class="accordion side-section">
-            <summary class="side-title">Core competencies <span class="count">{{ skills | length }}</span></summary>
-            <label class="skill-search">
-                <span class="sr-only">Search competencies</span>
-                <input type="search" id="skill-filter" placeholder="Search competencies" autocomplete="off">
-            </label>
-            <ul class="chips chips--skills" id="skill-list">
-                {% for skill in skills %}<li class="chip">{{ skill }}</li>{% endfor %}
-            </ul>
-        </details>
-        {% endif %}
+            {% if overrides.get('tech_stack') %}
+            <div class="tabs__panel" role="tabpanel" id="panel-stack" aria-labelledby="tab-stack" data-print-title="Tech stack">
+                <div class="tech-grid">
+                    {% for category, items in overrides.get('tech_stack', {}).items() %}
+                    <div class="tech-group">
+                        <h3 class="tech-group__title">{{ category }}</h3>
+                        <ul class="chips chips--tech">{% for tech in items %}<li class="chip">{{ tech }}</li>{% endfor %}</ul>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
 
-        {% if courses %}
-        <details class="accordion side-section">
-            <summary class="side-title">Courses <span class="count">{{ courses | length }}</span></summary>
-            <ul class="side-list">
-                {% for course in courses %}
-                <li><span class="side-list__name">{{ course.get('Name', '') }}</span>{% if course.get('Number') %}<span class="side-list__meta">{{ course.get('Number') }}</span>{% endif %}</li>
-                {% endfor %}
-            </ul>
-        </details>
-        {% endif %}
+            {% if education %}
+            <div class="tabs__panel" role="tabpanel" id="panel-education" aria-labelledby="tab-education" data-print-title="Education">
+                <div class="edu-grid">
+                    {% for edu in education %}
+                    <div class="edu{% if loop.first %} edu--highlight{% endif %}">
+                        <p class="edu__school">{{ edu.get('School Name', '') }}</p>
+                        <p class="edu__degree">{{ edu.get('Degree Name', '') }}</p>
+                        <p class="edu__date">{{ edu.get('Start Date', '') }}{% if edu.get('End Date') %} – {{ edu.get('End Date') }}{% endif %}</p>
+                        {% if edu.bullets %}
+                        <details class="more">
+                            <summary>Details</summary>
+                            <ul class="bullets bullets--small">{{ bullet_items(edu.bullets) }}</ul>
+                        </details>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
 
-        {% if languages %}
-        <section class="side-section">
-            <h2 class="side-title">Languages</h2>
-            <ul class="side-list">
-                {% for lang in languages %}
-                <li><span class="side-list__name">{{ lang.get('Name', '') }}</span>{% if lang.get('Proficiency') %}<span class="side-list__meta">{{ lang.get('Proficiency') }}</span>{% endif %}</li>
-                {% endfor %}
-            </ul>
-        </section>
-        {% endif %}
-    </aside>
-</div>
+            {% if certifications %}
+            <div class="tabs__panel" role="tabpanel" id="panel-certifications" aria-labelledby="tab-certifications" data-print-title="Certifications">
+                <ul class="cred-list">
+                    {% for cert in certifications %}
+                    <li>
+                        <span class="cred-list__name">{% if cert.get('Url') %}<a href="{{ cert.get('Url') }}" target="_blank" rel="noopener">{{ cert.get('Name', '') }}</a>{% else %}{{ cert.get('Name', '') }}{% endif %}</span>
+                        <span class="cred-list__meta">{{ cert.get('Authority', '') }}{% if cert.get('Started On') %} · {{ cert.get('Started On') }}{% endif %}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if skills %}
+            <div class="tabs__panel" role="tabpanel" id="panel-skills" aria-labelledby="tab-skills" data-print-title="Core competencies">
+                <label class="skill-search">
+                    <span class="sr-only">Search competencies</span>
+                    <input type="search" id="skill-filter" placeholder="Search {{ skills | length }} competencies" autocomplete="off">
+                </label>
+                <ul class="chips chips--skills" id="skill-list">
+                    {% for skill in skills %}<li class="chip">{{ skill }}</li>{% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if honors %}
+            <div class="tabs__panel" role="tabpanel" id="panel-honors" aria-labelledby="tab-honors" data-print-title="Honors &amp; awards">
+                <ul class="cred-list cred-list--single">
+                    {% for honor in honors %}
+                    <li>
+                        <span class="cred-list__name">{{ honor.get('Title', '') }}</span>
+                        <span class="cred-list__meta">{% if honor.get('Issued On') %}{{ honor.get('Issued On') }}{% endif %}{% if honor.get('Description') %} · {{ honor.get('Description') }}{% endif %}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if courses %}
+            <div class="tabs__panel" role="tabpanel" id="panel-courses" aria-labelledby="tab-courses" data-print-title="Courses">
+                <ul class="cred-list">
+                    {% for course in courses %}
+                    <li><span class="cred-list__name">{{ course.get('Name', '') }}</span>{% if course.get('Number') %}<span class="cred-list__meta">{{ course.get('Number') }}</span>{% endif %}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if languages %}
+            <div class="tabs__panel" role="tabpanel" id="panel-languages" aria-labelledby="tab-languages" data-print-title="Languages">
+                <ul class="cred-list">
+                    {% for lang in languages %}
+                    <li><span class="cred-list__name">{{ lang.get('Name', '') }}</span>{% if lang.get('Proficiency') %}<span class="cred-list__meta">{{ lang.get('Proficiency') }}</span>{% endif %}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+</main>
+
+<a class="to-top" href="#top" aria-label="Back to top" hidden>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</a>
 
 <footer class="site-footer">
     <p>Built from LinkedIn data with Python, Jinja2 and GitHub Actions · Updated {{ build_date }}</p>
@@ -439,6 +488,24 @@
         });
     });
 
+    /* Project detail dialogs: Esc closes natively; a click on the backdrop closes too. */
+    function openDetail(id) {
+        var dlg = document.getElementById(id);
+        if (!dlg || typeof dlg.showModal !== 'function') return false;
+        dlg.showModal();
+        document.body.classList.add('has-dialog');
+        return true;
+    }
+    document.querySelectorAll('[data-open]').forEach(function (btn) {
+        btn.addEventListener('click', function () { openDetail(btn.dataset.open); });
+    });
+    document.querySelectorAll('dialog.detail').forEach(function (dlg) {
+        dlg.addEventListener('click', function (e) {
+            if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
+        });
+        dlg.addEventListener('close', function () { document.body.classList.remove('has-dialog'); });
+    });
+
     /* Video: load the YouTube player only when clicked (keeps the page fast and cookie-free until then). */
     document.querySelectorAll('.video__facade').forEach(function (link) {
         link.addEventListener('click', function (e) {
@@ -453,7 +520,31 @@
         });
     });
 
-    /* Competency search inside the accordion. */
+    /* Credentials tabs with arrow-key support. */
+    document.querySelectorAll('[data-tabs]').forEach(function (box) {
+        var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+        function select(tab, focus) {
+            tabs.forEach(function (t) {
+                var on = t === tab;
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+                t.tabIndex = on ? 0 : -1;
+                document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+            });
+            if (focus) tab.focus();
+        }
+        tabs.forEach(function (tab, i) {
+            tab.addEventListener('click', function () { select(tab); });
+            tab.addEventListener('keydown', function (e) {
+                var next = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+                if (next === null) return;
+                e.preventDefault();
+                select(tabs[(next + tabs.length) % tabs.length], true);
+            });
+        });
+        select(tabs[0]);
+    });
+
+    /* Competency search. */
     var skillInput = document.getElementById('skill-filter');
     if (skillInput) {
         var skills = document.querySelectorAll('#skill-list .chip');
@@ -463,8 +554,9 @@
         });
     }
 
-    /* Highlight the nav link for the section in view. */
+    /* Highlight the nav link for the section in view; show "back to top" after one screen. */
     var links = document.querySelectorAll('.topnav__links a');
+    var toTop = document.querySelector('.to-top');
     if ('IntersectionObserver' in window) {
         var map = {};
         links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
@@ -473,26 +565,36 @@
                 if (entry.isIntersecting && map[entry.target.id]) {
                     links.forEach(function (a) { a.removeAttribute('aria-current'); });
                     map[entry.target.id].setAttribute('aria-current', 'true');
+                    var link = map[entry.target.id], bar = link.closest('.topnav__links');
+                    if (bar && bar.scrollWidth > bar.clientWidth) {
+                        bar.scrollTo({ left: link.offsetLeft - bar.clientWidth / 2 + link.offsetWidth / 2, behavior: 'smooth' });
+                    }
                 }
             });
         }, { rootMargin: '-45% 0px -50% 0px' });
         Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) observer.observe(el); });
     }
+    if (toTop) {
+        window.addEventListener('scroll', function () { toTop.hidden = window.scrollY < window.innerHeight; }, { passive: true });
+    }
 
-    /* Print: show every project and open every collapsed section, then restore. */
+    /* Print: show every project and all detail, then restore. */
     var opened = [];
+    var hiddenPanels = [];
     window.addEventListener('beforeprint', function () {
-        opened = [];
+        opened = []; hiddenPanels = [];
         document.querySelectorAll('details:not([open])').forEach(function (d) {
             if (d.closest('.entry')) return; /* engagements print as one-line summaries */
             d.open = true; opened.push(d);
         });
+        document.querySelectorAll('.tabs__panel[hidden]').forEach(function (p) { p.hidden = false; hiddenPanels.push(p); });
         cards.forEach(function (c) { c.hidden = false; });
         if (archive) archive.hidden = false;
         document.querySelectorAll('#skill-list .chip').forEach(function (s) { s.hidden = false; });
     });
     window.addEventListener('afterprint', function () {
         opened.forEach(function (d) { d.open = false; });
+        hiddenPanels.forEach(function (p) { p.hidden = true; });
         var active = document.querySelector('.filter.is-active');
         if (active) applyFilter(active.dataset.filter, active.firstChild.textContent.trim());
     });
