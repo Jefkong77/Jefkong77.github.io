@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jeffrey Kong | AI Engineer &amp; Market Strategist</title>
-    <meta name="description" content="Jeffrey Kong: Market Advisor (South Asia) at Singapore Business Federation and NTU-trained full-stack AI engineer. Projects, capabilities and experience.">
+    <meta name="description" content="Jeffrey Kong: NTU-trained full-stack AI engineer and former Market Advisor (South Asia) at the Singapore Business Federation (2016–2026). Projects, capabilities and experience.">
     <meta name="author" content="Jeffrey Kong">
     <meta name="color-scheme" content="light dark">
     <link rel="canonical" href="https://jefkong77.github.io/">
@@ -41,13 +41,14 @@
             <li><a href="#journey">NTU Journey</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#credentials">Credentials</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
         <div class="topnav__actions">
             <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">
                 <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
                 <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M1.5 12h3M19.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
             </button>
-            <button class="btn btn--solid" type="button" id="print-btn">Save as PDF</button>
+            <button class="btn btn--solid" type="button" id="print-btn" aria-label="Save as PDF"><span class="btn__long">Save as</span>PDF</button>
         </div>
     </div>
 </nav>
@@ -55,7 +56,10 @@
 <header class="hero" id="top">
     <div class="hero__inner">
         
-        <img src="Photo%20Profile.jpeg" alt="Portrait of Jeffrey Kong" class="hero__photo" width="112" height="112">
+        <picture>
+            <source srcset="portrait-336.webp" type="image/webp">
+            <img src="Photo%20Profile.jpeg" alt="Portrait of Jeffrey Kong" class="hero__photo" width="112" height="112" decoding="async" fetchpriority="high">
+        </picture>
         
         <div class="hero__text">
             <p class="eyebrow">Singapore</p>
@@ -65,25 +69,27 @@
             
             <ul class="pills" aria-label="Contact and portfolio links">
                 
+                <li><a class="pill pill--primary" href="mailto:jefkong912@outlook.com"><span class="pill__label">Email</span><span class="pill__value">jefkong912@outlook.com</span></a></li>
+                <li><button type="button" class="pill pill--ghost" data-copy="jefkong912@outlook.com">Copy email</button></li>
+                
                 <li><a class="pill" href="https://github.com/Jefkong77" target="_blank" rel="noopener"><span class="pill__label">GitHub</span><span class="pill__value">github.com/Jefkong77</span></a></li>
                 
                 <li><a class="pill" href="https://www.linkedin.com/in/jeffrey-kong-b8bb2828" target="_blank" rel="noopener"><span class="pill__label">LinkedIn</span><span class="pill__value">linkedin.com/in/jeffrey-kong-b8bb2828</span></a></li>
                 
-                <li><a class="pill" href="https://jefkong77.github.io/" target="_blank" rel="noopener"><span class="pill__label">Portfolio</span><span class="pill__value">jefkong77.github.io</span></a></li>
-                
             </ul>
+            <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
             
         </div>
         
         <dl class="stats">
             
-            <div class="stat"><dt>at Singapore Business Federation</dt><dd>10 yrs</dd></div>
+            <div class="stat"><dt>at Singapore Business Federation, 2016–2026</dt><dd>10 yrs</dd></div>
             
             <div class="stat"><dt>NTU AI Engineering modules</dt><dd>5</dd></div>
             
-            <div class="stat"><dt>South Asia engagements on record</dt><dd>15</dd></div>
+            <div class="stat"><dt>Singapore–South Asia engagements at SBF</dt><dd>14</dd></div>
             
-            <div class="stat"><dt>orders searched across two systems in the capstone</dt><dd>25,833</dd></div>
+            <div class="stat"><dt>orders in the capstone&#39;s test dataset</dt><dd>25,833</dd></div>
             
         </dl>
         
@@ -96,7 +102,7 @@
         <h2 class="section__title">Executive profile</h2>
         
         <ul class="profile-grid">
-            <li>Translates business questions into end-to-end builds: the workflow, the interface, the AI and data backend, and the evidence that makes the result trustworthy.</li><li>Completed the NTU PACE SCTP Advanced Professional Certificate in AI Engineering (Cohort 1F, Sep–Nov 2026): LangGraph agents, RAG, React 19, Java 21 and Spring Boot APIs, Spring AI, and DevSecOps cloud deployment.</li><li>Market Advisor (South Asia) at Singapore Business Federation, designing bilateral missions and roundtables across semiconductors, electronics, biotech and green infrastructure.</li><li>Owned the customer-facing React journey and acceptance testing for Merlion Express, an AI complaint-triage capstone verified against live SQL data, and co-built India Opportunity Navigator from SBF market-entry expertise.</li>
+            <li>Translates business questions into end-to-end builds: the workflow, the interface, the AI and data backend, and the evidence that makes the result trustworthy.</li><li>Completed the NTU PACE SCTP Advanced Professional Certificate in AI Engineering (Cohort 1F, Sep–Nov 2026): LangGraph agents, RAG, React 19, Java 21 and Spring Boot APIs, Spring AI, and DevSecOps cloud deployment.</li><li>Market Advisor (South Asia) at the Singapore Business Federation until Nov 2026: designed bilateral missions and roundtables across semiconductors, electronics, biotech and green infrastructure.</li><li>Owned the customer-facing React journey and acceptance testing for Merlion Express, an AI complaint-triage capstone verified against live SQL data, and co-built India Opportunity Navigator from SBF market-entry expertise.</li>
         </ul>
         
     </section>
@@ -116,6 +122,7 @@
                 <button type="button" class="filter" data-filter="devops" aria-pressed="false">DevOps &amp; Cloud <span class="filter__count">2</span></button>
                 <button type="button" class="filter" data-filter="market" aria-pressed="false">Market Entry <span class="filter__count">2</span></button>
                 
+                
             </div>
         </div>
         <p class="sr-only" id="filter-status" aria-live="polite"></p>
@@ -130,10 +137,11 @@
                     <h3 class="card__title">Merlion Express: AI Complaint-Triage Assistant</h3>
                     <p class="card__meta">NTU Module 5 capstone · 5-person forward-deployed team · <time>Nov 2026</time></p>
                     <p class="card__summary">A complaint-triage assistant for a logistics client: it reads a customer email, identifies the right order across two legacy systems, gathers cited evidence and recommends a resolution under the client&#39;s own policy, or says when the data cannot answer.</p>
+                    <p class="card__contribution">My part: I built the React complaint journey and tested recovery when the live database went offline.</p>
 
                     
                     <dl class="metrics">
-                        <div class="metric"><dd>25,833</dd><dt>orders across V1 and V2 systems</dt></div><div class="metric"><dd>60,000</dd><dt>GPS pings</dt></div><div class="metric"><dd>90 + 80</dd><dt>complaint emails and POD scans</dt></div><div class="metric"><dd>505 → 500</dd><dt>case rows reconciled to clean cases</dt></div>
+                        <div class="metric"><dd>25,833</dd><dt>orders in the test dataset (V1 + V2 systems)</dt></div><div class="metric"><dd>60,000</dd><dt>GPS pings</dt></div><div class="metric"><dd>90 + 80</dd><dt>complaint emails and POD scans</dt></div><div class="metric"><dd>505 → 500</dd><dt>case rows reconciled to clean cases</dt></div>
                     </dl>
                     
 
@@ -155,14 +163,14 @@
                 <figure class="video">
                     
                     <a class="video__facade" href="https://www.youtube.com/watch?v=fP-MoYFZdJs" target="_blank" rel="noopener"
-                       data-youtube="fP-MoYFZdJs" data-title="Merlion Express live demo">
+                       data-youtube="fP-MoYFZdJs" data-title="Merlion Express triage demo">
                         <img src="https://i.ytimg.com/vi/fP-MoYFZdJs/hqdefault.jpg"
                              alt="" loading="lazy" width="480" height="270">
                         <span class="video__play" aria-hidden="true"></span>
-                        <span class="sr-only">Play video: Merlion Express live demo</span>
+                        <span class="sr-only">Play video: Merlion Express triage demo</span>
                     </a>
                     
-                    <figcaption class="video__caption">Merlion Express live demo
+                    <figcaption class="video__caption">Merlion Express triage demo
                         <a class="video__print-link" href="https://www.youtube.com/watch?v=fP-MoYFZdJs">https://www.youtube.com/watch?v=fP-MoYFZdJs</a></figcaption>
                 </figure>
                 
@@ -179,9 +187,10 @@
                     </div>
                     <div class="detail__body">
                         <p class="detail__role"><strong>Role:</strong> Developer D: React customer journey, frontend-to-API integration, business acceptance testing and client pitch</p>
+                        <p class="card__contribution">My part: I built the React complaint journey and tested recovery when the live database went offline.</p>
                         
                         <dl class="metrics metrics--detail">
-                            <div class="metric"><dd>25,833</dd><dt>orders across V1 and V2 systems</dt></div><div class="metric"><dd>60,000</dd><dt>GPS pings</dt></div><div class="metric"><dd>90 + 80</dd><dt>complaint emails and POD scans</dt></div><div class="metric"><dd>505 → 500</dd><dt>case rows reconciled to clean cases</dt></div>
+                            <div class="metric"><dd>25,833</dd><dt>orders in the test dataset (V1 + V2 systems)</dt></div><div class="metric"><dd>60,000</dd><dt>GPS pings</dt></div><div class="metric"><dd>90 + 80</dd><dt>complaint emails and POD scans</dt></div><div class="metric"><dd>505 → 500</dd><dt>case rows reconciled to clean cases</dt></div>
                         </dl>
                         
                         <div class="detail__cols">
@@ -217,6 +226,10 @@
                             <span class="card__note">Course repository is private to the NTU cohort.</span>
                         </div>
                         
+                        <div class="detail__share">
+                            <button type="button" class="link-btn" data-copy-link="case-merlion-express">Copy link to this case study</button>
+                            <a class="link-btn" href="mailto:jefkong912@outlook.com?subject=About%20Merlion%20Express%3A%20AI%20Complaint-Triage%20Assistant">Email Jeffrey about this</a>
+                        </div>
                     </div>
                 </dialog>
             </article>
@@ -228,6 +241,7 @@
                     <h3 class="card__title">India Opportunity Navigator</h3>
                     <p class="card__meta">NTU Module 2 · built with Kelvin Lee · <time>Oct 2026</time></p>
                     <p class="card__summary">A live React app that helps Singapore SMEs discover, verify and prioritise business opportunities across Indian states and sectors, turning SBF market-entry knowledge into a decision tool.</p>
+                    
 
                     
                     <dl class="metrics">
@@ -244,7 +258,7 @@
 
                     <div class="card__actions">
                         <button type="button" class="btn btn--solid btn--sm" data-open="detail-india-navigator" aria-haspopup="dialog">View details</button>
-                        <a class="link-btn" href="https://sctp-india-navigator.netlify.app/" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a><a class="link-btn" href="https://github.com/Jefkong77/india-opportunity-navigator" target="_blank" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
+                        <a class="link-btn" href="https://sctp-india-navigator.netlify.app/" target="_blank" rel="noopener">Try India Opportunity Navigator <span aria-hidden="true">↗</span></a><a class="link-btn" href="https://github.com/Jefkong77/india-opportunity-navigator" target="_blank" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
                         
                     </div>
                 </div>
@@ -263,6 +277,7 @@
                     </div>
                     <div class="detail__body">
                         <p class="detail__role"><strong>Role:</strong> Problem framing, research direction, data contract, feature integration, testing, Netlify deployment, documentation and drag-and-drop shortlist</p>
+                        
                         
                         <dl class="metrics metrics--detail">
                             <div class="metric"><dd>12</dd><dt>curated records</dt></div><div class="metric"><dd>12</dd><dt>fields in the data contract</dt></div><div class="metric"><dd>10/10</dd><dt>Vitest and Testing Library tests passing</dt></div><div class="metric"><dd>4</dd><dt>user journeys</dt></div>
@@ -295,10 +310,14 @@
                         
                         
                         <div class="detail__links">
-                            <a class="link-btn" href="https://sctp-india-navigator.netlify.app/" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a><a class="link-btn" href="https://github.com/Jefkong77/india-opportunity-navigator" target="_blank" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
+                            <a class="link-btn" href="https://sctp-india-navigator.netlify.app/" target="_blank" rel="noopener">Try India Opportunity Navigator <span aria-hidden="true">↗</span></a><a class="link-btn" href="https://github.com/Jefkong77/india-opportunity-navigator" target="_blank" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
                             
                         </div>
                         
+                        <div class="detail__share">
+                            <button type="button" class="link-btn" data-copy-link="case-india-navigator">Copy link to this case study</button>
+                            <a class="link-btn" href="mailto:jefkong912@outlook.com?subject=About%20India%20Opportunity%20Navigator">Email Jeffrey about this</a>
+                        </div>
                     </div>
                 </dialog>
             </article>
@@ -310,6 +329,7 @@
                     <h3 class="card__title">TaskFlow API &amp; Cloud DevSecOps Pipeline</h3>
                     <p class="card__meta">NTU Modules 3 and 4 · <time>Oct 2026 – Nov 2026</time></p>
                     <p class="card__summary">A layered Java task-management API with a Spring AI summary endpoint, containerised and shipped to Render through a security-gated GitHub Actions pipeline, with all four core tasks and five stretch goals completed.</p>
+                    
 
                     
                     <dl class="metrics">
@@ -326,7 +346,7 @@
 
                     <div class="card__actions">
                         <button type="button" class="btn btn--solid btn--sm" data-open="detail-taskflow" aria-haspopup="dialog">View details</button>
-                        <a class="link-btn" href="https://github.com/Jefkong77/module3-taskflow-api" target="_blank" rel="noopener">Module 3 API <span aria-hidden="true">↗</span></a><a class="link-btn" href="https://github.com/Jefkong77/module4-taskflow-docker" target="_blank" rel="noopener">Module 4 pipeline <span aria-hidden="true">↗</span></a>
+                        <a class="link-btn" href="https://github.com/Jefkong77/module4-taskflow-docker" target="_blank" rel="noopener">Module 4 pipeline repository <span aria-hidden="true">↗</span></a>
                         
                     </div>
                 </div>
@@ -345,6 +365,7 @@
                     </div>
                     <div class="detail__body">
                         <p class="detail__role"><strong>Role:</strong> Individual assignment</p>
+                        
                         
                         <dl class="metrics metrics--detail">
                             <div class="metric"><dd>28</dd><dt>automated tests</dt></div><div class="metric"><dd>38/38</dd><dt>Postman assertions on the live API</dt></div><div class="metric"><dd>2</dd><dt>releases blocked by security gates</dt></div><div class="metric"><dd>1.1.2</dd><dt>corrected image version shipped</dt></div>
@@ -378,10 +399,14 @@
                         
                         
                         <div class="detail__links">
-                            <a class="link-btn" href="https://github.com/Jefkong77/module3-taskflow-api" target="_blank" rel="noopener">Module 3 API <span aria-hidden="true">↗</span></a><a class="link-btn" href="https://github.com/Jefkong77/module4-taskflow-docker" target="_blank" rel="noopener">Module 4 pipeline <span aria-hidden="true">↗</span></a><a class="link-btn" href="https://github.com/Jefkong77/devops-demo-lesson-4.12" target="_blank" rel="noopener">CD practical <span aria-hidden="true">↗</span></a>
+                            <a class="link-btn" href="https://github.com/Jefkong77/module4-taskflow-docker" target="_blank" rel="noopener">Module 4 pipeline repository <span aria-hidden="true">↗</span></a><a class="link-btn" href="https://github.com/Jefkong77/module3-taskflow-api" target="_blank" rel="noopener">Module 3 API repository <span aria-hidden="true">↗</span></a><a class="link-btn" href="https://github.com/Jefkong77/devops-demo-lesson-4.12" target="_blank" rel="noopener">CD practical repository <span aria-hidden="true">↗</span></a>
                             
                         </div>
                         
+                        <div class="detail__share">
+                            <button type="button" class="link-btn" data-copy-link="case-taskflow">Copy link to this case study</button>
+                            <a class="link-btn" href="mailto:jefkong912@outlook.com?subject=About%20TaskFlow%20API%20%26%20Cloud%20DevSecOps%20Pipeline">Email Jeffrey about this</a>
+                        </div>
                     </div>
                 </dialog>
             </article>
@@ -393,6 +418,7 @@
                     <h3 class="card__title">Full-Stack Simple CRM</h3>
                     <p class="card__meta">NTU Modules 2 to 4 · <time>Sep 2026 – Nov 2026</time></p>
                     <p class="card__summary">One customer CRM carried through the whole course: a React frontend, a Spring Boot and PostgreSQL backend secured with JWT, containerised with Docker Compose and deployed to Render and Netlify.</p>
+                    
 
                     
                     <dl class="metrics">
@@ -409,7 +435,7 @@
 
                     <div class="card__actions">
                         <button type="button" class="btn btn--solid btn--sm" data-open="detail-simple-crm" aria-haspopup="dialog">View details</button>
-                        <a class="link-btn" href="https://github.com/Jefkong77/ai-3.17-persistent-data-management-robust-api-design" target="_blank" rel="noopener">Persistence practical <span aria-hidden="true">↗</span></a><a class="link-btn" href="https://github.com/Jefkong77/4.8-simple-crm-lite" target="_blank" rel="noopener">Compose practical <span aria-hidden="true">↗</span></a>
+                        <a class="link-btn" href="https://github.com/Jefkong77/4.10-simple-crm-lite" target="_blank" rel="noopener">Deployment guide <span aria-hidden="true">↗</span></a>
                         
                     </div>
                 </div>
@@ -428,6 +454,7 @@
                     </div>
                     <div class="detail__body">
                         <p class="detail__role"><strong>Role:</strong> Individual coursework across frontend, backend and deployment</p>
+                        
                         
                         <dl class="metrics metrics--detail">
                             <div class="metric"><dd>3</dd><dt>modules, one codebase</dt></div><div class="metric"><dd>4</dd><dt>integration mismatches fixed</dt></div><div class="metric"><dd>2</dd><dt>containers: API and PostgreSQL</dt></div>
@@ -461,10 +488,14 @@
                         
                         
                         <div class="detail__links">
-                            <a class="link-btn" href="https://github.com/Jefkong77/ai-3.17-persistent-data-management-robust-api-design" target="_blank" rel="noopener">Persistence practical <span aria-hidden="true">↗</span></a><a class="link-btn" href="https://github.com/Jefkong77/4.8-simple-crm-lite" target="_blank" rel="noopener">Compose practical <span aria-hidden="true">↗</span></a><a class="link-btn" href="https://github.com/Jefkong77/4.10-simple-crm-lite" target="_blank" rel="noopener">Render deployment <span aria-hidden="true">↗</span></a>
+                            <a class="link-btn" href="https://github.com/Jefkong77/4.10-simple-crm-lite" target="_blank" rel="noopener">Deployment guide <span aria-hidden="true">↗</span></a><a class="link-btn" href="https://github.com/Jefkong77/4.8-simple-crm-lite" target="_blank" rel="noopener">Compose practical <span aria-hidden="true">↗</span></a><a class="link-btn" href="https://github.com/Jefkong77/ai-3.17-persistent-data-management-robust-api-design" target="_blank" rel="noopener">Persistence practical <span aria-hidden="true">↗</span></a>
                             
                         </div>
                         
+                        <div class="detail__share">
+                            <button type="button" class="link-btn" data-copy-link="case-simple-crm">Copy link to this case study</button>
+                            <a class="link-btn" href="mailto:jefkong912@outlook.com?subject=About%20Full-Stack%20Simple%20CRM">Email Jeffrey about this</a>
+                        </div>
                     </div>
                 </dialog>
             </article>
@@ -476,6 +507,7 @@
                     <h3 class="card__title">LangGraph Agent Workflows</h3>
                     <p class="card__meta">NTU Modules 1 and 5 · <time>Sep 2026 – Nov 2026</time></p>
                     <p class="card__summary">A progression from a single drafting node to multi-agent workflows: routing, tool calling, PDF retrieval, human approval, persistent sessions and a research-routed blog writer with parallel workers.</p>
+                    
 
                     
                     <dl class="metrics">
@@ -492,7 +524,7 @@
 
                     <div class="card__actions">
                         <button type="button" class="btn btn--solid btn--sm" data-open="detail-langgraph" aria-haspopup="dialog">View details</button>
-                        <a class="link-btn" href="https://github.com/Jefkong77/Module5-genai-lessons" target="_blank" rel="noopener">Module 5 lessons <span aria-hidden="true">↗</span></a>
+                        <a class="link-btn" href="https://github.com/Jefkong77/Module5-genai-lessons" target="_blank" rel="noopener">Module 5 lessons repository <span aria-hidden="true">↗</span></a>
                         
                     </div>
                 </div>
@@ -511,6 +543,7 @@
                     </div>
                     <div class="detail__body">
                         <p class="detail__role"><strong>Role:</strong> Coursework and assessment</p>
+                        
                         
                         <dl class="metrics metrics--detail">
                             <div class="metric"><dd>12</dd><dt>Module 1 notebooks</dt></div><div class="metric"><dd>11</dd><dt>Module 5 notebooks</dt></div><div class="metric"><dd>5</dd><dt>core agent patterns</dt></div>
@@ -544,10 +577,14 @@
                         
                         
                         <div class="detail__links">
-                            <a class="link-btn" href="https://github.com/Jefkong77/Module5-genai-lessons" target="_blank" rel="noopener">Module 5 lessons <span aria-hidden="true">↗</span></a>
+                            <a class="link-btn" href="https://github.com/Jefkong77/Module5-genai-lessons" target="_blank" rel="noopener">Module 5 lessons repository <span aria-hidden="true">↗</span></a>
                             
                         </div>
                         
+                        <div class="detail__share">
+                            <button type="button" class="link-btn" data-copy-link="case-langgraph">Copy link to this case study</button>
+                            <a class="link-btn" href="mailto:jefkong912@outlook.com?subject=About%20LangGraph%20Agent%20Workflows">Email Jeffrey about this</a>
+                        </div>
                     </div>
                 </dialog>
             </article>
@@ -557,12 +594,13 @@
                         <span class="badge badge--market">Market Entry</span>
                     </div>
                     <h3 class="card__title">SBF Cross-Border Market Advisory &amp; Trade Missions</h3>
-                    <p class="card__meta">Singapore Business Federation · Singapore – South Asia · <time>Jul 2024 – Present</time></p>
-                    <p class="card__summary">End-to-end design and delivery of bilateral missions and ministerial roundtables that help Singapore companies validate market entry into India and Sri Lanka.</p>
+                    <p class="card__meta">Singapore Business Federation · Singapore – South Asia · <time>Jul 2024 – Nov 2026</time></p>
+                    <p class="card__summary">End-to-end design and delivery of bilateral missions and ministerial roundtables that helped Singapore companies validate market entry into India and Sri Lanka.</p>
+                    <p class="card__contribution">Result: 8 of the 15 participating companies identified potential business partners on the Gujarat &amp; Telangana mission (Apr 2025).</p>
 
                     
                     <dl class="metrics">
-                        <div class="metric"><dd>22</dd><dt>delegates, Gujarat &amp; Telangana mission</dt></div><div class="metric"><dd>8.21/10</dd><dt>programme satisfaction</dt></div><div class="metric"><dd>13</dd><dt>curated site visits</dt></div><div class="metric"><dd>8</dd><dt>companies found potential partners</dt></div>
+                        <div class="metric"><dd>8 of 15</dd><dt>companies identified potential business partners</dt></div><div class="metric"><dd>22</dd><dt>delegates, Gujarat &amp; Telangana mission</dt></div><div class="metric"><dd>8.21/10</dd><dt>programme satisfaction</dt></div><div class="metric"><dd>13</dd><dt>curated site visits</dt></div>
                     </dl>
                     
 
@@ -575,7 +613,7 @@
 
                     <div class="card__actions">
                         <button type="button" class="btn btn--solid btn--sm" data-open="detail-sbf-missions" aria-haspopup="dialog">View details</button>
-                        
+                        <a class="link-btn" href="#engagements" data-expand>See all SBF engagements <span aria-hidden="true">↓</span></a>
                         
                     </div>
                 </div>
@@ -585,7 +623,7 @@
                 <dialog class="detail" id="detail-sbf-missions" aria-labelledby="detail-sbf-missions-title">
                     <div class="detail__head">
                         <div>
-                            <p class="detail__eyebrow">Singapore Business Federation · Singapore – South Asia · Jul 2024 – Present</p>
+                            <p class="detail__eyebrow">Singapore Business Federation · Singapore – South Asia · Jul 2024 – Nov 2026</p>
                             <h3 class="detail__title" id="detail-sbf-missions-title">SBF Cross-Border Market Advisory &amp; Trade Missions</h3>
                         </div>
                         <button type="button" class="icon-btn detail__close" data-close aria-label="Close details">
@@ -593,10 +631,11 @@
                         </button>
                     </div>
                     <div class="detail__body">
-                        <p class="detail__role"><strong>Role:</strong> Market Advisor, South Asia</p>
+                        <p class="detail__role"><strong>Role:</strong> Market Advisor, South Asia (Jul 2024 – Nov 2026)</p>
+                        <p class="card__contribution">Result: 8 of the 15 participating companies identified potential business partners on the Gujarat &amp; Telangana mission (Apr 2025).</p>
                         
                         <dl class="metrics metrics--detail">
-                            <div class="metric"><dd>22</dd><dt>delegates, Gujarat &amp; Telangana mission</dt></div><div class="metric"><dd>8.21/10</dd><dt>programme satisfaction</dt></div><div class="metric"><dd>13</dd><dt>curated site visits</dt></div><div class="metric"><dd>8</dd><dt>companies found potential partners</dt></div>
+                            <div class="metric"><dd>8 of 15</dd><dt>companies identified potential business partners</dt></div><div class="metric"><dd>22</dd><dt>delegates, Gujarat &amp; Telangana mission</dt></div><div class="metric"><dd>8.21/10</dd><dt>programme satisfaction</dt></div><div class="metric"><dd>13</dd><dt>curated site visits</dt></div>
                         </dl>
                         
                         <div class="detail__cols">
@@ -617,49 +656,36 @@
                         <ul class="chips"><li class="chip">Semiconductors</li><li class="chip">Electronics</li><li class="chip">Biotech</li><li class="chip">Green Infrastructure</li><li class="chip">G2B &amp; B2B Facilitation</li></ul>
                         
                         
+                        <div class="detail__links">
+                            <a class="link-btn" href="#engagements" data-expand data-close>See all SBF engagements <span aria-hidden="true">↓</span></a>
+                            
+                        </div>
+                        
+                        <div class="detail__share">
+                            <button type="button" class="link-btn" data-copy-link="case-sbf-missions">Copy link to this case study</button>
+                            <a class="link-btn" href="mailto:jefkong912@outlook.com?subject=About%20SBF%20Cross-Border%20Market%20Advisory%20%26%20Trade%20Missions">Email Jeffrey about this</a>
+                        </div>
                     </div>
                 </dialog>
             </article>
             
         </div>
         <p class="empty-state" hidden>No projects in this category.</p>
-
-        
-        <details class="archive" id="engagements" data-categories="market market market market market market market market market market market market market market market">
-            <summary>All South Asia market engagements <span class="filter__count">15</span></summary>
+        <details class="archive" id="engagements" data-categories="market market market market market market market market market market market market market market">
+            <summary>All Singapore–South Asia engagements at SBF <span class="filter__count">14</span></summary>
             <div class="archive__list">
-                
-                <article class="entry" data-categories="market">
-                    <div class="entry__head">
-                        <h3 class="entry__title">Mentoring Bumi Journey: From Market Readiness to Regional Growth | ASEAN SEDP Elevate</h3>
-                        <time class="entry__date">Aug 2026 – Present</time>
-                    </div>
-                    <p class="entry__summary">Serving as a mentor to Bumi Journey under the ASEAN SEDP Elevate programme, supporting the company in evaluating and preparing for regional expansion into Singapore and Malaysia.</p>
-                    
-                    <details class="more">
-                        <summary>Scale, delivery and impact</summary>
-                        <ul class="bullets">
-<li>Through a structured Diagnose–Choose–Activate approach, I guide the company across three strategic areas:</li>
-<li>Market Readiness and Market Insights — assessing commercial readiness, target markets, corporate customer profiles, product priorities, market-entry assumptions and key risks.</li>
-<li>Market Entry and Strategic Partnership Strategy — evaluating entry models, identifying priority strategic partners and corporate accounts, refining the B2B value proposition and developing a practical pilot pathway.</li>
-<li><strong>Marketing Strategy:</strong> Conversion and Scale — strengthening B2B positioning, marketing messages, lead-generation channels, the sales funnel, partner activation and a measurable 90-day go-to-market programme.</li>
-<li>The engagement is designed to help Bumi Journey translate market evidence into practical decisions and build an actionable pathway from market readiness to sustainable regional growth. I undertake this mentorship in my independent professional capacity.</li></ul>
-                    </details>
-                    
-                </article>
                 
                 <article class="entry" data-categories="market">
                     <div class="entry__head">
                         <h3 class="entry__title">Decoding India 2026 Union Budget: Opportunities and Impact for Singapore</h3>
                         <time class="entry__date">Jan 2026 – Mar 2026</time>
                     </div>
-                    <p class="entry__summary">On 5 Feb 2026, I co-delivered “Decoding India 2026 Union Budget: Opportunities and Impact for Singapore”, working in close synergy with colleagues, partners and subject-matter experts to convert Budget headlines into a practical…</p>
+                    <p class="entry__summary">On 5 Feb 2026, I co-delivered “Decoding India 2026 Union Budget: Opportunities and Impact for Singapore”, working in close synergy with colleagues, partners and subject-matter experts to convert Budget headlines into a practical internationalisation playbook for Singapore companies.</p>
                     
                     <details class="more">
                         <summary>Scale, delivery and impact</summary>
                         <ul class="bullets">
-<li>internationalisation playbook for Singapore companies.</li>
-<li>Impact for Singapore businesses expanding into India:</li>
+<li class="bullets__head"><strong>Impact for Singapore businesses expanding into India</strong> </li>
 <li><strong>Opportunity mapping:</strong> translated the Budget’s strategic pillars—semiconductors (market nearing US$63b), upstream electronics components manufacturing (scheme expansion), and sustainable infrastructure (₹6,100 crore for Northeast development)—into concrete partnering and localisation pathways.</li>
 <li><strong>Risk reduction:</strong> surfaced real operating questions on ease of doing business, capital controls and repatriation, and distilled the panel’s guidance on tax reforms (new Income Tax Act simplification, higher transfer pricing thresholds) and evolving FX rules.</li>
 <li><strong>Conversion to outcomes:</strong> directed firms to follow-on support via the Singapore Enterprise Centre (SEC) in Bengaluru and showcased proof points from our facilitation work (India incorporations for Lewe Engineering and Total Facility Engineering; ATC–Titan Engineering partnership).</li>
@@ -674,12 +700,11 @@
                         <h3 class="entry__title">Roundtable Business Meeting with Visiting Sri Lankan Delegation (Port City Colombo)</h3>
                         <time class="entry__date">Jan 2026</time>
                     </div>
-                    <p class="entry__summary">We led the end-to-end design and delivery of a closed-door roundtable to connect Singapore companies with a visiting delegation, so participants could clarify the investor framework, validate fit, and accelerate partnership and investment…</p>
+                    <p class="entry__summary">We led the end-to-end design and delivery of a closed-door roundtable to connect Singapore companies with a visiting delegation, so participants could clarify the investor framework, validate fit, and accelerate partnership and investment pathways into Sri Lanka.</p>
                     
                     <details class="more">
                         <summary>Scale, delivery and impact</summary>
                         <ul class="bullets">
-<li>pathways into Sri Lanka.</li>
 <li class="bullets__head"><strong>Scale and delivery</strong> </li>
 <li>28 Jan 2026 | 6:00–8:00pm | SBF Boardroom (Level 6)</li>
 <li>9-member Sri Lankan delegation (policy, investment promotion, and developer teams)</li>
@@ -700,12 +725,11 @@
                         <h3 class="entry__title">India–Singapore Partnership for Growth and Innovation Business Engagement</h3>
                         <time class="entry__date">Oct 2025</time>
                     </div>
-                    <p class="entry__summary">We supported the design and delivery of two high-level business networking sessions held with the visiting Indian delegation led by H.E.</p>
+                    <p class="entry__summary">We supported the design and delivery of two high-level business networking sessions held with the visiting Indian delegation led by H.E. Piyush Goyal, Minister of Commerce &amp; Industry, to connect Singapore companies with Indian business leaders and explore partnership, co-development, investment and market-entry pathways into India.</p>
                     
                     <details class="more">
                         <summary>Scale, delivery and impact</summary>
                         <ul class="bullets">
-<li>Piyush Goyal, Minister of Commerce &amp; Industry, to connect Singapore companies with Indian business leaders and explore partnership, co-development, investment and market-entry pathways into India.</li>
 <li class="bullets__head"><strong>Scale and delivery</strong> </li>
 <li>3 Oct 2025 | 2:00–3:30pm | Banyan Room, Shangri-La Hotel Singapore | limited to 30 pax</li>
 <li>4 Oct 2025 | 10:30am–12:30pm | Island Ballroom, Shangri-La Hotel Singapore | limited to 60 pax</li>
@@ -755,12 +779,11 @@
                         <h3 class="entry__title">Telangana–Singapore Business Leaders Roundtable</h3>
                         <time class="entry__date">Jan 2025</time>
                     </div>
-                    <p class="entry__summary">We supported the design and delivery of a closed-door roundtable to connect selected Singapore business leaders with the Chief Minister of Telangana and senior government representatives, so participants could better understand Telangana’s…</p>
+                    <p class="entry__summary">We supported the design and delivery of a closed-door roundtable to connect selected Singapore business leaders with the Chief Minister of Telangana and senior government representatives, so participants could better understand Telangana’s investment priorities, validate sector fit, and explore market-entry, partnership, and investment pathways into Hyderabad and Telangana.</p>
                     
                     <details class="more">
                         <summary>Scale, delivery and impact</summary>
                         <ul class="bullets">
-<li>investment priorities, validate sector fit, and explore market-entry, partnership, and investment pathways into Hyderabad and Telangana.</li>
 <li class="bullets__head"><strong>Scale and delivery</strong> </li>
 <li>17 Jan 2025 | 6:30–8:30pm | SBF Center, Singapore</li>
 <li>High-level Telangana delegation led by Anumala Revanth Reddy, Chief Minister of Telangana</li>
@@ -803,12 +826,11 @@
                         <h3 class="entry__title">CII–NUS AI &amp; Digital Transformation B2B Engagement with SBF</h3>
                         <time class="entry__date">Nov 2024</time>
                     </div>
-                    <p class="entry__summary">Supported the facilitation of an Information and Networking Session with the Confederation of Indian Industry, in connection with the CII–NUS programme on “Utilizing AI to Empower Business Leaders in the Realm of Digital Transformation”…</p>
+                    <p class="entry__summary">Supported the facilitation of an Information and Networking Session with the Confederation of Indian Industry, in connection with the CII–NUS programme on “Utilizing AI to Empower Business Leaders in the Realm of Digital Transformation” for senior Indian industry executives.</p>
                     
                     <details class="more">
                         <summary>Scale, delivery and impact</summary>
                         <ul class="bullets">
-<li>for senior Indian industry executives.</li>
 <li>The delegation comprised 25 delegates representing 15 companies across sectors including Manufacturing, IT Consulting, Education and Logistics. Many of the participants were CEOs, founders and business leaders from family businesses and small-scale enterprises seeking partners to support their digital transformation journey and broader business growth.</li>
 <li>My contribution included supporting stakeholder coordination between CII and SBF, reviewing the delegation’s business interests, facilitating engagement with Singapore’s business ecosystem, and helping to position the session as a practical platform for B2B networking, knowledge exchange and partnership exploration.</li>
 <li>The business impact of this initiative was the creation of a targeted Singapore–India engagement platform where Indian business leaders could connect with relevant Singapore-based partners, explore AI-enabled transformation opportunities and identify potential collaborations in digitalisation, technology adoption, consulting, education, logistics and business process improvement.</li>
@@ -895,19 +917,19 @@
                         <h3 class="entry__title">SBF Overseas Market Workshop (Business Mission Trip) to Bangalore &amp; New Delhi, India</h3>
                         <time class="entry__date">Jul 2024 – Sep 2024</time>
                     </div>
-                    <p class="entry__summary">Led the end-to-end design and delivery of the SBF Overseas Market Workshop (Business Mission Trip) to Bangalore &amp; New Delhi, India.</p>
+                    <p class="entry__summary">Led the end-to-end design and delivery of the SBF Overseas Market Workshop (Business Mission Trip) to Bangalore &amp; New Delhi, India, 9 Sep–13 Sep 2024, helping Singapore companies validate market entry and partnering pathways across semiconductors &amp; advanced manufacturing, clean energy, MedTech and food manufacturing.</p>
                     
                     <details class="more">
                         <summary>Scale, delivery and impact</summary>
                         <ul class="bullets">
-<li>9 Sep</li>
-<li>13 Sep 2024, helping Singapore companies validate market entry and partnering pathways across semiconductors &amp; advanced manufacturing, clean energy, MedTech and food manufacturing. We blended senior government access with “see-to-believe” site learning and curated business matching by engaging stakeholders including Karnataka’s industry and trade leadership, the Chief Secretary of Karnataka, the Lieutenant Governor of Delhi, and India’s Chief of Defence Staff.</li>
-<li>Scale and delivery</li>
+<li>We blended senior government access with “see-to-believe” site learning and curated business matching by engaging stakeholders including Karnataka’s industry and trade leadership, the Chief Secretary of Karnataka, the Lieutenant Governor of Delhi, and India’s Chief of Defence Staff.</li>
+<li class="bullets__head"><strong>Scale and delivery</strong> </li>
 <li>7 delegates from 6 Singapore companies</li>
 <li>CII–SBF roundtable and 2 business matching sessions + networking with local and international business communities</li>
 <li><strong>Site learning:</strong> Hindupur Industrial Park, Hitachi Energy, and Deki Electronics (Noida), plus a practical workshop on HR set-up and compliance in India</li>
-<li>Impact achieved</li>
-<li>Early commercial traction and next-step pipelines surfaced (e.g., a procurement linkage for plant-based egg products; follow-on partner discussions in aerospace and semicon sales network expansion) My role spanned stakeholder mapping, agenda engineering, counterpart curation with partners (e.g., CII/HSBC), delegate preparation, facilitation of CEO-to-CEO and agency-level dialogues, and post-mission follow-ups—sustaining momentum via subsequent engagements including a Bengaluru roundtable (1 Oct 2024) and a Rajasthan roadshow (8 Oct 2024).</li></ul>
+<li class="bullets__head"><strong>Impact achieved</strong> </li>
+<li>Early commercial traction and next-step pipelines surfaced (e.g., a procurement linkage for plant-based egg products; follow-on partner discussions in aerospace and semicon sales network expansion)</li>
+<li>My role spanned stakeholder mapping, agenda engineering, counterpart curation with partners (e.g., CII/HSBC), delegate preparation, facilitation of CEO-to-CEO and agency-level dialogues, and post-mission follow-ups—sustaining momentum via subsequent engagements including a Bengaluru roundtable (1 Oct 2024) and a Rajasthan roadshow (8 Oct 2024).</li></ul>
                     </details>
                     
                 </article>
@@ -924,12 +946,12 @@
                         <ul class="bullets">
 <li>The roundtable was positioned as a platform to deepen Singapore-India business ties, give Singapore business leaders direct access to India’s political leadership, and facilitate discussion on issues shaping bilateral trade, investment and commercial collaboration.</li>
 <li>Organised in collaboration with the High Commission of India, Ministry of Trade and Industry and Enterprise Singapore, the platform brought together senior government representatives, prominent business leaders and major corporates in India. The session reinforced SBF’s role in convening influential cross-border dialogues linking diplomacy, business and market expansion.</li>
-<li>Scale and delivery</li>
+<li class="bullets__head"><strong>Scale and delivery</strong> </li>
 <li>Supported the execution of a high-level closed-door roundtable involving India’s Prime Minister, senior Singapore officeholders and leading business figures.</li>
 <li>Helped coordinate a strategic platform anchored by senior stakeholders from government, diplomacy and the private sector.</li>
 <li>Contributed to the delivery of a high-visibility programme tied to SBF’s broader India engagement and market expansion efforts.</li>
 <li>Supported a platform involving major Singapore corporates active in India across finance, aviation, infrastructure, telecoms and industrials.</li>
-<li>Impact achieved</li>
+<li class="bullets__head"><strong>Impact achieved</strong> </li>
 <li>Strengthened SBF’s positioning as a trusted convenor for high-level Singapore-India business engagement.</li>
 <li>Demonstrated my ability to support executive-level stakeholder platforms involving senior political, diplomatic and corporate leaders.</li>
 <li>Reinforced credibility in managing strategic initiatives where business engagement and bilateral relationship-building intersect.</li>
@@ -950,12 +972,12 @@
                         <ul class="bullets">
 <li>The event was designed as a strategic platform to help Singapore companies understand India’s post-election economic direction, unpack the implications of Budget 2024/25, and assess how policy shifts could shape market entry, expansion and investment decisions.</li>
 <li>The programme convened senior voices from government, academia and industry, translating macroeconomic and policy developments into commercially relevant insights. It also served as an engagement platform for companies seeking clearer perspectives on India’s investment climate, sector priorities and operating environment.</li>
-<li>Scale and delivery</li>
+<li class="bullets__head"><strong>Scale and delivery</strong> </li>
 <li>Helped deliver a high-level seminar with 103 registrants from 60 companies, reflecting high business interest in India.</li>
 <li>Supported end-to-end execution across stakeholder coordination, speaker management, programme flow, moderator support, briefing materials and onsite delivery.</li>
 <li>Contributed to the development of talking points, panel flow, discussion prompts and engagement notes to ensure a structured, business-relevant programme.</li>
 <li>Coordinated a multi-stakeholder platform involving senior diplomatic, economic and corporate speakers while maintaining delivery quality and professionalism.</li>
-<li>Impact achieved</li>
+<li class="bullets__head"><strong>Impact achieved</strong> </li>
 <li>Strengthened SBF’s positioning as a credible convenor for India-focused business dialogue and market engagement.</li>
 <li>Enabled companies to better interpret India’s post-election Budget and its implications for market entry, investment planning and business expansion.</li>
 <li>Demonstrated my ability to translate complex policy and macroeconomic developments into actionable business insight for senior stakeholders.</li>
@@ -967,6 +989,47 @@
             </div>
         </details>
         
+        <details class="archive" id="mentoring" data-categories="mentoring">
+            <summary>Independent mentoring (personal capacity) <span class="filter__count">1</span></summary>
+            <div class="archive__list">
+                
+                <article class="entry" data-categories="mentoring">
+                    <div class="entry__head">
+                        <h3 class="entry__title">Mentoring Bumi Journey: From Market Readiness to Regional Growth | ASEAN SEDP Elevate</h3>
+                        <time class="entry__date">Aug 2026 – Present</time>
+                    </div>
+                    <p class="entry__summary">Serving as a mentor to Bumi Journey under the ASEAN SEDP Elevate programme, supporting the company in evaluating and preparing for regional expansion into Singapore and Malaysia.</p>
+                    
+                    <details class="more">
+                        <summary>Scale, delivery and impact</summary>
+                        <ul class="bullets">
+<li>Through a structured Diagnose–Choose–Activate approach, I guide the company across three strategic areas:</li>
+<li>Market Readiness and Market Insights — assessing commercial readiness, target markets, corporate customer profiles, product priorities, market-entry assumptions and key risks.</li>
+<li>Market Entry and Strategic Partnership Strategy — evaluating entry models, identifying priority strategic partners and corporate accounts, refining the B2B value proposition and developing a practical pilot pathway.</li>
+<li><strong>Marketing Strategy:</strong> Conversion and Scale — strengthening B2B positioning, marketing messages, lead-generation channels, the sales funnel, partner activation and a measurable 90-day go-to-market programme.</li>
+<li>The engagement is designed to help Bumi Journey translate market evidence into practical decisions and build an actionable pathway from market readiness to sustainable regional growth. I undertake this mentorship in my independent professional capacity.</li></ul>
+                    </details>
+                    
+                </article>
+                
+            </div>
+        </details>
+        
+    </section>
+    
+
+    
+    <section id="contact" class="section contact">
+        <div>
+            <h2 class="section__title">Talk to Jeffrey</h2>
+            <p class="section__lead">For AI engineering roles, or advice on entering India and South Asia, email me directly. I usually reply within two working days.</p>
+        </div>
+        <div class="contact__actions">
+            <a class="btn btn--solid" href="mailto:jefkong912@outlook.com">Email Jeffrey</a>
+            <button type="button" class="btn" data-copy="jefkong912@outlook.com">Copy email</button>
+            <a class="btn" href="https://www.linkedin.com/in/jeffrey-kong-b8bb2828" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <p class="contact__address">jefkong912@outlook.com<span class="print-only"> · https://jefkong77.github.io/</span></p>
+        </div>
     </section>
     
 
@@ -1114,16 +1177,16 @@
             
             <details class="job" open>
                 <summary class="job__head">
-                    <span class="job__title">Market Advisor <span class="job__company">· Singapore Business Federation</span></span>
-                    <time class="job__date">Jul 2024 – Present</time>
+                    <span class="job__title">Market Advisor (South Asia) <span class="job__company">· Singapore Business Federation</span></span>
+                    <time class="job__date">Jul 2024 – Nov 2026</time>
                 </summary>
                 
                 <ul class="bullets">
-<li>Conduct in-depth market research, identify high-potential sectors, and provide actionable insights to support business expansion into South Asia.</li>
-<li>Facilitate strategic connections between Singaporean companies and foreign partners, fostering collaborations that drive revenue and growth.</li>
-<li>Build strong relationships with key stakeholders, including political officeholders, trade associations, and corporate leaders, to create business-friendly environments.</li>
-<li>Organize and lead business missions, roundtables, and events that provide companies with first-hand exposure to market conditions and opportunities.</li>
-<li>Identify industry trends, investment hotspots, and partnership models to support market entry and business sustainability.</li></ul>
+<li>Conducted in-depth market research, identified high-potential sectors and provided actionable insights to support business expansion into South Asia.</li>
+<li>Facilitated strategic connections between Singapore companies and foreign partners, fostering collaborations that drove revenue and growth.</li>
+<li>Built strong relationships with key stakeholders, including political officeholders, trade associations and corporate leaders, to create business-friendly environments.</li>
+<li>Organised and led business missions, roundtables and events that gave companies first-hand exposure to market conditions and opportunities.</li>
+<li>Identified industry trends, investment hotspots and partnership models to support market entry and business sustainability.</li></ul>
                 
             </details>
             
@@ -1159,7 +1222,7 @@
             
             <details class="job">
                 <summary class="job__head">
-                    <span class="job__title">Assistance Sales Manager <span class="job__company">· Singapore Manufacturing Federation</span></span>
+                    <span class="job__title">Assistant Sales Manager <span class="job__company">· Singapore Manufacturing Federation</span></span>
                     <time class="job__date">Oct 2014 – Dec 2015</time>
                 </summary>
                 
@@ -1205,7 +1268,7 @@
                 
                 <button type="button" role="tab" class="tab" id="tab-education" aria-controls="panel-education" aria-selected="false" tabindex="-1">Education <span class="filter__count">4</span></button>
                 
-                <button type="button" role="tab" class="tab" id="tab-certifications" aria-controls="panel-certifications" aria-selected="false" tabindex="-1">Certifications <span class="filter__count">32</span></button>
+                <button type="button" role="tab" class="tab" id="tab-certifications" aria-controls="panel-certifications" aria-selected="false" tabindex="-1">Certifications <span class="filter__count">31</span></button>
                 
                 <button type="button" role="tab" class="tab" id="tab-skills" aria-controls="panel-skills" aria-selected="false" tabindex="-1">Competencies <span class="filter__count">95</span></button>
                 
@@ -1270,7 +1333,7 @@
                         <details class="more">
                             <summary>Details</summary>
                             <ul class="bullets bullets--small">
-<li>The graduate specialized on the following competencies:</li>
+<li class="bullets__head"><strong>The graduate specialized on the following competencies</strong> </li>
 <li>Apply storytelling-based learning techniques to make economic trends and business opportunities easier to understand through E-learning platform.</li>
 <li>Develop interactive e-learning modules on key market insights, trade policies, or industry trends.</li>
 <li>Implement microlearning (short digital lessons) for quick updates on regulatory changes.</li>
@@ -1288,12 +1351,12 @@
                             <summary>Details</summary>
                             <ul class="bullets bullets--small">
 <li>Awarded by the Institute of Adult Learning (IAL), an institute of SUSS, completing the following modules:</li>
-<li>Develop Practice Through Reflection</li>
-<li>Review Competency-Based Training</li>
+<li class="bullets__head"><strong>Develop Practice Through Reflection</strong> </li>
+<li class="bullets__head"><strong>Review Competency-Based Training</strong> </li>
 <li>Conduct a Training Needs Analysis</li>
 <li>Develop Curriculum and Instruction for Adult Learning Programme</li>
 <li>Develop and Review Competency-Based Assessment</li>
-<li>Develop Assessment Tools</li>
+<li class="bullets__head"><strong>Develop Assessment Tools</strong> </li>
 <li>Evaluate An Adult Learning Programme</li></ul>
                         </details>
                         
@@ -1320,7 +1383,7 @@
                     </li>
                     
                     <li>
-                        <span class="cred-list__name">Conduct A Training Needs Analysis</span>
+                        <span class="cred-list__name">Conduct a Training Needs Analysis</span>
                         <span class="cred-list__meta">Workforce Singapore · May 2019</span>
                     </li>
                     
@@ -1330,32 +1393,32 @@
                     </li>
                     
                     <li>
-                        <span class="cred-list__name">ADVANCED CERTIFICATE IN TRAINING AND ASSESSMENT</span>
+                        <span class="cred-list__name">Advanced Certificate in Training and Assessment (ACTA)</span>
                         <span class="cred-list__meta">Workforce Singapore · Nov 2018</span>
                     </li>
                     
                     <li>
-                        <span class="cred-list__name">Review competency-based training approaches for adult workers</span>
+                        <span class="cred-list__name">Review Competency-Based Training Approaches for Adult Workers</span>
                         <span class="cred-list__meta">Workforce Singapore · Mar 2019</span>
                     </li>
                     
                     <li>
-                        <span class="cred-list__name">Develop and review competency-based assessment-4</span>
+                        <span class="cred-list__name">Develop and Review Competency-Based Assessment</span>
                         <span class="cred-list__meta">Workforce Singapore</span>
                     </li>
                     
                     <li>
-                        <span class="cred-list__name">Develop curriculum and instruction for adult learning programme-4</span>
+                        <span class="cred-list__name">Develop Curriculum and Instruction for Adult Learning Programmes</span>
                         <span class="cred-list__meta">Workforce Singapore · Oct 2021</span>
                     </li>
                     
                     <li>
-                        <span class="cred-list__name">TR-ERT-403E-1 Evaluate an adult learning programme-4</span>
+                        <span class="cred-list__name">Evaluate an Adult Learning Programme</span>
                         <span class="cred-list__meta">Workforce Singapore · Dec 2021</span>
                     </li>
                     
                     <li>
-                        <span class="cred-list__name">TR-PPD-402C-1 Develop practice through reflection-4</span>
+                        <span class="cred-list__name">Develop Practice through Reflection</span>
                         <span class="cred-list__meta">Workforce Singapore · Dec 2021</span>
                     </li>
                     
@@ -1365,7 +1428,7 @@
                     </li>
                     
                     <li>
-                        <span class="cred-list__name"><a href="https://certified.aisingapore.org/a31589f4-8927-44d6-809c-79e5a8a06bb9" target="_blank" rel="noopener">AI FOR EVERYONE (AI4E)®</a></span>
+                        <span class="cred-list__name"><a href="https://certified.aisingapore.org/a31589f4-8927-44d6-809c-79e5a8a06bb9" target="_blank" rel="noopener">AI for Everyone (AI4E)®</a></span>
                         <span class="cred-list__meta">AI Singapore · Jun 2023</span>
                     </li>
                     
@@ -1395,13 +1458,8 @@
                     </li>
                     
                     <li>
-                        <span class="cred-list__name"><a href="https://www.linkedin.com/learning/certificates/32da436387ebe4b078580214c3cc81b2f8cd16635fdfb623a178ae121515c190?trk=share_certificate" target="_blank" rel="noopener">Business Analysis: Essential Tools and Techniques (2021)</a></span>
-                        <span class="cred-list__meta">International Institute of Business AnalysisTM (IIBA®) · Dec 2025</span>
-                    </li>
-                    
-                    <li>
-                        <span class="cred-list__name">Business Analysis: Essential Tools and Techniques (2021)</span>
-                        <span class="cred-list__meta">Project Management Institute · Dec 2025</span>
+                        <span class="cred-list__name"><a href="https://www.linkedin.com/learning/certificates/32da436387ebe4b078580214c3cc81b2f8cd16635fdfb623a178ae121515c190?trk=share_certificate" target="_blank" rel="noopener">Business Analysis: Essential Tools and Techniques</a></span>
+                        <span class="cred-list__meta">International Institute of Business AnalysisTM (IIBA®) · Project Management Institute · Dec 2025</span>
                     </li>
                     
                     <li>
@@ -1480,12 +1538,18 @@
 
             
             <div class="tabs__panel" role="tabpanel" id="panel-skills" aria-labelledby="tab-skills" data-print-title="Core competencies">
+                
+                <h3 class="tech-group__title">Core strengths</h3>
+                <ul class="chips chips--tech skills-featured"><li class="chip">Market Entry Strategy</li><li class="chip">International Market Entry</li><li class="chip">Go-to-Market Strategy</li><li class="chip">Strategic Partnerships</li><li class="chip">Market Intelligence &amp; Policy Translation</li><li class="chip">Market Research &amp; Advisory</li><li class="chip">Competitive Intelligence</li><li class="chip">Stakeholder Management</li><li class="chip">Discussion Facilitation</li><li class="chip">Cross-Cultural Communication</li><li class="chip">Mentoring</li><li class="chip">Business Analysis</li><li class="chip">Data Analysis</li><li class="chip">Artificial Intelligence (AI)</li><li class="chip">Prompt Engineering</li><li class="chip">Program Management</li></ul>
+                <h3 class="tech-group__title skills-all">All competencies</h3>
+                
                 <label class="skill-search">
                     <span class="sr-only">Search competencies</span>
-                    <input type="search" id="skill-filter" placeholder="Search 95 competencies" autocomplete="off">
+                    <input type="search" id="skill-filter" placeholder="Search 95 competencies" autocomplete="off" aria-describedby="skill-status">
                 </label>
+                <p class="skill-status" id="skill-status" role="status" aria-live="polite"></p>
                 <ul class="chips chips--skills" id="skill-list">
-                    <li class="chip">Mentoring</li><li class="chip">Stakeholder Engagement</li><li class="chip">Go-to-Market Strategy</li><li class="chip">Global Strategy</li><li class="chip">Economics</li><li class="chip">Capital Markets</li><li class="chip">Cross-functional Coordination</li><li class="chip">Discussion Facilitation</li><li class="chip">Market Research</li><li class="chip">Facilitation &amp; executive communication</li><li class="chip">Event project management</li><li class="chip">Market intelligence &amp; policy translation</li><li class="chip">Partnership development &amp; internationalisation advisory</li><li class="chip">Stakeholder management &amp; cross-team coordination</li><li class="chip">Program Management</li><li class="chip">Partnership Development</li><li class="chip">Cross-Cultural Communication</li><li class="chip">Event Planning &amp; Coordination</li><li class="chip">Market Research &amp; Advisory</li><li class="chip">B2B Networking &amp; Partnership Development</li><li class="chip">Corporate Finance</li><li class="chip">International Business</li><li class="chip">Customer Interaction</li><li class="chip">Customer Success</li><li class="chip">Business Relationship Management</li><li class="chip">Account Management</li><li class="chip">International Business Development</li><li class="chip">Stakeholder Management</li><li class="chip">Strategic Partnerships</li><li class="chip">Market Entry Strategy</li><li class="chip">Client Relations</li><li class="chip">Decision-Making</li><li class="chip">Competitive Intelligence</li><li class="chip">Advanced Business Development</li><li class="chip">Porter&#39;s analysis</li><li class="chip">PESTLE</li><li class="chip">International Market Analysis</li><li class="chip">International Market Entry</li><li class="chip">Market Intelligence</li><li class="chip">Market Analysis</li><li class="chip">Data Analysis</li><li class="chip">Business Analysis</li><li class="chip">E-Learning</li><li class="chip">L&amp;D Strategy</li><li class="chip">Learning Management</li><li class="chip">E-Learning Development</li><li class="chip">Employee Training</li><li class="chip">Communication</li><li class="chip">Curriculum Development</li><li class="chip">Curriculum Assessment</li><li class="chip">Learning &amp; Development Solutions</li><li class="chip">Employee Learning &amp; Development</li><li class="chip">Instructional Design</li><li class="chip">Customer Satisfaction</li><li class="chip">Training &amp; Development</li><li class="chip">Performance Management</li><li class="chip">Talent Acquisition</li><li class="chip">Business Development</li><li class="chip">Human Resources</li><li class="chip">Interviews</li><li class="chip">Executive Search</li><li class="chip">Technical Recruiting</li><li class="chip">Business Strategy</li><li class="chip">Marketing</li><li class="chip">Management</li><li class="chip">Strategic Planning</li><li class="chip">Talent Management</li><li class="chip">Project Management</li><li class="chip">Negotiation</li><li class="chip">Customer Service</li><li class="chip">Employee Relations</li><li class="chip">Sales</li><li class="chip">Coaching</li><li class="chip">Training</li><li class="chip">People Management</li><li class="chip">Marketing Strategy</li><li class="chip">Business Planning</li><li class="chip">Sales Management</li><li class="chip">New Business Development</li><li class="chip">Consulting</li><li class="chip">Logistics</li><li class="chip">Strategy</li><li class="chip">SPECIAL PURPOSE TEAM FOR STRATEGIC REVIEW</li><li class="chip">Certificate Programme In Association Management</li><li class="chip">Personal Branding</li><li class="chip">Persuasion</li><li class="chip">AI Prompting</li><li class="chip">Artificial Intelligence (AI)</li><li class="chip">Microsoft Copilot</li><li class="chip">Prompt Engineering</li><li class="chip">AI Productivity</li><li class="chip">Goal Setting</li><li class="chip">Career Management</li><li class="chip">Performance Reviews</li><li class="chip">Priority Management</li>
+                    <li class="chip">Mentoring</li><li class="chip">Stakeholder Engagement</li><li class="chip">Go-to-Market Strategy</li><li class="chip">Global Strategy</li><li class="chip">Economics</li><li class="chip">Capital Markets</li><li class="chip">Cross-functional Coordination</li><li class="chip">Discussion Facilitation</li><li class="chip">Market Research</li><li class="chip">Facilitation &amp; Executive Communication</li><li class="chip">Event Project Management</li><li class="chip">Market Intelligence &amp; Policy Translation</li><li class="chip">Partnership Development &amp; Internationalisation Advisory</li><li class="chip">Stakeholder Management &amp; Cross-Team Coordination</li><li class="chip">Program Management</li><li class="chip">Partnership Development</li><li class="chip">Cross-Cultural Communication</li><li class="chip">Event Planning &amp; Coordination</li><li class="chip">Market Research &amp; Advisory</li><li class="chip">B2B Networking &amp; Partnership Development</li><li class="chip">Corporate Finance</li><li class="chip">International Business</li><li class="chip">Customer Interaction</li><li class="chip">Customer Success</li><li class="chip">Business Relationship Management</li><li class="chip">Account Management</li><li class="chip">International Business Development</li><li class="chip">Stakeholder Management</li><li class="chip">Strategic Partnerships</li><li class="chip">Market Entry Strategy</li><li class="chip">Client Relations</li><li class="chip">Decision-Making</li><li class="chip">Competitive Intelligence</li><li class="chip">Advanced Business Development</li><li class="chip">Porter&#39;s Five Forces</li><li class="chip">PESTLE</li><li class="chip">International Market Analysis</li><li class="chip">International Market Entry</li><li class="chip">Market Intelligence</li><li class="chip">Market Analysis</li><li class="chip">Data Analysis</li><li class="chip">Business Analysis</li><li class="chip">E-Learning</li><li class="chip">L&amp;D Strategy</li><li class="chip">Learning Management</li><li class="chip">E-Learning Development</li><li class="chip">Employee Training</li><li class="chip">Communication</li><li class="chip">Curriculum Development</li><li class="chip">Curriculum Assessment</li><li class="chip">Learning &amp; Development Solutions</li><li class="chip">Employee Learning &amp; Development</li><li class="chip">Instructional Design</li><li class="chip">Customer Satisfaction</li><li class="chip">Training &amp; Development</li><li class="chip">Performance Management</li><li class="chip">Talent Acquisition</li><li class="chip">Business Development</li><li class="chip">Human Resources</li><li class="chip">Interviews</li><li class="chip">Executive Search</li><li class="chip">Technical Recruiting</li><li class="chip">Business Strategy</li><li class="chip">Marketing</li><li class="chip">Management</li><li class="chip">Strategic Planning</li><li class="chip">Talent Management</li><li class="chip">Project Management</li><li class="chip">Negotiation</li><li class="chip">Customer Service</li><li class="chip">Employee Relations</li><li class="chip">Sales</li><li class="chip">Coaching</li><li class="chip">Training</li><li class="chip">People Management</li><li class="chip">Marketing Strategy</li><li class="chip">Business Planning</li><li class="chip">Sales Management</li><li class="chip">New Business Development</li><li class="chip">Consulting</li><li class="chip">Logistics</li><li class="chip">Strategy</li><li class="chip">Special Purpose Team for Strategic Review</li><li class="chip">Certificate Programme In Association Management</li><li class="chip">Personal Branding</li><li class="chip">Persuasion</li><li class="chip">AI Prompting</li><li class="chip">Artificial Intelligence (AI)</li><li class="chip">Microsoft Copilot</li><li class="chip">Prompt Engineering</li><li class="chip">AI Productivity</li><li class="chip">Goal Setting</li><li class="chip">Career Management</li><li class="chip">Performance Reviews</li><li class="chip">Priority Management</li>
                 </ul>
             </div>
             
@@ -1507,9 +1571,9 @@
             <div class="tabs__panel" role="tabpanel" id="panel-courses" aria-labelledby="tab-courses" data-print-title="Courses">
                 <ul class="cred-list">
                     
-                    <li><span class="cred-list__name">Conduct A Training Needs Analysis</span><span class="cred-list__meta"></span></li>
+                    <li><span class="cred-list__name">Conduct A Training Needs Analysis</span></li>
                     
-                    <li><span class="cred-list__name">Diploma in Adult and Continuing Education</span><span class="cred-list__meta"></span></li>
+                    <li><span class="cred-list__name">Diploma in Adult and Continuing Education</span></li>
                     
                 </ul>
             </div>
@@ -1539,7 +1603,7 @@
 </a>
 
 <footer class="site-footer">
-    <p>Built from LinkedIn data with Python, Jinja2 and GitHub Actions · Updated 30 Nov 2026</p>
+    <p><a href="mailto:jefkong912@outlook.com">jefkong912@outlook.com</a> · Built from LinkedIn data with Python, Jinja2 and GitHub Actions · Updated 30 Nov 2026</p>
 </footer>
 
 <script>
@@ -1564,7 +1628,7 @@
     /* Project category filters. */
     var filters = document.querySelectorAll('.filter');
     var cards = document.querySelectorAll('.card[data-categories]');
-    var archive = document.getElementById('engagements');
+    var archives = document.querySelectorAll('.archive');
     var empty = document.querySelector('.empty-state');
     var status = document.getElementById('filter-status');
     function applyFilter(cat, label) {
@@ -1574,11 +1638,11 @@
             card.hidden = !match;
             if (match) shown++;
         });
-        if (archive) {
+        archives.forEach(function (archive) {
             var archiveMatch = cat === 'all' || archive.dataset.categories.split(' ').indexOf(cat) !== -1;
             archive.hidden = !archiveMatch;
             if (cat !== 'all' && archiveMatch) archive.open = true;
-        }
+        });
         if (empty) empty.hidden = shown > 0;
         if (status) status.textContent = shown + ' projects shown for ' + label;
     }
@@ -1591,23 +1655,91 @@
         });
     });
 
-    /* Project detail dialogs: Esc closes natively; a click on the backdrop closes too. */
-    function openDetail(id) {
-        var dlg = document.getElementById(id);
-        if (!dlg || typeof dlg.showModal !== 'function') return false;
+    /* Copy actions announce their result; on failure the text stays visible and selectable. */
+    var copyStatus = document.getElementById('copy-status');
+    function announce(msg) {
+        if (!copyStatus) return;
+        copyStatus.textContent = '';
+        setTimeout(function () { copyStatus.textContent = msg; }, 50);
+    }
+    function copyText(text, done, failed) {
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, failed);
+        else failed();
+    }
+    function flash(btn, label) {
+        var old = btn.textContent;
+        btn.textContent = label;
+        setTimeout(function () { btn.textContent = old; }, 2500);
+    }
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var text = btn.dataset.copy;
+            copyText(text, function () { flash(btn, 'Copied'); announce('Email address copied: ' + text); },
+                function () { flash(btn, text); announce('Copy is not available here. The email address is ' + text); });
+        });
+    });
+
+    /* Project detail dialogs. Each has its own address (#case-id), so a shared link opens it directly.
+       Esc, the backdrop and the browser's Back button close it; focus returns to the opening button. */
+    var casePrefix = '#case-';
+    var opener = null;
+    function dialogFor(hash) {
+        if (!hash || hash.indexOf(casePrefix) !== 0) return null;
+        return document.getElementById('detail-' + hash.slice(casePrefix.length));
+    }
+    function openDetail(dlg, push) {
+        if (!dlg || typeof dlg.showModal !== 'function' || dlg.open) return;
+        document.querySelectorAll('dialog.detail[open]').forEach(function (d) { d.close(); });
         dlg.showModal();
         document.body.classList.add('has-dialog');
-        return true;
+        var hash = casePrefix + dlg.id.replace(/^detail-/, '');
+        if (push && location.hash !== hash) { history.pushState({ dialog: true }, '', hash); dlg.dataset.pushed = '1'; }
     }
     document.querySelectorAll('[data-open]').forEach(function (btn) {
-        btn.addEventListener('click', function () { openDetail(btn.dataset.open); });
+        btn.addEventListener('click', function () { opener = btn; openDetail(document.getElementById(btn.dataset.open), true); });
     });
     document.querySelectorAll('dialog.detail').forEach(function (dlg) {
         dlg.addEventListener('click', function (e) {
             if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
         });
-        dlg.addEventListener('close', function () { document.body.classList.remove('has-dialog'); });
+        dlg.addEventListener('close', function () {
+            document.body.classList.remove('has-dialog');
+            if (dialogFor(location.hash) === dlg) {
+                if (dlg.dataset.pushed) { delete dlg.dataset.pushed; history.back(); }
+                else history.replaceState(null, '', location.pathname + location.search);
+            }
+            var card = dlg.closest('.card');
+            var target = opener || (card && card.querySelector('[data-open]'));
+            if (target) target.focus({ preventScroll: false });
+            opener = null;
+        });
     });
+    window.addEventListener('popstate', function () {
+        var dlg = dialogFor(location.hash);
+        if (dlg) { openDetail(dlg, false); return; }
+        document.querySelectorAll('dialog.detail[open]').forEach(function (d) { delete d.dataset.pushed; d.close(); });
+    });
+    var initialDialog = dialogFor(location.hash);
+    if (initialDialog) {
+        var initialCard = initialDialog.closest('.card');
+        if (initialCard) initialCard.scrollIntoView();
+        openDetail(initialDialog, false);
+    }
+    document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var url = location.origin + location.pathname + '#' + btn.dataset.copyLink;
+            copyText(url, function () { flash(btn, 'Link copied'); announce('Case study link copied'); },
+                function () { flash(btn, url); announce('Copy is not available here. The link is ' + url); });
+        });
+    });
+    /* "See all SBF engagements" opens the list it points to. */
+    document.querySelectorAll('[data-expand]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            var target = document.querySelector(a.getAttribute('href'));
+            if (target && target.tagName === 'DETAILS') { target.hidden = false; target.open = true; }
+        });
+    });
+
 
     /* Video: load the YouTube player only when clicked (keeps the page fast and cookie-free until then). */
     document.querySelectorAll('.video__facade').forEach(function (link) {
@@ -1647,15 +1779,25 @@
         select(tabs[0]);
     });
 
-    /* Competency search. */
+    /* Competency search, with a result count and a clear message when nothing matches. */
     var skillInput = document.getElementById('skill-filter');
-    if (skillInput) {
-        var skills = document.querySelectorAll('#skill-list .chip');
-        skillInput.addEventListener('input', function () {
-            var q = skillInput.value.trim().toLowerCase();
-            skills.forEach(function (s) { s.hidden = q && s.textContent.toLowerCase().indexOf(q) === -1; });
+    var skillStatus = document.getElementById('skill-status');
+    var skillChips = document.querySelectorAll('#skill-list .chip');
+    function filterSkills() {
+        if (!skillInput) return;
+        var raw = skillInput.value.trim(), q = raw.toLowerCase(), shown = 0;
+        skillChips.forEach(function (s) {
+            var match = !q || s.textContent.toLowerCase().indexOf(q) !== -1;
+            s.hidden = !match;
+            if (match) shown++;
         });
+        if (!skillStatus) return;
+        if (!q) skillStatus.textContent = '';
+        else if (shown) skillStatus.textContent = shown + ' of ' + skillChips.length + ' competencies match “' + raw + '”.';
+        else skillStatus.textContent = 'No competencies match “' + raw + '”. Try a shorter word, or clear the search.';
     }
+    if (skillInput) skillInput.addEventListener('input', filterSkills);
+
 
     /* Highlight the nav link for the section in view; show "back to top" after one screen. */
     var links = document.querySelectorAll('.topnav__links a');
@@ -1692,14 +1834,15 @@
         });
         document.querySelectorAll('.tabs__panel[hidden]').forEach(function (p) { p.hidden = false; hiddenPanels.push(p); });
         cards.forEach(function (c) { c.hidden = false; });
-        if (archive) archive.hidden = false;
-        document.querySelectorAll('#skill-list .chip').forEach(function (s) { s.hidden = false; });
+        archives.forEach(function (a) { a.hidden = false; });
+        skillChips.forEach(function (s) { s.hidden = false; });
     });
     window.addEventListener('afterprint', function () {
         opened.forEach(function (d) { d.open = false; });
         hiddenPanels.forEach(function (p) { p.hidden = true; });
         var active = document.querySelector('.filter.is-active');
         if (active) applyFilter(active.dataset.filter, active.firstChild.textContent.trim());
+        filterSkills(); /* restore the visitor's competency search */
     });
     document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
 })();
