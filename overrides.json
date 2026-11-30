@@ -2,9 +2,9 @@
   "photo": "Photo Profile.jpeg",
   "og_image": "og-card.png",
   "headline": "AI-Enabled Market Strategist & Full-Stack AI Engineer | NTU PACE SCTP AI Engineering | Cross-Border Growth",
-  "positioning": "I translate business questions into end-to-end workflows, user interfaces, AI and data backends, and outputs people can trust, bringing ten years of Singapore–South Asia market-entry work at SBF into the software I build.",
+  "positioning": "I build AI tools for business decisions, drawing on ten years at the Singapore Business Federation, including my work as Market Advisor for South Asia.",
   "site_title": "Jeffrey Kong | AI Engineer & Market Strategist",
-  "meta_description": "Jeffrey Kong: NTU-trained full-stack AI engineer and former Market Advisor (South Asia) at the Singapore Business Federation (2016–2026). Projects, capabilities and experience.",
+  "meta_description": "Jeffrey Kong is an NTU-trained AI engineer with ten years at the Singapore Business Federation, including service as Market Advisor (South Asia) from 2024 to 2026.",
   "site_url": "https://jefkong77.github.io/",
   "links": [
     {
@@ -560,7 +560,7 @@
       "metrics": [
         {
           "value": "8 of 15",
-          "label": "companies identified potential business partners"
+          "label": "companies formed business partnerships"
         },
         {
           "value": "22",
@@ -590,7 +590,7 @@
           "internal": true
         }
       ],
-      "contribution": "Result: 8 of the 15 participating companies identified potential business partners on the Gujarat & Telangana mission (Apr 2025)."
+      "contribution": "Result: eight of the 15 participating companies formed business partnerships through the Gujarat and Telangana mission (Apr 2025)."
     }
   ],
   "photo_small": "portrait-336.webp",
@@ -651,5 +651,8 @@
     "Artificial Intelligence (AI)",
     "Prompt Engineering",
     "Program Management"
-  ]
+  ],
+  "text_replacements": {
+    "8 companies identified potential business partners": "8 companies formed business partnerships"
+  }
 }

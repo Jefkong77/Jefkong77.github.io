@@ -359,7 +359,9 @@ def main():
     featured_skills = [s for s in overrides.get("featured_skills", []) if s in skills]
 
     certifications = clean_certifications(records(load_csv("Certifications.csv")), overrides.get("certification_display_names", {}))
-    courses = [{"Name": collapse(clean_text(r.get("Name", "")))} for r in records(load_csv("Courses.csv"))]  # numbers stay private
+    course_names = overrides.get("certification_display_names", {})
+    courses = [{"Name": course_names.get(collapse(clean_text(r.get("Name", ""))), collapse(clean_text(r.get("Name", ""))))}
+               for r in records(load_csv("Courses.csv"))]  # course numbers stay private
     honors = [{k: collapse(clean_text(v)) for k, v in r.items()} for r in records(load_csv("Honors.csv"))]
     languages = [{k: collapse(clean_text(v)) for k, v in r.items()} for r in records(load_csv("Languages.csv"))]
 
@@ -368,9 +370,15 @@ def main():
     linkedin_projects = []
     if overrides.get("include_linkedin_projects", True) or not featured:
         category = overrides.get("linkedin_projects_category", "market")
+        # Reviewed wording corrections (for example a confirmed outcome) applied on top of the LinkedIn text.
+        replacements = overrides.get("text_replacements", {})
+        rows = records(load_csv("Projects.csv"))
+        for row in rows:
+            for old, new in replacements.items():
+                row["Description"] = clean_text(row.get("Description", "")).replace(old, new)
         linkedin_projects = [
             normalise_project(r, default_categories=[category], source="linkedin")
-            for r in records(load_csv("Projects.csv"))
+            for r in rows
         ]
         linkedin_projects.sort(key=lambda p: p["sort_key"], reverse=True)
 

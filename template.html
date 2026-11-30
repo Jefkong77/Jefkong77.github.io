@@ -45,7 +45,7 @@
 
 <nav class="topnav" aria-label="Sections">
     <div class="topnav__inner">
-        <a class="brand" href="#top" aria-label="Back to top">{{ profile.get('First Name', '')[:1] }}{{ profile.get('Last Name', '')[:1] }}</a>
+        <a class="brand" href="#top" aria-label="{{ profile.get('First Name', '')[:1] }}{{ profile.get('Last Name', '')[:1] }}, back to top">{{ profile.get('First Name', '')[:1] }}{{ profile.get('Last Name', '')[:1] }}</a>
         <ul class="topnav__links">
             <li><a href="#profile">Profile</a></li>
             {% if projects %}<li><a href="#projects">Projects</a></li>{% endif %}
@@ -60,7 +60,7 @@
                 <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
                 <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M1.5 12h3M19.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
             </button>
-            <button class="btn btn--solid" type="button" id="print-btn" aria-label="Save as PDF"><span class="btn__long">Save as</span>PDF</button>
+            <button class="btn btn--solid" type="button" id="print-btn" title="Saves the full portfolio, about 10 A4 pages"><span class="btn__long">Save full portfolio as </span>PDF</button>
         </div>
     </div>
 </nav>
@@ -421,13 +421,17 @@
                 {% if featured_skills %}
                 <h3 class="tech-group__title">Core strengths</h3>
                 <ul class="chips chips--tech skills-featured">{% for skill in featured_skills %}<li class="chip">{{ skill }}</li>{% endfor %}</ul>
-                <h3 class="tech-group__title skills-all">All competencies</h3>
+                <h3 class="tech-group__title skills-all">All career competencies</h3>
                 {% endif %}
                 <label class="skill-search">
                     <span class="sr-only">Search competencies</span>
                     <input type="search" id="skill-filter" placeholder="Search {{ skills | length }} competencies" autocomplete="off" aria-describedby="skill-status">
                 </label>
                 <p class="skill-status" id="skill-status" role="status" aria-live="polite"></p>
+                {% if overrides.get('tech_stack') %}
+                <p class="skill-empty" id="skill-empty" hidden>Looking for tools like React or Python?
+                    <button type="button" class="link-btn" id="skill-to-stack">View Tech stack</button></p>
+                {% endif %}
                 <ul class="chips chips--skills" id="skill-list">
                     {% for skill in skills %}<li class="chip">{{ skill }}</li>{% endfor %}
                 </ul>
@@ -555,6 +559,7 @@
        Esc, the backdrop and the browser's Back button close it; focus returns to the opening button. */
     var casePrefix = '#case-';
     var opener = null;
+    var pendingFocus = null; /* set when a dialog action jumps elsewhere on the page */
     function dialogFor(hash) {
         if (!hash || hash.indexOf(casePrefix) !== 0) return null;
         return document.getElementById('detail-' + hash.slice(casePrefix.length));
@@ -581,7 +586,8 @@
                 else history.replaceState(null, '', location.pathname + location.search);
             }
             var card = dlg.closest('.card');
-            var target = opener || (card && card.querySelector('[data-open]'));
+            var target = pendingFocus || opener || (card && card.querySelector('[data-open]'));
+            pendingFocus = null;
             if (target) target.focus({ preventScroll: false });
             opener = null;
         });
@@ -608,7 +614,12 @@
     document.querySelectorAll('[data-expand]').forEach(function (a) {
         a.addEventListener('click', function () {
             var target = document.querySelector(a.getAttribute('href'));
-            if (target && target.tagName === 'DETAILS') { target.hidden = false; target.open = true; }
+            if (target && target.tagName === 'DETAILS') {
+                target.hidden = false; target.open = true;
+                var summary = target.querySelector('summary');
+                if (a.closest('dialog')) pendingFocus = summary; /* the dialog's close handler moves focus */
+                else if (summary) setTimeout(function () { summary.focus(); }, 0);
+            }
         });
     });
 
@@ -667,7 +678,23 @@
         if (!q) skillStatus.textContent = '';
         else if (shown) skillStatus.textContent = shown + ' of ' + skillChips.length + ' competencies match “' + raw + '”.';
         else skillStatus.textContent = 'No competencies match “' + raw + '”. Try a shorter word, or clear the search.';
+        if (skillEmpty) skillEmpty.hidden = !(q && !shown);
     }
+    /* Zero matches: offer the Tech stack tab and highlight any tool that matches the search. */
+    var skillEmpty = document.getElementById('skill-empty');
+    var toStack = document.getElementById('skill-to-stack');
+    if (toStack) toStack.addEventListener('click', function () {
+        var q = skillInput.value.trim().toLowerCase();
+        var tab = document.getElementById('tab-stack');
+        tab.click(); tab.focus();
+        var first = null;
+        document.querySelectorAll('#panel-stack .chip').forEach(function (chip) {
+            var hit = q && chip.textContent.toLowerCase().indexOf(q) !== -1;
+            chip.classList.toggle('chip--hit', !!hit);
+            if (hit && !first) first = chip;
+        });
+        if (first) first.scrollIntoView({ block: 'nearest' });
+    });
     if (skillInput) skillInput.addEventListener('input', filterSkills);
 
 
