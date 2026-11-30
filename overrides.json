@@ -4,9 +4,15 @@
   "headline": "AI-Enabled Market Strategist & Full-Stack AI Engineer | NTU PACE SCTP AI Engineering | Cross-Border Growth",
   "positioning": "I translate business questions into end-to-end workflows, user interfaces, AI and data backends, and outputs people can trust, bringing ten years of Singapore–South Asia market-entry work at SBF into the software I build.",
   "site_title": "Jeffrey Kong | AI Engineer & Market Strategist",
-  "meta_description": "Jeffrey Kong: Market Advisor (South Asia) at Singapore Business Federation and NTU-trained full-stack AI engineer. Projects, capabilities and experience.",
+  "meta_description": "Jeffrey Kong: NTU-trained full-stack AI engineer and former Market Advisor (South Asia) at the Singapore Business Federation (2016–2026). Projects, capabilities and experience.",
   "site_url": "https://jefkong77.github.io/",
   "links": [
+    {
+      "label": "Email",
+      "display": "jefkong912@outlook.com",
+      "url": "mailto:jefkong912@outlook.com",
+      "kind": "email"
+    },
     {
       "label": "GitHub",
       "display": "github.com/Jefkong77",
@@ -18,18 +24,12 @@
       "display": "linkedin.com/in/jeffrey-kong-b8bb2828",
       "url": "https://www.linkedin.com/in/jeffrey-kong-b8bb2828",
       "kind": "linkedin"
-    },
-    {
-      "label": "Portfolio",
-      "display": "jefkong77.github.io",
-      "url": "https://jefkong77.github.io/",
-      "kind": "web"
     }
   ],
   "hero_stats": [
     {
       "value": "10 yrs",
-      "label": "at Singapore Business Federation"
+      "label": "at Singapore Business Federation, 2016–2026"
     },
     {
       "value": "5",
@@ -37,17 +37,17 @@
     },
     {
       "value": "{market_count}",
-      "label": "South Asia engagements on record"
+      "label": "Singapore–South Asia engagements at SBF"
     },
     {
       "value": "25,833",
-      "label": "orders searched across two systems in the capstone"
+      "label": "orders in the capstone's test dataset"
     }
   ],
   "summary_bullets": [
     "Translates business questions into end-to-end builds: the workflow, the interface, the AI and data backend, and the evidence that makes the result trustworthy.",
     "Completed the NTU PACE SCTP Advanced Professional Certificate in AI Engineering (Cohort 1F, Sep–Nov 2026): LangGraph agents, RAG, React 19, Java 21 and Spring Boot APIs, Spring AI, and DevSecOps cloud deployment.",
-    "Market Advisor (South Asia) at Singapore Business Federation, designing bilateral missions and roundtables across semiconductors, electronics, biotech and green infrastructure.",
+    "Market Advisor (South Asia) at the Singapore Business Federation until Nov 2026: designed bilateral missions and roundtables across semiconductors, electronics, biotech and green infrastructure.",
     "Owned the customer-facing React journey and acceptance testing for Merlion Express, an AI complaint-triage capstone verified against live SQL data, and co-built India Opportunity Navigator from SBF market-entry expertise."
   ],
   "ntu_education": {
@@ -201,6 +201,10 @@
     {
       "id": "market",
       "label": "Market Entry"
+    },
+    {
+      "id": "mentoring",
+      "label": "Independent mentoring"
     }
   ],
   "include_linkedin_projects": true,
@@ -230,7 +234,7 @@
       "metrics": [
         {
           "value": "25,833",
-          "label": "orders across V1 and V2 systems"
+          "label": "orders in the test dataset (V1 + V2 systems)"
         },
         {
           "value": "60,000",
@@ -266,10 +270,11 @@
       "note": "Course repository is private to the NTU cohort.",
       "video": {
         "url": "https://youtu.be/fP-MoYFZdJs",
-        "title": "Merlion Express live demo",
+        "title": "Merlion Express triage demo",
         "duration": "",
         "poster": ""
-      }
+      },
+      "contribution": "My part: I built the React complaint journey and tested recovery when the live database went offline."
     },
     {
       "id": "india-navigator",
@@ -326,12 +331,14 @@
       "lesson": "A market-entry interface should show the basis for a recommendation next to the recommendation itself.",
       "links": [
         {
-          "label": "Live app",
-          "url": "https://sctp-india-navigator.netlify.app/"
+          "label": "Try India Opportunity Navigator",
+          "url": "https://sctp-india-navigator.netlify.app/",
+          "card": true
         },
         {
           "label": "Repository",
-          "url": "https://github.com/Jefkong77/india-opportunity-navigator"
+          "url": "https://github.com/Jefkong77/india-opportunity-navigator",
+          "card": true
         }
       ]
     },
@@ -392,15 +399,16 @@
       "lesson": "Controlled model responses make AI tests repeatable, and a failure can be investigated at the layer that owns it.",
       "links": [
         {
-          "label": "Module 3 API",
+          "label": "Module 4 pipeline repository",
+          "url": "https://github.com/Jefkong77/module4-taskflow-docker",
+          "card": true
+        },
+        {
+          "label": "Module 3 API repository",
           "url": "https://github.com/Jefkong77/module3-taskflow-api"
         },
         {
-          "label": "Module 4 pipeline",
-          "url": "https://github.com/Jefkong77/module4-taskflow-docker"
-        },
-        {
-          "label": "CD practical",
+          "label": "CD practical repository",
           "url": "https://github.com/Jefkong77/devops-demo-lesson-4.12"
         }
       ]
@@ -459,16 +467,17 @@
       "lesson": "Integration problems hide between layers: the screen, the form, the API contract and the database must agree.",
       "links": [
         {
-          "label": "Persistence practical",
-          "url": "https://github.com/Jefkong77/ai-3.17-persistent-data-management-robust-api-design"
+          "label": "Deployment guide",
+          "url": "https://github.com/Jefkong77/4.10-simple-crm-lite",
+          "card": true
         },
         {
           "label": "Compose practical",
           "url": "https://github.com/Jefkong77/4.8-simple-crm-lite"
         },
         {
-          "label": "Render deployment",
-          "url": "https://github.com/Jefkong77/4.10-simple-crm-lite"
+          "label": "Persistence practical",
+          "url": "https://github.com/Jefkong77/ai-3.17-persistent-data-management-robust-api-design"
         }
       ]
     },
@@ -525,7 +534,7 @@
       "lesson": "A model label only means something once the surrounding application defines what happens next.",
       "links": [
         {
-          "label": "Module 5 lessons",
+          "label": "Module 5 lessons repository",
           "url": "https://github.com/Jefkong77/Module5-genai-lessons"
         }
       ]
@@ -535,11 +544,11 @@
       "Title": "SBF Cross-Border Market Advisory & Trade Missions",
       "Subtitle": "Singapore Business Federation · Singapore – South Asia",
       "Started On": "Jul 2024",
-      "Finished On": "Present",
+      "Finished On": "Nov 2026",
       "categories": [
         "market"
       ],
-      "role": "Market Advisor, South Asia",
+      "role": "Market Advisor, South Asia (Jul 2024 – Nov 2026)",
       "Stack": [
         "Semiconductors",
         "Electronics",
@@ -547,8 +556,12 @@
         "Green Infrastructure",
         "G2B & B2B Facilitation"
       ],
-      "summary": "End-to-end design and delivery of bilateral missions and ministerial roundtables that help Singapore companies validate market entry into India and Sri Lanka.",
+      "summary": "End-to-end design and delivery of bilateral missions and ministerial roundtables that helped Singapore companies validate market entry into India and Sri Lanka.",
       "metrics": [
+        {
+          "value": "8 of 15",
+          "label": "companies identified potential business partners"
+        },
         {
           "value": "22",
           "label": "delegates, Gujarat & Telangana mission"
@@ -560,10 +573,6 @@
         {
           "value": "13",
           "label": "curated site visits"
-        },
-        {
-          "value": "8",
-          "label": "companies found potential partners"
         }
       ],
       "highlights": [
@@ -573,7 +582,74 @@
       ],
       "architecture": [],
       "lesson": "",
-      "links": []
+      "links": [
+        {
+          "label": "See all SBF engagements",
+          "url": "#engagements",
+          "card": true,
+          "internal": true
+        }
+      ],
+      "contribution": "Result: 8 of the 15 participating companies identified potential business partners on the Gujarat & Telangana mission (Apr 2025)."
     }
+  ],
+  "photo_small": "portrait-336.webp",
+  "contact": {
+    "email": "jefkong912@outlook.com",
+    "heading": "Talk to Jeffrey",
+    "text": "For AI engineering roles, or advice on entering India and South Asia, email me directly. I usually reply within two working days.",
+    "linkedin": "https://www.linkedin.com/in/jeffrey-kong-b8bb2828"
+  },
+  "position_overrides": {
+    "Singapore Business Federation | Market Advisor": {
+      "Title": "Market Advisor (South Asia)",
+      "Finished On": "Nov 2026",
+      "Description": "✅ Conducted in-depth market research, identified high-potential sectors and provided actionable insights to support business expansion into South Asia. ✅ Facilitated strategic connections between Singapore companies and foreign partners, fostering collaborations that drove revenue and growth. ✅ Built strong relationships with key stakeholders, including political officeholders, trade associations and corporate leaders, to create business-friendly environments. ✅ Organised and led business missions, roundtables and events that gave companies first-hand exposure to market conditions and opportunities. ✅ Identified industry trends, investment hotspots and partnership models to support market entry and business sustainability."
+    },
+    "Singapore Manufacturing Federation | Assistance Sales Manager": {
+      "Title": "Assistant Sales Manager"
+    }
+  },
+  "independent_project_markers": [
+    "Bumi Journey"
+  ],
+  "independent_category": "mentoring",
+  "certification_display_names": {
+    "ADVANCED CERTIFICATE IN TRAINING AND ASSESSMENT": "Advanced Certificate in Training and Assessment (ACTA)",
+    "AI FOR EVERYONE (AI4E)®": "AI for Everyone (AI4E)®",
+    "Develop and review competency-based assessment-4": "Develop and Review Competency-Based Assessment",
+    "Develop curriculum and instruction for adult learning programme-4": "Develop Curriculum and Instruction for Adult Learning Programmes",
+    "TR-ERT-403E-1 Evaluate an adult learning programme-4": "Evaluate an Adult Learning Programme",
+    "TR-PPD-402C-1 Develop practice through reflection-4": "Develop Practice through Reflection",
+    "Review competency-based training approaches for adult workers": "Review Competency-Based Training Approaches for Adult Workers",
+    "Conduct A Training Needs Analysis": "Conduct a Training Needs Analysis",
+    "Business Analysis: Essential Tools and Techniques (2021)": "Business Analysis: Essential Tools and Techniques"
+  },
+  "skill_display_names": {
+    "SPECIAL PURPOSE TEAM FOR STRATEGIC REVIEW": "Special Purpose Team for Strategic Review",
+    "Facilitation & executive communication": "Facilitation & Executive Communication",
+    "Event project management": "Event Project Management",
+    "Market intelligence & policy translation": "Market Intelligence & Policy Translation",
+    "Partnership development & internationalisation advisory": "Partnership Development & Internationalisation Advisory",
+    "Stakeholder management & cross-team coordination": "Stakeholder Management & Cross-Team Coordination",
+    "Porter's analysis": "Porter's Five Forces"
+  },
+  "featured_skills": [
+    "Market Entry Strategy",
+    "International Market Entry",
+    "Go-to-Market Strategy",
+    "Strategic Partnerships",
+    "Market Intelligence & Policy Translation",
+    "Market Research & Advisory",
+    "Competitive Intelligence",
+    "Stakeholder Management",
+    "Discussion Facilitation",
+    "Cross-Cultural Communication",
+    "Mentoring",
+    "Business Analysis",
+    "Data Analysis",
+    "Artificial Intelligence (AI)",
+    "Prompt Engineering",
+    "Program Management"
   ]
 }

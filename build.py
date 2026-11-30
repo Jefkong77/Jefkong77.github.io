@@ -1,6 +1,7 @@
 """Build index.html from LinkedIn CSV exports, overrides.json and the Jinja2 template.
 
-Pipeline: LinkedIn CSVs + overrides.json -> clean and normalise -> template.html -> index.html
+Pipeline: LinkedIn CSVs + overrides.json -> clean and normalise -> template.html -> dist/index.html
+Only dist/ is deployed, so the CSVs and build files never reach the live site.
 Run locally with `python build.py`; GitHub Actions runs the same command on every push to main.
 """
 
@@ -47,6 +48,24 @@ def records(df):
 BULLET_MARKERS = r"[✅✔☑•◆◇▪▫●○■□►▶➤➢✓✦★]"
 COMPLETED_PREFIX = re.compile(r"^I have completed a project\s*[“\"][^”\"]*[”\"]\s*(\([^)]*\))?\.?\s*", re.I)
 LABEL_RE = re.compile(r"^([A-Z][^.:!?]{1,48}):\s*(.*)$")
+# Abbreviations whose full stop does not end a sentence ("H.E. Piyush Goyal", "e.g.", "Dr.").
+ABBREVIATIONS = ["H.E.", "e.g.", "i.e.", "Dr.", "Col.", "Mr.", "Mrs.", "Ms.", "Prof.", "St.", "No.", "vs.", "Pte.", "Ltd.", "Inc.", "Co.", "U.S."]
+DOT = "\u2024"  # one-dot leader: a stand-in for protected full stops, restored after splitting
+DAY_MONTH = r"\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*"
+
+
+def protect(text):
+    """Hide full stops that are not sentence ends, and join date ranges with an en dash."""
+    for abbr in ABBREVIATIONS:
+        text = re.sub(r"(?<![A-Za-z])" + re.escape(abbr), abbr.replace(".", DOT), text)
+    text = re.sub(r"(" + DAY_MONTH + r"(?:\s+\d{4})?)\s*[-–]\s*(" + DAY_MONTH + r")", r"\1–\2", text)
+    # "India. 9 Sep–13 Sep 2024, helping ..." continues the sentence: the date is not a new item.
+    text = re.sub(r"\.\s+(?=" + DAY_MONTH + r"–)", ", ", text)
+    return text
+
+
+def restore(text):
+    return text.replace(DOT, ".")
 
 
 def clean_text(value):
@@ -80,8 +99,9 @@ def to_bullets(value):
     text = clean_text(value)
     if not text:
         return []
-    text = COMPLETED_PREFIX.sub("", text)
+    text = protect(COMPLETED_PREFIX.sub("", text))
 
+    text = re.sub(r"(?<=[)\]])\s+(?=My role\b)", "\n", text)    # "...expansion) My role" missing break
     text = re.sub(r"(?:^|\s)\d{1,2}\.(?=\s)", "\n", text)       # "1. Apply" numbered items
     text = re.sub(r"\s*" + BULLET_MARKERS + r"\s*", "\n", text)   # inline bullet markers
     text = re.sub(r"\s{2,}", "\n", text)                          # paragraph breaks
@@ -89,11 +109,16 @@ def to_bullets(value):
 
     items = []
     for raw in text.split("\n"):
-        seg = collapse(raw).strip("-–— ")
+        seg = restore(collapse(raw).strip("-–— "))
         if len(seg) < 3:
             continue
         m = LABEL_RE.match(seg)
-        if m and not m.group(2):
+        words = seg.split()
+        if (len(words) <= 4 and seg[-1] not in ".!?:;,)" and seg[0].isupper() and not re.search(r"\d", seg)) \
+                or (seg.endswith(":") and len(seg) < 90):
+            # A short bare phrase ("Impact achieved") or a line ending in a colon introduces a group.
+            items.append({"label": seg.rstrip(":"), "text": "", "heading": True})
+        elif m and not m.group(2):
             items.append({"label": m.group(1), "text": "", "heading": True})
         elif m and len(m.group(1).split()) <= 6:
             items.append({"label": m.group(1), "text": m.group(2), "heading": False})
@@ -102,13 +127,17 @@ def to_bullets(value):
     return items
 
 
-def first_sentence(value, limit=240):
-    """A short lead for cards: the first sentence, trimmed at a word boundary."""
-    text = collapse(COMPLETED_PREFIX.sub("", clean_text(value)))
+def first_sentence(value, limit=420):
+    """A lead for cards: the complete first sentence (abbreviations and date ranges kept intact).
+
+    Only an unusually long sentence is trimmed; the caller then keeps the full text in the bullets.
+    """
+    text = protect(collapse(COMPLETED_PREFIX.sub("", clean_text(value))))
     text = re.split(r"(?<=[.!?])\s", text, maxsplit=1)[0]
+    text = re.split(r"\s+(?=" + BULLET_MARKERS + r")", text, maxsplit=1)[0]
     if len(text) > limit:
         text = text[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
-    return text
+    return restore(text)
 
 
 def clean_title(value):
@@ -195,8 +224,8 @@ def normalise_project(raw, default_categories=None, source="override"):
     summary = collapse(clean_text(raw.get("summary", ""))) or first_sentence(description)
 
     # Don't repeat the card summary as the first bullet.
-    if bullets and not bullets[0]["label"]:
-        lead = summary.rstrip("…")
+    if bullets and not bullets[0]["label"] and not summary.endswith("…"):
+        lead = summary
         if bullets[0]["text"].startswith(lead):
             rest = bullets[0]["text"][len(lead):].strip()
             bullets = ([{"label": "", "text": rest, "heading": False}] if len(rest) > 3 else []) + bullets[1:]
@@ -218,13 +247,18 @@ def normalise_project(raw, default_categories=None, source="override"):
         "lesson": collapse(clean_text(raw.get("lesson", ""))),
         "links": links,
         "note": collapse(clean_text(raw.get("note", ""))),
+        "contribution": collapse(clean_text(raw.get("contribution", ""))),
+        "card_links": [l for l in links if l.get("card")] or links[:1],
         "video": normalise_video(raw.get("video")),
         "featured": source == "override",
         "sort_key": parse_month(raw.get("Finished On", "") or raw.get("Started On", "")),
     }
 
 
-def normalise_position(raw):
+def normalise_position(raw, overrides=None):
+    """Apply reviewed display corrections (matched on company + LinkedIn title) on top of the CSV."""
+    key = collapse(clean_text(raw.get("Company Name", ""))) + " | " + collapse(clean_text(raw.get("Title", "")))
+    raw = {**raw, **(overrides or {}).get(key, {})}
     return {
         "title": collapse(clean_text(raw.get("Title", ""))),
         "company": collapse(clean_text(raw.get("Company Name", ""))),
@@ -241,8 +275,63 @@ def normalise_education(raw):
     return item
 
 
+def clean_certifications(rows, display_names):
+    """Readable names, and one entry per course even when several bodies recognise it.
+
+    Licence and course numbers are never published.
+    """
+    merged = {}
+    for r in rows:
+        r = {k: collapse(clean_text(v)) for k, v in r.items()}
+        name = display_names.get(r.get("Name", ""), r.get("Name", ""))
+        key = (name.lower(), r.get("Started On", ""))
+        if key in merged:
+            item = merged[key]
+            if r.get("Authority") and r["Authority"] not in item["authorities"]:
+                item["authorities"].append(r["Authority"])
+            item["Url"] = item["Url"] or r.get("Url", "")
+        else:
+            merged[key] = {"Name": name, "Url": r.get("Url", ""), "Started On": r.get("Started On", ""),
+                           "authorities": [r["Authority"]] if r.get("Authority") else []}
+    out = list(merged.values())
+    for item in out:
+        item["Authority"] = " · ".join(item["authorities"])
+    return out
+
+
 def clean_location(raw_loc):
     return ", ".join(dict.fromkeys(p.strip() for p in (raw_loc or "").split(",") if p.strip()))
+
+
+# ---------------------------------------------------------------------------
+# Publish: only approved site files go into dist/
+# ---------------------------------------------------------------------------
+
+OUTPUT_DIR = "dist"
+NEVER_PUBLISH = re.compile(r"\.(csv|py|json|md|txt|yml|yaml|lock)$|^template\.html$", re.I)
+
+
+def publish(html_output, overrides):
+    """Write the page and its assets to dist/. GitHub Pages deploys this folder and nothing else."""
+    import glob
+    import shutil
+
+    shutil.rmtree(OUTPUT_DIR, ignore_errors=True)
+    os.makedirs(OUTPUT_DIR)
+    with open(os.path.join(OUTPUT_DIR, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html_output)
+
+    assets = ["style.css"] + [overrides.get(k) for k in ("photo", "photo_small", "og_image")]
+    assets += glob.glob("google*.html") + overrides.get("extra_assets", [])
+    for asset in dict.fromkeys(a for a in assets if a):
+        if not os.path.exists(asset):
+            raise SystemExit(f"Missing site asset: {asset}")
+        shutil.copy2(asset, os.path.join(OUTPUT_DIR, os.path.basename(asset)))
+
+    leaked = [n for n in os.listdir(OUTPUT_DIR) if NEVER_PUBLISH.search(n)]
+    if leaked:
+        raise SystemExit(f"Refusing to publish source files: {leaked}")
+    print("Published:", ", ".join(sorted(os.listdir(OUTPUT_DIR))))
 
 
 # ---------------------------------------------------------------------------
@@ -256,7 +345,8 @@ def main():
     profile_df = load_csv("Profile.csv")
     profile = {k: clean_text(v) for k, v in profile_df.iloc[0].to_dict().items()} if not profile_df.empty else {}
 
-    positions = [normalise_position(r) for r in records(load_csv("Positions.csv"))]
+    position_overrides = overrides.get("position_overrides", {})
+    positions = [normalise_position(r, position_overrides) for r in records(load_csv("Positions.csv"))]
 
     education = [normalise_education(r) for r in records(load_csv("Education.csv"))]
     if overrides.get("ntu_education"):
@@ -264,10 +354,12 @@ def main():
 
     skills_df = load_csv("Skills.csv")
     skills = [collapse(clean_text(s)) for s in skills_df["Name"].tolist()] if "Name" in skills_df.columns else []
-    skills = [s for s in dict.fromkeys(skills) if s]
+    names = overrides.get("skill_display_names", {})
+    skills = [names.get(s, s) for s in dict.fromkeys(skills) if s]
+    featured_skills = [s for s in overrides.get("featured_skills", []) if s in skills]
 
-    certifications = [{k: collapse(clean_text(v)) for k, v in r.items()} for r in records(load_csv("Certifications.csv"))]
-    courses = [{k: collapse(clean_text(v)) for k, v in r.items()} for r in records(load_csv("Courses.csv"))]
+    certifications = clean_certifications(records(load_csv("Certifications.csv")), overrides.get("certification_display_names", {}))
+    courses = [{"Name": collapse(clean_text(r.get("Name", "")))} for r in records(load_csv("Courses.csv"))]  # numbers stay private
     honors = [{k: collapse(clean_text(v)) for k, v in r.items()} for r in records(load_csv("Honors.csv"))]
     languages = [{k: collapse(clean_text(v)) for k, v in r.items()} for r in records(load_csv("Languages.csv"))]
 
@@ -281,6 +373,14 @@ def main():
             for r in records(load_csv("Projects.csv"))
         ]
         linkedin_projects.sort(key=lambda p: p["sort_key"], reverse=True)
+
+    # Work done in a personal capacity is listed apart from the SBF engagements and not counted with them.
+    markers = [m.lower() for m in overrides.get("independent_project_markers", [])]
+    for p in linkedin_projects:
+        p["independent"] = any(m in p["title"].lower() for m in markers)
+        if p["independent"]:
+            p["categories"] = [overrides.get("independent_category", "mentoring")]
+    sbf_projects = [p for p in linkedin_projects if not p["independent"]]
     projects = featured + linkedin_projects
 
     # Only show filter tabs for categories that have at least one project.
@@ -288,7 +388,7 @@ def main():
     categories = [c for c in overrides.get("project_categories", []) if c["id"] in used]
 
     # Hero stats may reference computed counts, for example "{market_count}".
-    counts = {"market_count": str(len(linkedin_projects)), "project_count": str(len(projects))}
+    counts = {"market_count": str(len(sbf_projects)), "project_count": str(len(projects))}
     hero_stats = []
     for stat in overrides.get("hero_stats", []):
         value = str(stat.get("value", ""))
@@ -308,6 +408,8 @@ def main():
         positions=positions,
         education=education,
         skills=skills,
+        featured_skills=featured_skills,
+        contact=overrides.get("contact", {}),
         projects=projects,
         project_categories=categories,
         certifications=certifications,
@@ -317,11 +419,10 @@ def main():
         build_date=date.today().strftime("%d %b %Y"),
     )
 
-    with open("index.html", "w", encoding="utf-8") as f:
-        f.write(html_output)
+    publish(html_output, overrides)
 
     print(
-        f"Built index.html: {len(projects)} projects ({len(featured)} featured), "
+        f"Built dist/index.html: {len(projects)} projects ({len(featured)} featured), "
         f"{len(positions)} positions, {len(certifications)} certifications, {len(skills)} skills."
     )
 

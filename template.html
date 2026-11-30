@@ -53,13 +53,14 @@
             {% if overrides.get('module_progression') %}<li><a href="#journey">NTU Journey</a></li>{% endif %}
             {% if positions %}<li><a href="#experience">Experience</a></li>{% endif %}
             <li><a href="#credentials">Credentials</a></li>
+            {% if contact.get('email') %}<li><a href="#contact">Contact</a></li>{% endif %}
         </ul>
         <div class="topnav__actions">
             <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">
                 <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
                 <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M1.5 12h3M19.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
             </button>
-            <button class="btn btn--solid" type="button" id="print-btn">Save as PDF</button>
+            <button class="btn btn--solid" type="button" id="print-btn" aria-label="Save as PDF"><span class="btn__long">Save as</span>PDF</button>
         </div>
     </div>
 </nav>
@@ -67,7 +68,10 @@
 <header class="hero" id="top">
     <div class="hero__inner">
         {% if overrides.get('photo') %}
-        <img src="{{ overrides.get('photo') | urlencode }}" alt="Portrait of {{ full_name }}" class="hero__photo" width="112" height="112">
+        <picture>
+            {% if overrides.get('photo_small') %}<source srcset="{{ overrides.get('photo_small') | urlencode }}" type="image/webp">{% endif %}
+            <img src="{{ overrides.get('photo') | urlencode }}" alt="Portrait of {{ full_name }}" class="hero__photo" width="112" height="112" decoding="async" fetchpriority="high">
+        </picture>
         {% endif %}
         <div class="hero__text">
             <p class="eyebrow">{{ clean_location }}</p>
@@ -77,9 +81,13 @@
             {% if overrides.get('links') %}
             <ul class="pills" aria-label="Contact and portfolio links">
                 {% for link in overrides.get('links', []) %}
-                <li><a class="pill" href="{{ link.url }}" target="_blank" rel="noopener"><span class="pill__label">{{ link.label }}</span><span class="pill__value">{{ link.display or link.url }}</span></a></li>
+                <li><a class="pill{% if link.kind == 'email' %} pill--primary{% endif %}" href="{{ link.url }}"{% if link.kind != 'email' %} target="_blank" rel="noopener"{% endif %}><span class="pill__label">{{ link.label }}</span><span class="pill__value">{{ link.display or link.url }}</span></a></li>
+                {%- if link.kind == 'email' %}
+                <li><button type="button" class="pill pill--ghost" data-copy="{{ link.display }}">Copy email</button></li>
+                {%- endif %}
                 {% endfor %}
             </ul>
+            <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
             {% endif %}
         </div>
         {% if hero_stats %}
@@ -138,6 +146,7 @@
                     <h3 class="card__title">{{ proj.title }}</h3>
                     <p class="card__meta">{% if proj.subtitle %}{{ proj.subtitle }} · {% endif %}<time>{{ date_range(proj) }}</time></p>
                     {% if proj.summary %}<p class="card__summary">{{ proj.summary }}</p>{% endif %}
+                    {% if proj.contribution %}<p class="card__contribution">{{ proj.contribution }}</p>{% endif %}
 
                     {% if proj.metrics %}
                     <dl class="metrics">
@@ -154,7 +163,7 @@
 
                     <div class="card__actions">
                         <button type="button" class="btn btn--solid btn--sm" data-open="detail-{{ proj.id }}" aria-haspopup="dialog">View details</button>
-                        {% for link in proj.links[:2] %}<a class="link-btn" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
+                        {% for link in proj.card_links %}{% if link.internal %}<a class="link-btn" href="{{ link.url }}" data-expand>{{ link.label }} <span aria-hidden="true">↓</span></a>{% else %}<a class="link-btn" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }} <span aria-hidden="true">↗</span></a>{% endif %}{% endfor %}
                         {% if not proj.links and proj.note %}<span class="card__note">{{ proj.note }}</span>{% endif %}
                     </div>
                 </div>
@@ -194,6 +203,7 @@
                     </div>
                     <div class="detail__body">
                         {% if proj.role %}<p class="detail__role"><strong>Role:</strong> {{ proj.role }}</p>{% endif %}
+                        {% if proj.contribution %}<p class="card__contribution">{{ proj.contribution }}</p>{% endif %}
                         {% if proj.metrics %}
                         <dl class="metrics metrics--detail">
                             {% for m in proj.metrics %}<div class="metric"><dd>{{ m.value }}</dd><dt>{{ m.label }}</dt></div>{% endfor %}
@@ -222,10 +232,14 @@
                         {% endif %}
                         {% if proj.links or proj.note %}
                         <div class="detail__links">
-                            {% for link in proj.links %}<a class="link-btn" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
+                            {% for link in proj.links %}{% if link.internal %}<a class="link-btn" href="{{ link.url }}" data-expand data-close>{{ link.label }} <span aria-hidden="true">↓</span></a>{% else %}<a class="link-btn" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }} <span aria-hidden="true">↗</span></a>{% endif %}{% endfor %}
                             {% if proj.note %}<span class="card__note">{{ proj.note }}</span>{% endif %}
                         </div>
                         {% endif %}
+                        <div class="detail__share">
+                            <button type="button" class="link-btn" data-copy-link="case-{{ proj.id }}">Copy link to this case study</button>
+                            {% if contact.get('email') %}<a class="link-btn" href="mailto:{{ contact.email }}?subject={{ ('About ' ~ proj.title) | urlencode }}">Email Jeffrey about this</a>{% endif %}
+                        </div>
                     </div>
                 </dialog>
             </article>
@@ -233,11 +247,14 @@
         </div>
         <p class="empty-state" hidden>No projects in this category.</p>
 
-        {% if archive %}
-        <details class="archive" id="engagements" data-categories="{{ archive | map(attribute='categories') | map('join', ' ') | join(' ') }}">
-            <summary>All South Asia market engagements <span class="filter__count">{{ archive | length }}</span></summary>
+        {%- set groups = [
+            ('engagements', 'All Singapore–South Asia engagements at SBF', archive | rejectattr('independent') | list),
+            ('mentoring', 'Independent mentoring (personal capacity)', archive | selectattr('independent') | list)] -%}
+        {% for group_id, group_label, items in groups if items %}
+        <details class="archive" id="{{ group_id }}" data-categories="{{ items | map(attribute='categories') | map('join', ' ') | join(' ') }}">
+            <summary>{{ group_label }} <span class="filter__count">{{ items | length }}</span></summary>
             <div class="archive__list">
-                {% for proj in archive %}
+                {% for proj in items %}
                 <article class="entry" data-categories="{{ proj.categories | join(' ') }}">
                     <div class="entry__head">
                         <h3 class="entry__title">{{ proj.title }}</h3>
@@ -254,7 +271,22 @@
                 {% endfor %}
             </div>
         </details>
-        {% endif %}
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if contact.get('email') %}
+    <section id="contact" class="section contact">
+        <div>
+            <h2 class="section__title">{{ contact.get('heading', 'Contact') }}</h2>
+            <p class="section__lead">{{ contact.get('text', '') }}</p>
+        </div>
+        <div class="contact__actions">
+            <a class="btn btn--solid" href="mailto:{{ contact.email }}">Email {{ profile.get('First Name', '') }}</a>
+            <button type="button" class="btn" data-copy="{{ contact.email }}">Copy email</button>
+            {% if contact.get('linkedin') %}<a class="btn" href="{{ contact.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}
+            <p class="contact__address">{{ contact.email }}<span class="print-only"> · {{ site_url }}</span></p>
+        </div>
     </section>
     {% endif %}
 
@@ -386,10 +418,16 @@
 
             {% if skills %}
             <div class="tabs__panel" role="tabpanel" id="panel-skills" aria-labelledby="tab-skills" data-print-title="Core competencies">
+                {% if featured_skills %}
+                <h3 class="tech-group__title">Core strengths</h3>
+                <ul class="chips chips--tech skills-featured">{% for skill in featured_skills %}<li class="chip">{{ skill }}</li>{% endfor %}</ul>
+                <h3 class="tech-group__title skills-all">All competencies</h3>
+                {% endif %}
                 <label class="skill-search">
                     <span class="sr-only">Search competencies</span>
-                    <input type="search" id="skill-filter" placeholder="Search {{ skills | length }} competencies" autocomplete="off">
+                    <input type="search" id="skill-filter" placeholder="Search {{ skills | length }} competencies" autocomplete="off" aria-describedby="skill-status">
                 </label>
+                <p class="skill-status" id="skill-status" role="status" aria-live="polite"></p>
                 <ul class="chips chips--skills" id="skill-list">
                     {% for skill in skills %}<li class="chip">{{ skill }}</li>{% endfor %}
                 </ul>
@@ -437,7 +475,7 @@
 </a>
 
 <footer class="site-footer">
-    <p>Built from LinkedIn data with Python, Jinja2 and GitHub Actions · Updated {{ build_date }}</p>
+    <p>{% if contact.get('email') %}<a href="mailto:{{ contact.email }}">{{ contact.email }}</a> · {% endif %}Built from LinkedIn data with Python, Jinja2 and GitHub Actions · Updated {{ build_date }}</p>
 </footer>
 
 <script>
@@ -462,7 +500,7 @@
     /* Project category filters. */
     var filters = document.querySelectorAll('.filter');
     var cards = document.querySelectorAll('.card[data-categories]');
-    var archive = document.getElementById('engagements');
+    var archives = document.querySelectorAll('.archive');
     var empty = document.querySelector('.empty-state');
     var status = document.getElementById('filter-status');
     function applyFilter(cat, label) {
@@ -472,11 +510,11 @@
             card.hidden = !match;
             if (match) shown++;
         });
-        if (archive) {
+        archives.forEach(function (archive) {
             var archiveMatch = cat === 'all' || archive.dataset.categories.split(' ').indexOf(cat) !== -1;
             archive.hidden = !archiveMatch;
             if (cat !== 'all' && archiveMatch) archive.open = true;
-        }
+        });
         if (empty) empty.hidden = shown > 0;
         if (status) status.textContent = shown + ' projects shown for ' + label;
     }
@@ -489,23 +527,91 @@
         });
     });
 
-    /* Project detail dialogs: Esc closes natively; a click on the backdrop closes too. */
-    function openDetail(id) {
-        var dlg = document.getElementById(id);
-        if (!dlg || typeof dlg.showModal !== 'function') return false;
+    /* Copy actions announce their result; on failure the text stays visible and selectable. */
+    var copyStatus = document.getElementById('copy-status');
+    function announce(msg) {
+        if (!copyStatus) return;
+        copyStatus.textContent = '';
+        setTimeout(function () { copyStatus.textContent = msg; }, 50);
+    }
+    function copyText(text, done, failed) {
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, failed);
+        else failed();
+    }
+    function flash(btn, label) {
+        var old = btn.textContent;
+        btn.textContent = label;
+        setTimeout(function () { btn.textContent = old; }, 2500);
+    }
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var text = btn.dataset.copy;
+            copyText(text, function () { flash(btn, 'Copied'); announce('Email address copied: ' + text); },
+                function () { flash(btn, text); announce('Copy is not available here. The email address is ' + text); });
+        });
+    });
+
+    /* Project detail dialogs. Each has its own address (#case-id), so a shared link opens it directly.
+       Esc, the backdrop and the browser's Back button close it; focus returns to the opening button. */
+    var casePrefix = '#case-';
+    var opener = null;
+    function dialogFor(hash) {
+        if (!hash || hash.indexOf(casePrefix) !== 0) return null;
+        return document.getElementById('detail-' + hash.slice(casePrefix.length));
+    }
+    function openDetail(dlg, push) {
+        if (!dlg || typeof dlg.showModal !== 'function' || dlg.open) return;
+        document.querySelectorAll('dialog.detail[open]').forEach(function (d) { d.close(); });
         dlg.showModal();
         document.body.classList.add('has-dialog');
-        return true;
+        var hash = casePrefix + dlg.id.replace(/^detail-/, '');
+        if (push && location.hash !== hash) { history.pushState({ dialog: true }, '', hash); dlg.dataset.pushed = '1'; }
     }
     document.querySelectorAll('[data-open]').forEach(function (btn) {
-        btn.addEventListener('click', function () { openDetail(btn.dataset.open); });
+        btn.addEventListener('click', function () { opener = btn; openDetail(document.getElementById(btn.dataset.open), true); });
     });
     document.querySelectorAll('dialog.detail').forEach(function (dlg) {
         dlg.addEventListener('click', function (e) {
             if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
         });
-        dlg.addEventListener('close', function () { document.body.classList.remove('has-dialog'); });
+        dlg.addEventListener('close', function () {
+            document.body.classList.remove('has-dialog');
+            if (dialogFor(location.hash) === dlg) {
+                if (dlg.dataset.pushed) { delete dlg.dataset.pushed; history.back(); }
+                else history.replaceState(null, '', location.pathname + location.search);
+            }
+            var card = dlg.closest('.card');
+            var target = opener || (card && card.querySelector('[data-open]'));
+            if (target) target.focus({ preventScroll: false });
+            opener = null;
+        });
     });
+    window.addEventListener('popstate', function () {
+        var dlg = dialogFor(location.hash);
+        if (dlg) { openDetail(dlg, false); return; }
+        document.querySelectorAll('dialog.detail[open]').forEach(function (d) { delete d.dataset.pushed; d.close(); });
+    });
+    var initialDialog = dialogFor(location.hash);
+    if (initialDialog) {
+        var initialCard = initialDialog.closest('.card');
+        if (initialCard) initialCard.scrollIntoView();
+        openDetail(initialDialog, false);
+    }
+    document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var url = location.origin + location.pathname + '#' + btn.dataset.copyLink;
+            copyText(url, function () { flash(btn, 'Link copied'); announce('Case study link copied'); },
+                function () { flash(btn, url); announce('Copy is not available here. The link is ' + url); });
+        });
+    });
+    /* "See all SBF engagements" opens the list it points to. */
+    document.querySelectorAll('[data-expand]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            var target = document.querySelector(a.getAttribute('href'));
+            if (target && target.tagName === 'DETAILS') { target.hidden = false; target.open = true; }
+        });
+    });
+
 
     /* Video: load the YouTube player only when clicked (keeps the page fast and cookie-free until then). */
     document.querySelectorAll('.video__facade').forEach(function (link) {
@@ -545,15 +651,25 @@
         select(tabs[0]);
     });
 
-    /* Competency search. */
+    /* Competency search, with a result count and a clear message when nothing matches. */
     var skillInput = document.getElementById('skill-filter');
-    if (skillInput) {
-        var skills = document.querySelectorAll('#skill-list .chip');
-        skillInput.addEventListener('input', function () {
-            var q = skillInput.value.trim().toLowerCase();
-            skills.forEach(function (s) { s.hidden = q && s.textContent.toLowerCase().indexOf(q) === -1; });
+    var skillStatus = document.getElementById('skill-status');
+    var skillChips = document.querySelectorAll('#skill-list .chip');
+    function filterSkills() {
+        if (!skillInput) return;
+        var raw = skillInput.value.trim(), q = raw.toLowerCase(), shown = 0;
+        skillChips.forEach(function (s) {
+            var match = !q || s.textContent.toLowerCase().indexOf(q) !== -1;
+            s.hidden = !match;
+            if (match) shown++;
         });
+        if (!skillStatus) return;
+        if (!q) skillStatus.textContent = '';
+        else if (shown) skillStatus.textContent = shown + ' of ' + skillChips.length + ' competencies match “' + raw + '”.';
+        else skillStatus.textContent = 'No competencies match “' + raw + '”. Try a shorter word, or clear the search.';
     }
+    if (skillInput) skillInput.addEventListener('input', filterSkills);
+
 
     /* Highlight the nav link for the section in view; show "back to top" after one screen. */
     var links = document.querySelectorAll('.topnav__links a');
@@ -590,14 +706,15 @@
         });
         document.querySelectorAll('.tabs__panel[hidden]').forEach(function (p) { p.hidden = false; hiddenPanels.push(p); });
         cards.forEach(function (c) { c.hidden = false; });
-        if (archive) archive.hidden = false;
-        document.querySelectorAll('#skill-list .chip').forEach(function (s) { s.hidden = false; });
+        archives.forEach(function (a) { a.hidden = false; });
+        skillChips.forEach(function (s) { s.hidden = false; });
     });
     window.addEventListener('afterprint', function () {
         opened.forEach(function (d) { d.open = false; });
         hiddenPanels.forEach(function (p) { p.hidden = true; });
         var active = document.querySelector('.filter.is-active');
         if (active) applyFilter(active.dataset.filter, active.firstChild.textContent.trim());
+        filterSkills(); /* restore the visitor's competency search */
     });
     document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
 })();
