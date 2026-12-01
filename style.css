@@ -789,9 +789,16 @@ details > summary::-webkit-details-marker { display: none; }
     .btn--cv { display: none; }
 }
 @media print {
-    .btn--cv { display: none !important; }
+    .btn--cv, .pill-cv-item { display: none !important; }
     .badge-open { color: #000; background: none; border-color: #0f6b4a; padding: 1pt 6pt; font-size: 8.5pt; }
     .badge-open__dot { background: #0f6b4a; animation: none; }
     .qr img { width: 64px; height: 64px; }
     .qr figcaption a { display: none; }
 }
+
+/* ---------- Mobile "View 1-page CV" pill beside Email (Dec 2026) ---------- */
+/* Desktop already has the 1-page CV button in the top bar, so this pill shows on phones only. */
+.pill-cv-item { display: none; }
+.pill--cv { background: #fff; color: #06121f; border-color: transparent; font-weight: 700; }
+.pill--cv:hover { background: #e8f3ff; color: #06121f; }
+@media screen and (max-width: 640px) { .pill-cv-item { display: list-item; } }

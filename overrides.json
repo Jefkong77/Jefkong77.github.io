@@ -11,6 +11,7 @@
   "goatcounter": "jefkong77",
   "resume": {
     "projects": ["merlion-express", "india-navigator", "taskflow", "sbf-missions"],
+    "show_contribution": ["merlion-express"],
     "profile_bullets": 3,
     "detailed_positions": 2,
     "bullets_per_position": 2,

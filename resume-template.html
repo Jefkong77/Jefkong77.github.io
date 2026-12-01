@@ -49,6 +49,7 @@
         .cv-item__meta { display: flex; justify-content: space-between; gap: 8pt; font-size: 8.4pt; color: #4b5563; }
         .cv-item__meta span:last-child { white-space: nowrap; }
         .cv-item p { margin: 1pt 0 0; }
+        .cv-item__mine { font-weight: 600; color: #0b1324; padding-left: 5pt; border-left: 2px solid #0b5cad; }
         .cv-side p { margin: 0 0 4pt; }
         .cv-side strong { color: #0b1324; }
         .cv-side ul { padding-left: 11pt; }
@@ -100,6 +101,7 @@
             <div class="cv-item">
                 <div class="cv-item__meta"><h3>{{ proj.title }}</h3><span>{{ proj.end if proj.end != 'Present' else proj.start ~ ' – Present' }}</span></div>
                 <p>{{ proj.summary }}</p>
+                {% if proj.contribution and proj.id in cv.get('show_contribution', []) %}<p class="cv-item__mine">{{ proj.contribution }}</p>{% endif %}
             </div>
             {% endfor %}
 

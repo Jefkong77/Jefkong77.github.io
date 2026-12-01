@@ -105,6 +105,7 @@
                 {% for link in overrides.get('links', []) %}
                 <li><a class="pill{% if link.kind == 'email' %} pill--primary{% endif %}" href="{{ link.url }}"{% if link.kind != 'email' %} target="_blank" rel="noopener"{% endif %}><span class="pill__label">{{ link.label }}</span><span class="pill__value">{{ link.display or link.url }}</span></a></li>
                 {%- if link.kind == 'email' %}
+                <li class="pill-cv-item"><a class="pill pill--cv" href="resume.html" data-goatcounter-click="open-resume-mobile">View 1-page CV</a></li>
                 <li><button type="button" class="pill pill--ghost" data-copy="{{ link.display }}">Copy email</button></li>
                 {%- if vcard_file %}
                 <li><a class="pill pill--ghost" href="{{ vcard_file }}" download data-goatcounter-click="save-contact-hero">Save contact</a></li>
