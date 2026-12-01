@@ -1,0 +1,35 @@
+name: Check links
+on:
+  push:
+    branches: [ main ]
+  schedule:
+    - cron: '0 1 * * 1'   # Mondays 01:00 UTC = 9 AM Singapore
+  workflow_dispatch:       # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python build.py
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          # LinkedIn blocks automated checks, and the site's own address is checked as local files instead.
+          args: >-
+            --no-progress
+            --max-retries 3
+            --timeout 30
+            --accept '200..=299,403,429'
+            --exclude 'linkedin\.com'
+            --exclude 'jefkong77\.github\.io'
+            --exclude 'goatcounter\.com'
+            --exclude 'gc\.zgo\.at'
+            'dist/**/*.html'
+          fail: true
