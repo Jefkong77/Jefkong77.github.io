@@ -39,6 +39,7 @@
         })();
     </script>
     <link rel="stylesheet" href="style.css">
+    {% if overrides.get('goatcounter') %}<script data-goatcounter="https://{{ overrides.get('goatcounter') }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{% endif %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -79,6 +80,7 @@
                 <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
                 <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M1.5 12h3M19.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
             </button>
+            <a class="btn btn--cv" href="resume.html" title="A one-page resume you can save as PDF" data-goatcounter-click="open-resume">1-page CV</a>
             <button class="btn btn--solid" type="button" id="print-btn" title="Saves the full portfolio, about 10 A4 pages"><span class="btn__long">Save full portfolio as </span>PDF</button>
         </div>
     </div>
@@ -94,6 +96,7 @@
         {% endif %}
         <div class="hero__text">
             <p class="eyebrow">{{ clean_location }}</p>
+            {% if overrides.get('availability') %}<p class="badge-open"><span class="badge-open__dot" aria-hidden="true"></span>{{ overrides.get('availability') }}{% if overrides.get('availability_detail') %}<span class="badge-open__detail"> · {{ overrides.get('availability_detail') }}</span>{% endif %}</p>{% endif %}
             <h1>{{ full_name }}</h1>
             <p class="hero__headline">{{ headline }}</p>
             {% if overrides.get('positioning') %}<p class="hero__positioning">{{ overrides.get('positioning') }}</p>{% endif %}
@@ -103,6 +106,9 @@
                 <li><a class="pill{% if link.kind == 'email' %} pill--primary{% endif %}" href="{{ link.url }}"{% if link.kind != 'email' %} target="_blank" rel="noopener"{% endif %}><span class="pill__label">{{ link.label }}</span><span class="pill__value">{{ link.display or link.url }}</span></a></li>
                 {%- if link.kind == 'email' %}
                 <li><button type="button" class="pill pill--ghost" data-copy="{{ link.display }}">Copy email</button></li>
+                {%- if vcard_file %}
+                <li><a class="pill pill--ghost" href="{{ vcard_file }}" download data-goatcounter-click="save-contact-hero">Save contact</a></li>
+                {%- endif %}
                 {%- endif %}
                 {% endfor %}
             </ul>
@@ -304,8 +310,15 @@
             <a class="btn btn--solid" href="mailto:{{ contact.email }}">Email {{ profile.get('First Name', '') }}</a>
             <button type="button" class="btn" data-copy="{{ contact.email }}">Copy email</button>
             {% if contact.get('linkedin') %}<a class="btn" href="{{ contact.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}
+            {% if vcard_file %}<a class="btn" href="{{ vcard_file }}" download data-goatcounter-click="save-contact">Add to contacts</a>{% endif %}
             <p class="contact__address">{{ contact.email }}<span class="print-only"> · {{ site_url }}</span></p>
         </div>
+        {% if qr_file %}
+        <figure class="qr">
+            <img src="{{ qr_file }}" alt="QR code linking to {{ site_url }}" width="96" height="96" loading="lazy">
+            <figcaption>Scan to open this site<br><a href="{{ qr_file }}" download>Download QR</a></figcaption>
+        </figure>
+        {% endif %}
     </section>
     {% endif %}
 

@@ -1,0 +1,153 @@
+{#- One-page resume: the same data as index.html, condensed to a single A4 page.
+    Choose what appears in overrides.json -> "resume". -#}
+{%- set full_name = (profile.get('First Name', '') ~ ' ' ~ profile.get('Last Name', '')) | trim -%}
+{%- set site_url = (overrides.get('site_url') or '') | trim -%}
+{%- set cv = overrides.get('resume', {}) -%}
+{%- set cv_ids = cv.get('projects', []) -%}
+{%- set role_title = overrides.get('vcard', {}).get('title') or overrides.get('headline', '') -%}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ full_name }} · One-page resume</title>
+    <meta name="description" content="One-page resume of {{ full_name }}, {{ role_title }}.">
+    <meta name="author" content="{{ full_name }}">
+    {% if site_url %}<link rel="canonical" href="{{ site_url }}resume.html">{% endif %}
+    <link rel="stylesheet" href="style.css">
+    {% if overrides.get('goatcounter') %}<script data-goatcounter="https://{{ overrides.get('goatcounter') }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{% endif %}
+    <style>
+        body { background: var(--surface-3); }
+        .cv-bar {
+            position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: var(--space-2);
+            justify-content: center; align-items: center; padding: var(--space-3) var(--space-4);
+            background: var(--surface); border-bottom: 1px solid var(--border);
+        }
+        .cv-bar__hint { font-size: .82rem; color: var(--muted); }
+        .cv {
+            width: 210mm; min-height: 297mm; margin: var(--space-5) auto; padding: 9mm 12mm 8mm;
+            background: #fff; color: #1f2937; box-shadow: var(--shadow-lg); border-radius: 4px;
+            font-size: 8.8pt; line-height: 1.35;
+        }
+        .cv a { color: #0b5cad; }
+        .cv h1 { font-size: 21pt; letter-spacing: -.4px; color: #0b1324; margin: 0; }
+        .cv h2 {
+            font-size: 9pt; text-transform: uppercase; letter-spacing: 1.1px; color: #0b5cad;
+            border-bottom: 1.5px solid #0b5cad; padding-bottom: 2pt; margin: 7pt 0 4pt;
+        }
+        .cv h3 { font-size: 9.6pt; margin: 0; color: #0b1324; }
+        .cv ul { margin: 0; padding-left: 13pt; }
+        .cv li { margin: 1pt 0; }
+        .cv-head { display: grid; grid-template-columns: 1fr auto; gap: 10pt; align-items: start; padding-bottom: 6pt; border-bottom: 2px solid #0b1324; }
+        .cv-head__role { font-weight: 600; color: #0b5cad; font-size: 10.5pt; margin: 1pt 0 3pt; }
+        .cv-head__contact { font-size: 8.6pt; color: #374151; display: flex; flex-wrap: wrap; gap: 2pt 10pt; }
+        .cv-head__open { display: inline-block; margin-top: 4pt; font-size: 8.4pt; font-weight: 600; color: #0f6b4a; border: 1px solid #0f6b4a; border-radius: 999px; padding: 0 7pt; }
+        .cv-qr { text-align: center; font-size: 7pt; color: #4b5563; }
+        .cv-qr img { width: 62px; height: 62px; display: block; margin: 0 auto 1pt; }
+        .cv-grid { display: grid; grid-template-columns: minmax(0, 1fr) 60mm; gap: 12pt; align-items: start; }
+        .cv-item { margin-bottom: 4pt; }
+        .cv-item__meta { display: flex; justify-content: space-between; gap: 8pt; font-size: 8.4pt; color: #4b5563; }
+        .cv-item__meta span:last-child { white-space: nowrap; }
+        .cv-item p { margin: 1pt 0 0; }
+        .cv-side p { margin: 0 0 4pt; }
+        .cv-side strong { color: #0b1324; }
+        .cv-side ul { padding-left: 11pt; }
+        .cv-foot { margin-top: 3pt; font-size: 7.6pt; color: #6b7280; text-align: center; }
+        @media screen and (max-width: 860px) {
+            .cv { width: auto; min-height: 0; margin: var(--space-3); padding: var(--space-4); }
+            .cv-grid, .cv-head { grid-template-columns: 1fr; }
+            .cv-qr { display: none; }
+        }
+        @media print {
+            @page { size: A4; margin: 0; }
+            body { background: #fff; }
+            .cv-bar { display: none; }
+            .cv { margin: 0; box-shadow: none; border-radius: 0; width: auto; min-height: 0; }
+            .cv-item, .cv-side p { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<nav class="cv-bar" aria-label="Resume actions">
+    <a class="btn" href="./">← Full portfolio</a>
+    <button class="btn btn--solid" type="button" id="cv-print" data-goatcounter-click="save-resume-pdf">Save as PDF</button>
+    <span class="cv-bar__hint">In the print window, choose “Save as PDF”.</span>
+</nav>
+
+<main class="cv">
+    <header class="cv-head">
+        <div>
+            <h1>{{ full_name }}</h1>
+            <p class="cv-head__role">{{ role_title }}</p>
+            <p class="cv-head__contact">
+                {% if contact.get('email') %}<a href="mailto:{{ contact.email }}">{{ contact.email }}</a>{% endif %}
+                {% if site_url %}<a href="{{ site_url }}">{{ site_url | replace('https://', '') | trim('/') }}</a>{% endif %}
+                {% for link in overrides.get('links', []) if link.kind in ('linkedin', 'github') %}<a href="{{ link.url }}">{{ link.display }}</a>{% endfor %}
+                <span>{{ clean_location }}</span>
+            </p>
+            {% if overrides.get('availability') %}<span class="cv-head__open">{{ overrides.get('availability') }}{% if overrides.get('availability_detail') %} · {{ overrides.get('availability_detail') }}{% endif %}</span>{% endif %}
+        </div>
+        {% if qr_file %}<div class="cv-qr"><img src="{{ qr_file }}" alt="QR code linking to the full portfolio">Full portfolio</div>{% endif %}
+    </header>
+
+    <div class="cv-grid">
+        <div>
+            <h2>Profile</h2>
+            <ul>{% for bullet in overrides.get('summary_bullets', [])[:cv.get('profile_bullets', 3)] %}<li>{{ bullet }}</li>{% endfor %}</ul>
+
+            <h2>Selected projects</h2>
+            {% for proj in projects if proj.featured and (not cv_ids or proj.id in cv_ids) %}
+            <div class="cv-item">
+                <div class="cv-item__meta"><h3>{{ proj.title }}</h3><span>{{ proj.end if proj.end != 'Present' else proj.start ~ ' – Present' }}</span></div>
+                <p>{{ proj.summary }}</p>
+            </div>
+            {% endfor %}
+
+            <h2>Experience</h2>
+            {% for pos in positions[:cv.get('detailed_positions', 2)] %}
+            <div class="cv-item">
+                <div class="cv-item__meta"><h3>{{ pos.title }} · {{ pos.company }}</h3><span>{{ pos.start }} – {{ pos.end }}</span></div>
+                <ul>{% for b in pos.bullets if not b.heading %}{% if loop.index <= cv.get('bullets_per_position', 2) %}<li>{{ b.text }}</li>{% endif %}{% endfor %}</ul>
+            </div>
+            {% endfor %}
+            {% for pos in positions[cv.get('detailed_positions', 2):] %}
+            <div class="cv-item__meta"><span><strong>{{ pos.title }}</strong> · {{ pos.company }}</span><span>{{ pos.start }} – {{ pos.end }}</span></div>
+            {% endfor %}
+        </div>
+
+        <aside class="cv-side">
+            {% if overrides.get('tech_stack') %}
+            <h2>Tech stack</h2>
+            {% for category, items in overrides.get('tech_stack', {}).items() %}
+            <p><strong>{{ category }}:</strong> {{ items | join(', ') }}</p>
+            {% endfor %}
+            {% endif %}
+
+            <h2>Education</h2>
+            {% for edu in education %}
+            <p><strong>{{ edu.get('Degree Name', '') }}</strong><br>{{ edu.get('School Name', '') }} · {{ edu.get('End Date', '') }}</p>
+            {% endfor %}
+
+            {% if cv.get('certifications') %}
+            <h2>Certifications</h2>
+            <ul>{% for name in cv.get('certifications') %}<li>{{ name }}</li>{% endfor %}</ul>
+            {% endif %}
+
+            {% if featured_skills %}
+            <h2>Strengths</h2>
+            <p>{{ featured_skills[:cv.get('skills', 10)] | join(' · ') }}</p>
+            {% endif %}
+
+            {% if languages %}
+            <h2>Languages</h2>
+            <p>{% for lang in languages %}{{ lang.get('Name') }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+            {% endif %}
+        </aside>
+    </div>
+    <p class="cv-foot">Full case studies, demo video and all {{ certifications | length }} certifications: {{ site_url }} · Updated {{ build_date }}</p>
+</main>
+<script>
+    document.getElementById('cv-print').addEventListener('click', function () { window.print(); });
+</script>
+</body>
+</html>

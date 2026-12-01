@@ -308,18 +308,59 @@ def clean_location(raw_loc):
 # ---------------------------------------------------------------------------
 
 OUTPUT_DIR = "dist"
-NEVER_PUBLISH = re.compile(r"\.(csv|py|json|md|txt|yml|yaml|lock)$|^template\.html$", re.I)
+NEVER_PUBLISH = re.compile(r"\.(csv|py|json|md|txt|yml|yaml|lock)$|template\.html$", re.I)
+
+# Extra pages, each rendered from its own template with the same data as the main page.
+EXTRA_PAGES = {"resume.html": "resume-template.html", "404.html": "404-template.html"}
 
 
-def publish(html_output, overrides):
-    """Write the page and its assets to dist/. GitHub Pages deploys this folder and nothing else."""
+def make_vcard(profile, overrides):
+    """A contact card (vCard 3.0) people can add to their phone in one tap."""
+    card = overrides.get("vcard") or {}
+
+    def esc(value):
+        return str(value).replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;").replace("\n", "\\n")
+
+    first, last = profile.get("First Name", ""), profile.get("Last Name", "")
+    lines = ["BEGIN:VCARD", "VERSION:3.0", f"N:{esc(last)};{esc(first)};;;", f"FN:{esc((first + ' ' + last).strip())}"]
+    if card.get("title"):
+        lines.append(f"TITLE:{esc(card['title'])}")
+    email = (overrides.get("contact") or {}).get("email")
+    if email:
+        lines.append(f"EMAIL;TYPE=INTERNET:{email}")
+    if overrides.get("site_url"):
+        lines.append(f"URL:{overrides['site_url']}")
+    for link in overrides.get("links", []):
+        if link.get("kind") in ("linkedin", "github"):
+            lines.append(f"URL;TYPE={link['label']}:{link['url']}")
+    if card.get("note"):
+        lines.append(f"NOTE:{esc(card['note'])}")
+    lines.append("END:VCARD")
+    return "\r\n".join(lines) + "\r\n"
+
+
+def make_qr_svg(url):
+    """A QR code for the site address, so it always matches site_url. Plain SVG, no images needed."""
+    import qrcode
+    import qrcode.image.svg
+
+    qr = qrcode.QRCode(border=2, error_correction=qrcode.constants.ERROR_CORRECT_M,
+                       image_factory=qrcode.image.svg.SvgPathFillImage)
+    qr.add_data(url)
+    qr.make(fit=True)
+    return qr.make_image().to_string(encoding="unicode")
+
+
+def publish(pages, overrides, generated=None):
+    """Write the pages and their assets to dist/. GitHub Pages deploys this folder and nothing else."""
     import glob
     import shutil
 
     shutil.rmtree(OUTPUT_DIR, ignore_errors=True)
     os.makedirs(OUTPUT_DIR)
-    with open(os.path.join(OUTPUT_DIR, "index.html"), "w", encoding="utf-8") as f:
-        f.write(html_output)
+    for name, content in {**pages, **(generated or {})}.items():
+        with open(os.path.join(OUTPUT_DIR, name), "w", encoding="utf-8", newline="") as f:
+            f.write(content)
 
     assets = ["style.css"] + [overrides.get(k) for k in ("photo", "photo_small", "og_image")]
     assets += glob.glob("google*.html") + overrides.get("extra_assets", [])
@@ -411,7 +452,7 @@ def main():
     env.tests["contains"] = lambda seq, item: item in (seq or [])
     template = env.get_template("template.html")
 
-    html_output = template.render(
+    context = dict(
         profile=profile,
         clean_location=clean_location(profile.get("Geo Location", "")),
         overrides=overrides,
@@ -428,9 +469,21 @@ def main():
         honors=honors,
         languages=languages,
         build_date=date.today().strftime("%d %b %Y"),
+        vcard_file=overrides.get("vcard", {}).get("file", ""),
+        qr_file="qr-code.svg" if overrides.get("site_url") else "",
     )
+    pages = {"index.html": template.render(**context)}
+    for page, template_name in EXTRA_PAGES.items():
+        if os.path.exists(template_name):
+            pages[page] = env.get_template(template_name).render(**context)
 
-    publish(html_output, overrides)
+    generated = {}
+    if context["vcard_file"]:
+        generated[context["vcard_file"]] = make_vcard(profile, overrides)
+    if context["qr_file"]:
+        generated[context["qr_file"]] = make_qr_svg(overrides["site_url"])
+
+    publish(pages, overrides, generated)
 
     print(
         f"Built dist/index.html: {len(projects)} projects ({len(featured)} featured), "

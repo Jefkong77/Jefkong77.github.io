@@ -6,6 +6,26 @@
   "site_title": "Jeffrey Kong | AI Engineer & Market Strategist",
   "meta_description": "Jeffrey Kong is an NTU-trained AI engineer with ten years at the Singapore Business Federation, including service as Market Advisor (South Asia) from 2024 to 2026.",
   "site_url": "https://jefkong77.github.io/",
+  "availability": "Open to AI engineering roles",
+  "availability_detail": "Singapore",
+  "goatcounter": "",
+  "resume": {
+    "projects": ["merlion-express", "india-navigator", "taskflow", "sbf-missions"],
+    "profile_bullets": 3,
+    "detailed_positions": 2,
+    "bullets_per_position": 2,
+    "skills": 8,
+    "certifications": [
+      "Advanced Certificate in Training and Assessment (ACTA)",
+      "AI for Everyone (AI4E)®",
+      "Business Analysis: Essential Tools and Techniques"
+    ]
+  },
+  "vcard": {
+    "file": "jeffrey-kong.vcf",
+    "title": "AI Engineer & Market Strategist",
+    "note": "NTU-trained AI engineer; ten years at the Singapore Business Federation, including Market Advisor (South Asia)."
+  },
   "links": [
     {
       "label": "Email",
