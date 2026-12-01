@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeffrey Kong · One-page resume</title>
+    <meta name="description" content="One-page resume of Jeffrey Kong, AI Engineer &amp; Market Strategist.">
+    <meta name="author" content="Jeffrey Kong">
+    <link rel="canonical" href="https://jefkong77.github.io/resume.html">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body { background: var(--surface-3); }
+        .cv-bar {
+            position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: var(--space-2);
+            justify-content: center; align-items: center; padding: var(--space-3) var(--space-4);
+            background: var(--surface); border-bottom: 1px solid var(--border);
+        }
+        .cv-bar__hint { font-size: .82rem; color: var(--muted); }
+        .cv {
+            width: 210mm; min-height: 297mm; margin: var(--space-5) auto; padding: 9mm 12mm 8mm;
+            background: #fff; color: #1f2937; box-shadow: var(--shadow-lg); border-radius: 4px;
+            font-size: 8.8pt; line-height: 1.35;
+        }
+        .cv a { color: #0b5cad; }
+        .cv h1 { font-size: 21pt; letter-spacing: -.4px; color: #0b1324; margin: 0; }
+        .cv h2 {
+            font-size: 9pt; text-transform: uppercase; letter-spacing: 1.1px; color: #0b5cad;
+            border-bottom: 1.5px solid #0b5cad; padding-bottom: 2pt; margin: 7pt 0 4pt;
+        }
+        .cv h3 { font-size: 9.6pt; margin: 0; color: #0b1324; }
+        .cv ul { margin: 0; padding-left: 13pt; }
+        .cv li { margin: 1pt 0; }
+        .cv-head { display: grid; grid-template-columns: 1fr auto; gap: 10pt; align-items: start; padding-bottom: 6pt; border-bottom: 2px solid #0b1324; }
+        .cv-head__role { font-weight: 600; color: #0b5cad; font-size: 10.5pt; margin: 1pt 0 3pt; }
+        .cv-head__contact { font-size: 8.6pt; color: #374151; display: flex; flex-wrap: wrap; gap: 2pt 10pt; }
+        .cv-head__open { display: inline-block; margin-top: 4pt; font-size: 8.4pt; font-weight: 600; color: #0f6b4a; border: 1px solid #0f6b4a; border-radius: 999px; padding: 0 7pt; }
+        .cv-qr { text-align: center; font-size: 7pt; color: #4b5563; }
+        .cv-qr img { width: 62px; height: 62px; display: block; margin: 0 auto 1pt; }
+        .cv-grid { display: grid; grid-template-columns: minmax(0, 1fr) 60mm; gap: 12pt; align-items: start; }
+        .cv-item { margin-bottom: 4pt; }
+        .cv-item__meta { display: flex; justify-content: space-between; gap: 8pt; font-size: 8.4pt; color: #4b5563; }
+        .cv-item__meta span:last-child { white-space: nowrap; }
+        .cv-item p { margin: 1pt 0 0; }
+        .cv-side p { margin: 0 0 4pt; }
+        .cv-side strong { color: #0b1324; }
+        .cv-side ul { padding-left: 11pt; }
+        .cv-foot { margin-top: 3pt; font-size: 7.6pt; color: #6b7280; text-align: center; }
+        @media screen and (max-width: 860px) {
+            .cv { width: auto; min-height: 0; margin: var(--space-3); padding: var(--space-4); }
+            .cv-grid, .cv-head { grid-template-columns: 1fr; }
+            .cv-qr { display: none; }
+        }
+        @media print {
+            @page { size: A4; margin: 0; }
+            body { background: #fff; }
+            .cv-bar { display: none; }
+            .cv { margin: 0; box-shadow: none; border-radius: 0; width: auto; min-height: 0; }
+            .cv-item, .cv-side p { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<nav class="cv-bar" aria-label="Resume actions">
+    <a class="btn" href="./">← Full portfolio</a>
+    <button class="btn btn--solid" type="button" id="cv-print" data-goatcounter-click="save-resume-pdf">Save as PDF</button>
+    <span class="cv-bar__hint">In the print window, choose “Save as PDF”.</span>
+</nav>
+
+<main class="cv">
+    <header class="cv-head">
+        <div>
+            <h1>Jeffrey Kong</h1>
+            <p class="cv-head__role">AI Engineer &amp; Market Strategist</p>
+            <p class="cv-head__contact">
+                <a href="mailto:jefkong912@outlook.com">jefkong912@outlook.com</a>
+                <a href="https://jefkong77.github.io/">jefkong77.github.io</a>
+                <a href="https://github.com/Jefkong77">github.com/Jefkong77</a><a href="https://www.linkedin.com/in/jeffrey-kong-b8bb2828">linkedin.com/in/jeffrey-kong-b8bb2828</a>
+                <span>Singapore</span>
+            </p>
+            <span class="cv-head__open">Open to AI engineering roles · Singapore</span>
+        </div>
+        <div class="cv-qr"><img src="qr-code.svg" alt="QR code linking to the full portfolio">Full portfolio</div>
+    </header>
+
+    <div class="cv-grid">
+        <div>
+            <h2>Profile</h2>
+            <ul><li>Translates business questions into end-to-end builds: the workflow, the interface, the AI and data backend, and the evidence that makes the result trustworthy.</li><li>Completed the NTU PACE SCTP Advanced Professional Certificate in AI Engineering (Cohort 1F, Sep–Nov 2026): LangGraph agents, RAG, React 19, Java 21 and Spring Boot APIs, Spring AI, and DevSecOps cloud deployment.</li><li>Market Advisor (South Asia) at the Singapore Business Federation until Nov 2026, designing bilateral missions and roundtables; since Aug 2026, an independent mentor under ASEAN SEDP Elevate, advising Bumi Journey on entering Singapore and Malaysia.</li></ul>
+
+            <h2>Selected projects</h2>
+            
+            <div class="cv-item">
+                <div class="cv-item__meta"><h3>Merlion Express: AI Complaint-Triage Assistant</h3><span>Nov 2026</span></div>
+                <p>A complaint-triage assistant for a logistics client: it reads a customer email, identifies the right order across two legacy systems, gathers cited evidence and recommends a resolution under the client&#39;s own policy, or says when the data cannot answer.</p>
+            </div>
+            
+            <div class="cv-item">
+                <div class="cv-item__meta"><h3>India Opportunity Navigator</h3><span>Oct 2026</span></div>
+                <p>A live React app that helps Singapore SMEs discover, verify and prioritise business opportunities across Indian states and sectors, turning SBF market-entry knowledge into a decision tool.</p>
+            </div>
+            
+            <div class="cv-item">
+                <div class="cv-item__meta"><h3>TaskFlow API &amp; Cloud DevSecOps Pipeline</h3><span>Nov 2026</span></div>
+                <p>A layered Java task-management API with a Spring AI summary endpoint, containerised and shipped to Render through a security-gated GitHub Actions pipeline, with all four core tasks and five stretch goals completed.</p>
+            </div>
+            
+            <div class="cv-item">
+                <div class="cv-item__meta"><h3>SBF Cross-Border Market Advisory &amp; Trade Missions</h3><span>Nov 2026</span></div>
+                <p>End-to-end design and delivery of bilateral missions and ministerial roundtables that helped Singapore companies validate market entry into India and Sri Lanka.</p>
+            </div>
+            
+
+            <h2>Experience</h2>
+            
+            <div class="cv-item">
+                <div class="cv-item__meta"><h3>Mentor, Market-Entry Advisory · ASEAN SEDP Elevate (independent capacity)</h3><span>Aug 2026 – Present</span></div>
+                <ul><li>Mentor Bumi Journey on its expansion into Singapore and Malaysia, in a personal capacity separate from SBF.</li><li>Assess market readiness, prioritise corporate customer segments and identify strategic partners.</li></ul>
+            </div>
+            
+            <div class="cv-item">
+                <div class="cv-item__meta"><h3>Market Advisor (South Asia) · Singapore Business Federation</h3><span>Jul 2024 – Nov 2026</span></div>
+                <ul><li>Conducted in-depth market research, identified high-potential sectors and provided actionable insights to support business expansion into South Asia.</li><li>Facilitated strategic connections between Singapore companies and foreign partners, fostering collaborations that drove revenue and growth.</li></ul>
+            </div>
+            
+            
+            <div class="cv-item__meta"><span><strong>Manager</strong> · Singapore Business Federation</span><span>May 2016 – Jul 2024</span></div>
+            
+            <div class="cv-item__meta"><span><strong>Manager</strong> · Singapore infocomm Technology Federation (SiTF)</span><span>Jan 2016 – May 2016</span></div>
+            
+            <div class="cv-item__meta"><span><strong>Assistant Sales Manager</strong> · Singapore Manufacturing Federation</span><span>Oct 2014 – Dec 2015</span></div>
+            
+            <div class="cv-item__meta"><span><strong>Senior Consultant for Learning &amp; Development</strong> · Singapore Manufacturing Federation</span><span>Jun 2012 – Oct 2014</span></div>
+            
+            <div class="cv-item__meta"><span><strong>Training Executive</strong> · Singapore Manufacturing Federation</span><span>Apr 2010 – May 2012</span></div>
+            
+        </div>
+
+        <aside class="cv-side">
+            
+            <h2>Tech stack</h2>
+            
+            <p><strong>AI &amp; Agents:</strong> Python, LangGraph, LangChain, OpenAI API, FAISS (RAG), Pydantic, Spring AI, Streamlit, Tavily</p>
+            
+            <p><strong>Frontend:</strong> React 19, TypeScript, JavaScript (ES6+), Vite 8, Next.js, React Router, React Native / Expo</p>
+            
+            <p><strong>Backend &amp; Data:</strong> Java 21, Spring Boot, FastAPI, PostgreSQL, MySQL 8, SQLite, Pandas, JPA / Hibernate</p>
+            
+            <p><strong>DevSecOps &amp; Cloud:</strong> Docker &amp; Compose, GitHub Actions, CircleCI, Spring Security &amp; JWT, Trivy / OWASP / Snyk, Render / Netlify / Vercel</p>
+            
+            
+
+            <h2>Education</h2>
+            
+            <p><strong>SCTP Advanced Professional Certificate in AI Engineering (Cohort 1F)</strong><br>Nanyang Technological University (NTU PACE) · Nov 2026</p>
+            
+            <p><strong>Graduate Certificate in Instructional Design (E-Learning)</strong><br>Nanyang Technological University Singapore · Jun 2024</p>
+            
+            <p><strong>Diploma Adult Continuing Education (DACE)</strong><br>Singapore University of Social Sciences (SUSS) · Dec 2021</p>
+            
+            <p><strong>Science</strong><br>National University of Malaysia (UKM) · 2001</p>
+            
+
+            
+            <h2>Certifications</h2>
+            <ul><li>Advanced Certificate in Training and Assessment (ACTA)</li><li>AI for Everyone (AI4E)®</li><li>Business Analysis: Essential Tools and Techniques</li></ul>
+            
+
+            
+            <h2>Strengths</h2>
+            <p>Market Entry Strategy · International Market Entry · Go-to-Market Strategy · Strategic Partnerships · Market Intelligence &amp; Policy Translation · Market Research &amp; Advisory · Competitive Intelligence · Stakeholder Management</p>
+            
+
+            
+            <h2>Languages</h2>
+            <p>Italian · English · Chinese · Malay</p>
+            
+        </aside>
+    </div>
+    <p class="cv-foot">Full case studies, demo video and all 31 certifications: https://jefkong77.github.io/ · Updated 01 Dec 2026</p>
+</main>
+<script>
+    document.getElementById('cv-print').addEventListener('click', function () { window.print(); });
+</script>
+</body>
+</html>
