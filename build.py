@@ -325,6 +325,8 @@ def make_vcard(profile, overrides):
     lines = ["BEGIN:VCARD", "VERSION:3.0", f"N:{esc(last)};{esc(first)};;;", f"FN:{esc((first + ' ' + last).strip())}"]
     if card.get("title"):
         lines.append(f"TITLE:{esc(card['title'])}")
+    if card.get("phone"):
+        lines.append(f"TEL;TYPE=CELL,VOICE:{card['phone']}")
     email = (overrides.get("contact") or {}).get("email")
     if email:
         lines.append(f"EMAIL;TYPE=INTERNET:{email}")
